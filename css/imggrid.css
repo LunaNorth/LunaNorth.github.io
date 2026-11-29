@@ -1,0 +1,105 @@
+/**
+ * 图片宫格 {% imggrid %}
+ * ------------------------------------------------------------------
+ * 在文章里插一组图，按固定网格排布（两张并排 / 四宫格 / 九宫格）。
+ * 观感对齐「轻语」页面里的图片宫格：方形裁切 + 小圆角 + 点图放大。
+ *
+ * 颜色全部走站点自己的 --btf-* 令牌，
+ * 所以暗色模式（含「暗色 + 背景图案」那套）会自动跟着变。
+ */
+
+.imggrid {
+  display: grid;
+  gap: var(--imggrid-gap, 6px);
+  width: 100%;
+  max-width: var(--imggrid-max, 720px);
+  margin: 0 0 20px;
+}
+
+/* ---------- 单个格子 ---------- */
+
+.imggrid .imggrid-item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--imggrid-radius, 8px);
+  background-color: var(--btf-card-bg);
+  aspect-ratio: 1 / 1;
+}
+
+/* 主题会把文章里的 <img> 自动包一层 <a>（接灯箱），这里让它撑满格子 */
+.imggrid .imggrid-item a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.imggrid .imggrid-item img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform .25s ease;
+}
+
+.imggrid .imggrid-item:hover img {
+  transform: scale(1.04);
+}
+
+/* ---------- 列数 ---------- */
+
+.imggrid.imggrid-cols-1 {
+  grid-template-columns: repeat(1, 1fr);
+}
+
+.imggrid.imggrid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.imggrid.imggrid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.imggrid.imggrid-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ---------- 只有一张图：保持原图比例，不裁成方形 ---------- */
+
+.imggrid.imggrid-cols-1 .imggrid-item {
+  aspect-ratio: auto;
+  background-color: transparent;
+}
+
+.imggrid.imggrid-cols-1 .imggrid-item a {
+  height: auto;
+}
+
+.imggrid.imggrid-cols-1 .imggrid-item img {
+  position: static;
+  inset: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 560px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+/* ---------- 移动端 ---------- */
+
+@media screen and (max-width: 600px) {
+  .imggrid {
+    max-width: 100%;
+  }
+
+  /* 四列在手机上太窄，收到两列 */
+  .imggrid.imggrid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -3417,21 +3417,24 @@ html.search-open {
     margin-bottom: -12px;
   }
 
+  /* 移动端头图区排版跟 PC 端对齐：左对齐 + 标签完整显示。
+     之前这里强制居中，还把 .tag_share（# 随记 这类标签）整块 display:none 掉了，
+     于是移动端看不到标签，观感跟 PC 端对不上。 */
   .post #page-header.post-bg:not(.not-top-img) #post-info {
-    top: auto;
+    top: 0;
     right: 0;
     bottom: 0;
     left: 0;
-    align-items: center;
-    justify-content: normal;
+    align-items: flex-start;
+    justify-content: center;
     gap: 0;
     width: 100%;
     max-width: none;
-    height: fit-content;
+    height: 100%;
     margin: 0;
-    padding: 7rem 1rem 60px;
+    padding: 0 24px;
     background-image: linear-gradient(to bottom, transparent, var(--btf-header-theme));
-    text-align: center;
+    text-align: left;
     transform: none;
     animation: none;
   }
@@ -3447,24 +3450,33 @@ html.search-open {
   }
 
   .post #page-header.post-bg:not(.not-top-img) #post-firstinfo {
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
-    text-align: center;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin: 0;
+    text-align: left;
     white-space: normal;
   }
 
   .post #page-header.post-bg:not(.not-top-img) #post-firstinfo .meta-firstline {
     flex-wrap: wrap;
-    justify-content: center;
-    width: fit-content;
+    justify-content: flex-start;
+    width: auto;
     max-width: 100%;
     height: auto;
-    margin: 0 auto .4rem;
+    margin: 0 0 .4rem;
   }
 
+  /* 标签（# 随记）在移动端不再隐藏，改成正常排列 */
   .post #page-header.post-bg:not(.not-top-img) #post-firstinfo .tag_share {
-    display: none;
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: 12px;
+  }
+
+  .post #page-header.post-bg:not(.not-top-img) #post-firstinfo .post-meta__tag-list {
+    flex-wrap: wrap;
+    height: auto;
+    overflow: visible;
   }
 
   .post #page-header.post-bg:not(.not-top-img) #post-info .post-title {
@@ -3475,23 +3487,23 @@ html.search-open {
     margin: .2rem 0 !important;
     font-size: 24px;
     line-height: 1.2;
-    text-align: center;
+    text-align: left;
     -webkit-line-clamp: 3;
   }
 
   .post #page-header.post-bg:not(.not-top-img) #post-info #post-meta {
     z-index: 1;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-start;
+    justify-content: flex-start;
     width: 100%;
     margin-left: 0;
     font-size: 90%;
   }
 
   .post #page-header.post-bg:not(.not-top-img) #post-info .meta-secondline {
-    justify-content: center;
+    justify-content: flex-start;
     width: 100%;
-    text-align: center;
+    text-align: left;
     gap: 6px;
   }
 
@@ -3501,6 +3513,13 @@ html.search-open {
     padding: 0 9px;
     font-size: 14.4px;
   }
+}
+
+/* 暗色模式 + 全站背景图案时，移动端头图底部那条「封面主色渐变」
+   会把线稿整片盖住，糊成一层灰雾（PC 端没有这层效果）。
+   这里只针对「暗色 + 背景图案」关掉，浅色模式保持原样。 */
+html.has-dark-bg-pattern[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img) #post-info {
+  background-image: none;
 }
 
 @media screen and (prefers-reduced-motion: reduce) {

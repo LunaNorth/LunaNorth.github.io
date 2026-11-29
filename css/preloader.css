@@ -1,5 +1,5 @@
 /**
- * 页面加载动画（全屏遮罩 + 头像呼吸 + 旋转进度环 + 绿点）
+ * 页面加载动画（全屏遮罩 + 头像呼吸 + 旋转进度环）
  * 移植自 AnZhiYu 主题 source/css/_global/loading.styl
  * 变量换成本站 Butterfly 的 --btf-*，以便跟随浅色 / 深色模式
  */
@@ -102,21 +102,6 @@ html.has-dark-bg-pattern #loading-box .loading-bg::before {
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
   animation: btfLoadingSpin 1.2s linear infinite;
-}
-
-/* 右下角的小绿点（在线状态那种）。
-   描边用「头像边框色」而不是卡片底色：卡片底色在暗色模式下是半透明的，
-   当描边用会在图案背景上糊出一个突兀的实色圆环。 */
-#loading-box .loading-image-dot {
-  width: 30px;
-  height: 30px;
-  background: #6bdf8f;
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  border-radius: 50%;
-  border: 5px solid var(--btf-card-border);
-  box-sizing: border-box;
 }
 
 #loading-box .loading-title {
