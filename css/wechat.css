@@ -39,6 +39,7 @@
   background: var(--wechat-bg);
   font-size: .95rem;
   line-height: 1.65;
+
 }
 
 .wechat * {
@@ -144,10 +145,23 @@
   color: #191919;
 }
 
-/* 气泡上那个小尖角（指向头像） */
+/* 气泡上那个小尖角（指向头像）
+   ------------------------------------------------------------------
+   跟微信 PC 版保持一致：
+   - 对方（左边）的气泡有一个朝头像的小三角；
+   - 自己（右边）的绿气泡同样有一个朝头像的小三角。
+
+   ⚠️ 关键：对方那枚三角用 `left: -12px`，**底边正好贴在气泡左边缘、
+   一像素都不重叠**。
+   暗色模式 + 背景图案下气泡是半透明的（rgba(255,255,255,.14)），
+   如果尖角跟气泡叠上一部分，两层半透明叠在一起会在接缝处
+   冒出一条更亮的竖线（就是之前那个「灰箭头 + 亮竖线」的元凶）。
+   零重叠就只剩一层颜色，接缝自然消失，三角看着也跟气泡长在一起。
+   绿气泡是不透明的，尖角压住气泡 2px 也看不出来，所以保持原样。
+   */
 .wechat-bubble::before {
   position: absolute;
-  top: 13px;
+  top: 11px;
   width: 0;
   height: 0;
   border: 6px solid transparent;
@@ -155,12 +169,14 @@
 }
 
 .wechat-row-other .wechat-bubble::before {
-  left: -11px;
+  /* 底边贴住气泡左边，尖端朝左指向头像（不跟气泡重叠） */
+  left: -12px;
   border-right-color: var(--wechat-other-bg);
 }
 
 .wechat-row-self .wechat-bubble::before {
-  right: -11px;
+  /* 自己（绿气泡）的小三角，朝右指向头像 */
+  right: -10px;
   border-left-color: var(--wechat-self-bg);
 }
 
