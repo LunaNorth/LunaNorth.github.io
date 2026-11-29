@@ -57,16 +57,24 @@
   grid-template-columns: repeat(1, 1fr);
 }
 
+/*
+ * 下面的 max-width 默认值是「按列数自动定尺寸」：
+ *   列数越多，单格越小，避免九宫格里每张图大得离谱。
+ * 想整体调大/调小，写 {% imggrid max=600 %} 即可覆盖（--imggrid-max）。
+ */
 .imggrid.imggrid-cols-2 {
   grid-template-columns: repeat(2, 1fr);
+  max-width: var(--imggrid-max, 400px);
 }
 
 .imggrid.imggrid-cols-3 {
   grid-template-columns: repeat(3, 1fr);
+  max-width: var(--imggrid-max, 460px);
 }
 
 .imggrid.imggrid-cols-4 {
   grid-template-columns: repeat(4, 1fr);
+  max-width: var(--imggrid-max, 540px);
 }
 
 /* ---------- 只有一张图：保持原图比例，不裁成方形 ---------- */
