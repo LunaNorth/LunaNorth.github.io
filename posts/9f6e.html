@@ -1,0 +1,1060 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Prism事件转命令与区域导航 | 春煦景明</title><meta name="author" content="春煦景明"><meta name="copyright" content="春煦景明"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#18171d"><meta name="description" content="一句话总结：**按钮的 ****Click** ** 不写后台代码，而是绑一个 ****ICommand** **；命令执行完，ViewModel 通过 IRegionManager ** 告诉”区域”把显示内容换成另一个视图。  本文以 LuminaOps 的真实代码为例：登录页 LoginView 与主界面 MainView 共用 Shell 里的同一个区域 MainRegion，靠 Req">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prism事件转命令与区域导航">
+<meta property="og:url" content="https://lunanorth.github.io/posts/9f6e.html">
+<meta property="og:site_name" content="春煦景明">
+<meta property="og:description" content="一句话总结：**按钮的 ****Click** ** 不写后台代码，而是绑一个 ****ICommand** **；命令执行完，ViewModel 通过 IRegionManager ** 告诉”区域”把显示内容换成另一个视图。  本文以 LuminaOps 的真实代码为例：登录页 LoginView 与主界面 MainView 共用 Shell 里的同一个区域 MainRegion，靠 Req">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261202134105580-1209548925.jpg">
+<meta property="article:published_time" content="2026-12-02T05:41:07.000Z">
+<meta property="article:modified_time" content="2026-12-02T05:41:07.987Z">
+<meta property="article:author" content="春煦景明">
+<meta property="article:tag" content="Prism">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261202134105580-1209548925.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Prism事件转命令与区域导航",
+  "url": "https://lunanorth.github.io/posts/9f6e.html",
+  "image": "https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261202134105580-1209548925.jpg",
+  "datePublished": "2026-12-02T05:41:07.000Z",
+  "dateModified": "2026-12-02T05:41:07.987Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "春煦景明",
+      "url": "https://lunanorth.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/images/moon.png"><link rel="canonical" href="https://lunanorth.github.io/posts/9f6e.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.7.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="preload" as="image" href="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261202134105580-1209548925.jpg"><!--   缩短「头部占位底色 → 封面主色」这段空窗期，避免闪出一整块饱和蓝--><link rel="preload" as="image" href="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261202134105580-1209548925.jpg" fetchpriority="high"><link rel="stylesheet" href="/css/preloader.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#18171d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f7f9fe')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"找不到你查询的内容：${query}","hits_stats":"找到 ${hits} 条结果，用时 ${time} 毫秒"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":500,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: true
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: false,
+    rightside: true,
+  },
+  autoDarkmode: false,
+  darkBackground: {"enable":true,"path":"/images/background/","file":"pattern-{n}.min.svg","count":1,"random":false,"opacity":0.5,"color":"#242424","font_color":"#E6E6E6","surface_alpha":10,"dialog_alpha":15},
+  siyuanCode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Prism事件转命令与区域导航',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/font.css?v=mwq62vpp.tct"><link rel="stylesheet" href="/css/custom.css?v=mx0hslra.tdr"><link rel="stylesheet" href="/css/post.css?v=mx0enicr.uj"><link rel="stylesheet" href="/css/code-vs.css?v=mwhyutf0.a6"><link rel="stylesheet" href="/css/calendar.css?v=mwaa09w4.bct"><link rel="stylesheet" href="/css/habit.css?v=mwacj5v7.ohu"><link rel="stylesheet" href="/css/books.css"><link rel="stylesheet" href="/css/friend.css?v=mwampna9.myg"><link rel="stylesheet" href="/css/stats.css"><link rel="stylesheet" href="/css/luna-banner.css"><link rel="stylesheet" href="/css/home_essay_bar.css?v=mw8lkzba.2qq"><link rel="stylesheet" href="/css/siyuan-color.css"><script>document.documentElement.classList.toggle('siyuan-code', !!GLOBAL_CONFIG.siyuanCode)</script><link rel="stylesheet" href="/css/code-siyuan.css"><script src="/js/dark-background.js"></script><link rel="stylesheet" href="/css/post-encrypt.css"><link rel="stylesheet" href="/css/imggrid.css"><link rel="stylesheet" href="/css/wechat.css"><meta name="referrer" content="no-referrer"><!-- hexo injector head_end start --><link rel="stylesheet" href="/css/swiper.min.css?v=mw7w6va3.mte"><link rel="stylesheet" href="/css/swiperstyle.css?v=mx04udvh.ns7"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="春煦景明" type="application/atom+xml">
+<link rel="preload" href="/fonts/LXGWWenKaiScreen/LXGWWenKaiScreen.woff2" as="font" type="font/woff2" crossorigin><style>:root{--site-font-family:'LXGW WenKai Screen', 'Kaiti SC', STKaiti, KaiTi, 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Lato, Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;--site-title-font-family:'LXGW WenKai Screen', 'Kaiti SC', STKaiti, KaiTi, 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Lato, Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;--site-font-size:17px;--site-text-stroke:0.15px}[data-theme="dark"]{--site-text-stroke:0px}</style><style>:root{--site-heading-h1-color:#eb8383;--site-heading-h2-color:#ae9acb;--site-heading-h3-color:#7db5cd;--site-heading-h4-color:#71a796;--site-heading-h5-color:#dcbf61;--site-heading-h6-color:#dda36a}</style></head><body><script>window.__preloader = (() => {
+  const minDuration = 1000
+  const navKey = 'btf-preloader-start'
+  const now = Date.now()
+  let startTime = now
+  try {
+    const raw = sessionStorage.getItem(navKey)
+    if (raw) {
+      sessionStorage.removeItem(navKey)
+      const clicked = parseInt(raw, 10)
+      if (clicked && clicked < now) startTime = clicked
+    }
+  } catch (error) {}
+  return { minDuration, startTime, navKey }
+})()
+</script><div id="loading-box" onclick="window.preloader &amp;&amp; window.preloader.dismiss()"><div class="loading-bg"><div class="loading-inner"><div class="loading-avatar-wrap"><img class="loading-img nolazyload" alt="加载头像" src="/images/avatar.jpg" loading='lazy'/><div class="loading-ring"></div></div><div class="loading-title">春煦景明</div><div class="loading-text">正在加载中…</div></div></div></div><script>(() => {
+  const cfg = window.__preloader || { minDuration: 0, startTime: Date.now(), navKey: 'btf-preloader-start' }
+  // 固定显示时长（毫秒）：写 N 就是 N 秒后准时打开，页面有没有加载完都照开
+  const MIN_DURATION = cfg.minDuration
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  if (!$loadingBox) return
+
+  let startTime = cfg.startTime || Date.now()
+  let endTimer = null
+  let navPending = false
+  let firstShow = true
+
+  // 字体最多多等这么久（毫秒）。字体没到位就撤遮罩的话，
+  // 用户会先看到一整页兜底黑体、再整页跳成楷体，比多等一会儿难受得多。
+  const FONT_WAIT = 1200
+
+  const closeMask = () => {
+    if ($loadingBox.classList.contains('loaded')) return
+    $body.style.overflow = ''
+    $loadingBox.classList.add('loaded')
+  }
+
+  // 只等「正文主字体」，不用 document.fonts.ready ——
+  // 后者会把 Font Awesome 那几个图标字体也算进来，
+  // 图标慢一点就白等，而徽标图标晚到根本看不出来。
+  const whenPrimaryFontReady = done => {
+    let settled = false
+    const finish = () => {
+      if (settled) return
+      settled = true
+      done()
+    }
+
+    const stack = window.getComputedStyle(document.body).fontFamily || ''
+    const family = (stack.split(',')[0] || '').replace(/["']/g, '').trim()
+    if (!document.fonts || !family) {
+      finish()
+      return
+    }
+
+    try {
+      document.fonts.load('16px "' + family + '"').then(finish, finish)
+    } catch (error) {
+      finish()
+    }
+    setTimeout(finish, FONT_WAIT)
+  }
+
+  // 字体没就绪就先等，就绪立刻开；超时也开，不能无限挡着页面
+  const hide = () => {
+    if ($loadingBox.classList.contains('loaded')) return
+    whenPrimaryFontReady(closeMask)
+  }
+
+  // 打开页面：DOM 还没解析完就先等 DOMContentLoaded，避免露出半截页面
+  const reveal = () => {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', hide, { once: true })
+    } else {
+      hide()
+    }
+  }
+
+  // 显示加载动画（不锁定滚动）
+  const show = () => {
+    $loadingBox.classList.remove('loaded')
+    if (endTimer) {
+      clearTimeout(endTimer)
+      endTimer = null
+    }
+    // 首屏沿用（可能来自上一次点击时刻的）起点，之后重新计时
+    if (firstShow) {
+      firstShow = false
+    } else {
+      startTime = Date.now()
+    }
+    if (MIN_DURATION <= 0) return
+    const remain = MIN_DURATION - (Date.now() - startTime)
+    endTimer = setTimeout(() => {
+      endTimer = null
+      // 正在跳转就交给新页面接管，中途撤遮罩会闪一下
+      if (navPending) return
+      reveal()
+    }, remain > 0 ? remain : 0)
+  }
+
+  // 资源加载完成（或 pjax 切换完成）后调用
+  // 设了固定时长就由计时器统一控制，不提前打开
+  const markReady = () => {
+    // 已经点了站内链接、正在跳转，交给新页面接管，这里不急着隐藏
+    if (navPending) return
+    if (MIN_DURATION > 0) return
+    hide()
+  }
+
+  const preloader = {
+    // 点击遮罩可以立即关闭（用户主动想看内容，就别再等字体了）
+    dismiss: () => {
+      navPending = false
+      if (endTimer) {
+        clearTimeout(endTimer)
+        endTimer = null
+      }
+      closeMask()
+    },
+    endLoading: () => {
+      navPending = false
+      markReady()
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      show()
+    }
+  }
+
+  window.preloader = preloader
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    markReady()
+  } else {
+    window.addEventListener('load', markReady)
+    // 兜底：最多显示 8 秒，避免个别资源卡住导致遮罩一直不消失
+    setTimeout(markReady, 8000)
+  }
+
+  // pjax 切换时重新显示加载动画
+  // btf.addGlobalFn 内部会在关闭 pjax 时自动跳过，DOM 事件在无 pjax 时也不会触发
+  if (typeof btf !== 'undefined' && btf.addGlobalFn) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+  document.addEventListener('pjax:send', preloader.initLoading)
+  document.addEventListener('pjax:complete', preloader.endLoading)
+
+  // 点击站内链接时立刻显示加载动画，
+  // 这样新页面首屏不会出现「内容先闪一下、遮罩再盖上来」的情况
+  document.addEventListener('click', (e) => {
+    if (!e.target || !e.target.closest) return
+    if (e.defaultPrevented || e.button !== 0) return
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    const link = e.target.closest('a')
+    if (!link) return
+    if (link.target && link.target !== '_self') return
+    if (link.hasAttribute('download')) return
+    const href = link.getAttribute('href')
+    if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return
+    if (link.origin && link.origin !== location.origin) return
+    navPending = true
+    // 记下点击时刻，新页面据此沿用同一套计时，「点击 → 打开」总共 N 秒
+    try {
+      sessionStorage.setItem(cfg.navKey, String(Date.now()))
+    } catch (error) {}
+    show()
+    // 安全兜底：8 秒内没有真正跳转（链接被 JS 拦截等），恢复页面
+    setTimeout(() => {
+      if (!navPending) return
+      navPending = false
+      try {
+        sessionStorage.removeItem(cfg.navKey)
+      } catch (error) {}
+      hide()
+    }, 8000)
+  }, true)
+})()</script><div class="bg-animation" id="web_bg" style="background-color: #f7f9fe;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">29</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-file-lines"></i><span> 归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 空间</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/lumina/"><i class="fa-fw fas fa-feather-pointed"></i><span> 轻语</span></a></li><li><a class="site-page child" href="/health/"><i class="fa-fw fas fa-heart-pulse"></i><span> 健康</span></a></li><li><a class="site-page child" href="/habit/"><i class="fa-fw fas fa-list-check"></i><span> 习惯</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 关于</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/friend/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></li><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book-open"></i><span> 书屿</span></a></li><li><a class="site-page child" href="/stats/"><i class="fa-fw fas fa-chart-simple"></i><span> 统计</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261202134105580-1209548925.jpg);"><nav id="nav"><div id="nav-group"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">春煦景明</span><i class="fas fa-house fa-home" aria-hidden="true"></i></a><a class="nav-page-title" href="javascript:void(0);" rel="external nofollow noreferrer" role="button" heotip="回到顶部" aria-label="回到顶部"><span class="site-name">Prism事件转命令与区域导航</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-file-lines"></i><span> 归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 空间</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/lumina/"><i class="fa-fw fas fa-feather-pointed"></i><span> 轻语</span></a></li><li><a class="site-page child" href="/health/"><i class="fa-fw fas fa-heart-pulse"></i><span> 健康</span></a></li><li><a class="site-page child" href="/habit/"><i class="fa-fw fas fa-list-check"></i><span> 习惯</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 关于</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/friend/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></li><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book-open"></i><span> 书屿</span></a></li><li><a class="site-page child" href="/stats/"><i class="fa-fw fas fa-chart-simple"></i><span> 统计</span></a></li></ul></div></div></div><div id="nav-right"><div class="nav-button" id="random-post-button"><a class="site-page" href="javascript:void(0);" rel="external nofollow noreferrer" aria-label="随机一篇文章" heotip="随机一篇文章" data-random-posts="[&quot;/posts/5e7b.html&quot;,&quot;/posts/dcdb.html&quot;,&quot;/posts/1a3f.html&quot;,&quot;/posts/6e8a.html&quot;,&quot;/posts/2eec.html&quot;,&quot;/posts/1917.html&quot;,&quot;/posts/1ec6.html&quot;,&quot;/posts/7d8a.html&quot;,&quot;/posts/200b.html&quot;,&quot;/posts/286c.html&quot;,&quot;/posts/c433.html&quot;,&quot;/posts/1b20.html&quot;,&quot;/posts/56b9.html&quot;,&quot;/posts/210a.html&quot;,&quot;/posts/aef5.html&quot;,&quot;/posts/1b2d.html&quot;,&quot;/posts/3415.html&quot;,&quot;/posts/acdd.html&quot;,&quot;/posts/c4b5.html&quot;,&quot;/posts/a34.html&quot;,&quot;/posts/49ca.html&quot;,&quot;/posts/cfcd.html&quot;,&quot;/posts/3ee8.html&quot;,&quot;/posts/fc.html&quot;,&quot;/posts/4bce.html&quot;,&quot;/posts/9f6e.html&quot;,&quot;/posts/2881.html&quot;,&quot;/posts/3bdf.html&quot;,&quot;/posts/b569.html&quot;]"><svg class="random-cube" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.7 19.74,7 12,11.3 4.26,7"></polygon><polygon points="3.63,8.05 11.37,12.35 11.37,20.95 3.63,16.65"></polygon><polygon points="20.37,8.05 12.63,12.35 12.63,20.95 20.37,16.65"></polygon></svg></a></div><div class="nav-button" id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" aria-label="搜索" heotip="搜索"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.3 15.3 20 20"></path></svg></span></div><div class="nav-button" id="nav-totop" heotip="回到顶部" data-back-to-top="回到顶部"><a class="totopbtn" href="javascript:void(0);" rel="external nofollow noreferrer" aria-label="回到顶部"><i class="fas fa-arrow-up" aria-hidden="true"></i><span id="percent">0</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" aria-label="菜单" heotip="菜单"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg></span></div></div></div></nav><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original" title="本文为原创文章">原创</a><span class="post-meta-categories"><a class="post-meta-categories" href="/categories/WPF/">WPF</a></span><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Prism/"><span class="tags-name tags-punctuation"><i class="fas fa-hashtag"></i>Prism</span></a></div></div></div></div><h1 class="post-title">Prism事件转命令与区域导航</h1><div id="post-meta"><div class="meta-secondline"><span class="post-meta-wordcount" title="总字数"><i class="fas fa-file-word post-meta-icon"></i><span class="word-count">2335</span></span><span class="post-meta-date post-meta-date-created" title="发表于 2026-12-02 13:41:07"><i class="fas fa-calendar-days post-meta-icon"></i><time datetime="2026-12-02T05:41:07.000Z" title="发表于 2026-12-02 13:41:07">2026-12-02</time></span><span class="post-meta-date post-meta-date-updated" title="更新于 2026-12-02 13:41:07"><i class="fas fa-arrows-rotate post-meta-icon"></i><time datetime="2026-12-02T05:41:07.987Z" title="更新于 2026-12-02 13:41:07">2026-12-02</time></span><span class="post-meta-readtime" title="阅读时长"><i class="fas fa-clock post-meta-icon"></i><span>10 分钟</span></span></div></div></div><div class="post-cover-aside"><a class="post-cover-aside-link fancybox" href="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261202134105580-1209548925.jpg" target="_blank" rel="noopener external nofollow noreferrer" data-fancybox="images" data-caption="Prism事件转命令与区域导航" aria-label="Prism事件转命令与区域导航"><img class="post-cover-aside-img nolazyload" id="post-cover" src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261202134105580-1209548925.jpg" alt="Prism事件转命令与区域导航" loading='lazy'></a></div><div class="post-radius-bottom"></div></header><!--   头部底色默认是占位色，custom.js 要等封面图下载完才能取到主色，--><!--   中间这段时间会看到一整块占位底色。这里在首帧渲染前把缓存里的主色--><!--   写进行内样式（行内样式优先级最高，不受样式表加载顺序影响），直接跳过占位色。--><script data-cover-key="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261202134105580-1209548925.jpg">(() => {
+  try {
+    const key = document.currentScript.dataset.coverKey
+    const cache = JSON.parse(localStorage.getItem('btf-post-header-color') || '{}')
+    const item = cache[key]
+    const header = document.getElementById('page-header')
+    if (item && header && typeof item.value === 'string' && /^#[0-9a-f]{6}$/i.test(item.value) && (!item.expiration || item.expiration > Date.now())) {
+      header.style.setProperty('--btf-header-theme', item.value)
+      header.style.setProperty('--btf-header-theme-op', item.value + '23')
+      header.style.setProperty('--btf-header-theme-op-deep', item.value + 'dd')
+      // 同步到根节点，让正文的选中色也能用上这篇封面的主色
+      document.documentElement.style.setProperty('--btf-cover-theme', item.value)
+      document.documentElement.style.setProperty('--btf-on-cover', 'var(--btf-font-color)')
+    }
+  } catch (error) {}
+})()
+</script><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><blockquote>
+<p>一句话总结：**按钮的 ****<code>Click</code>** ** 不写后台代码，而是绑一个 ****<code>ICommand</code>** **；命令执行完，ViewModel 通过 <strong><strong><code>IRegionManager</code></strong> ** 告诉”区域”把显示内容换成另一个视图。</strong></p>
+</blockquote>
+<p>本文以 LuminaOps 的真实代码为例：登录页 <code>LoginView</code> 与主界面 <code>MainView</code> 共用 <code>Shell</code> 里的同一个区域 <code>MainRegion</code>，靠 <code>RequestNavigate</code> 来回切换。</p>
+<hr>
+<h2 id="0-全景图"><a href="#0-全景图" class="headerlink" title="0. 全景图"></a>0. 全景图</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">用户点按钮<br>   ↓<br>Button.Command.Execute()          ← 事件转命令，UI 不碰业务<br>   ↓<br>ViewModel 的方法执行              ← 校验、调接口、改状态<br>   ↓<br>RequestNavigate(区域名, 视图名)   ← 只描述&quot;要显示什么&quot;<br>   ↓<br>Region 把旧视图摘掉、把新视图装进去<br>   ↓<br>新视图的 ViewModel 被创建、OnNavigatedTo 被调用<br></code></pre></td></tr></table></figure>
+
+<p>三个角色分工：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>负责</th>
+<th>不负责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>View</code>（XAML）</td>
+<td>画界面、绑命令</td>
+<td>业务逻辑、跳转逻辑</td>
+</tr>
+<tr>
+<td><code>ViewModel</code></td>
+<td>命令、状态、决定跳去哪</td>
+<td>不引用任何控件、不 <code>new</code> 窗口</td>
+</tr>
+<tr>
+<td><code>IRegionManager</code></td>
+<td>按名字找到区域、按名字加载视图</td>
+<td>不管视图长什么样</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="1-事件转命令（Event-→-Command）"><a href="#1-事件转命令（Event-→-Command）" class="headerlink" title="1. 事件转命令（Event → Command）"></a>1. 事件转命令（Event → Command）</h2><h3 id="1-1-传统写法为什么不行"><a href="#1-1-传统写法为什么不行" class="headerlink" title="1.1 传统写法为什么不行"></a>1.1 传统写法为什么不行</h3><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 老写法：逻辑全在后台代码里</span><br><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">BtnLogout_Click</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> sender, RoutedEventArgs e</span>)</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (!LogoutUser()) <span class="hljs-keyword">return</span>;<br>    <span class="hljs-keyword">var</span> window = <span class="hljs-keyword">new</span> LoginWindow();<br>    window.Show();<br>    <span class="hljs-keyword">this</span>.Close();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>问题：</p>
+<ol>
+<li>业务逻辑和界面绑死，<strong>没法单元测试</strong>（要 new 一个 Window 才能测）；</li>
+<li>想复用这段逻辑，只能复制粘贴；</li>
+<li>界面一改（按钮换位置），代码要跟着动。</li>
+</ol>
+<p>MVVM 的解法是把「被点击」这件事抽象成一个<strong>命令对象</strong>：</p>
+<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;退出&quot;</span> <span class="hljs-attr">Command</span>=<span class="hljs-string">&quot;&#123;Binding LogoutCommand&#125;&quot;</span> /&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>View 只声明”我有个命令”，完全不知道它会干什么。</p>
+<h3 id="1-2-ICommand-只有三个成员"><a href="#1-2-ICommand-只有三个成员" class="headerlink" title="1.2 ICommand 只有三个成员"></a>1.2 <code>ICommand</code> 只有三个成员</h3><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">ICommand</span><br>&#123;<br>    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">CanExecute</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> parameter</span>)</span>;   <span class="hljs-comment">// 现在能不能执行？</span><br>    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Execute</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> parameter</span>)</span>;      <span class="hljs-comment">// 执行</span><br>    <span class="hljs-keyword">event</span> EventHandler CanExecuteChanged; <span class="hljs-comment">// 什么时候重新问 CanExecute</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>WPF 的按钮内部逻辑很简单：</p>
+<ul>
+<li>加载时问一次 <code>CanExecute</code>，<code>false</code> 就把自己变灰（<code>IsEnabled = false</code>）；</li>
+<li>点击时调 <code>Execute</code>；</li>
+<li><code>CanExecuteChanged</code> 一触发，重新问一次 <code>CanExecute</code>。</li>
+</ul>
+<blockquote>
+<p>📌 注意：<code>CanExecute</code> 返回 <code>false</code> 时按钮是<strong>变灰不可点</strong>，不是”点了没反应”。如果按钮看着正常但点不动，那是 <code>CanExecute</code> 恒为 <code>false</code>，不是绑定失败。</p>
+</blockquote>
+<h3 id="1-3-完整链路"><a href="#1-3-完整链路" class="headerlink" title="1.3 完整链路"></a>1.3 完整链路</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">鼠标点下<br>  → ButtonBase.OnClick()<br>  → Button.Command.CanExecute() 为 true<br>  → Button.Command.Execute(CommandParameter)<br>  → DelegateCommand / ReactiveCommand 内部 OnNext<br>  → 你写的 OnLogoutCommand()<br></code></pre></td></tr></table></figure>
+
+<p><code>CommandParameter</code> 可以传参，比如列表项里 <code>CommandParameter=&quot;&#123;Binding&#125;&quot;</code>，<code>Execute(object parameter)</code> 里强转回来。</p>
+<h3 id="1-4-Prism-的-DelegateCommand-vs-ReactiveUI-的-ReactiveCommand"><a href="#1-4-Prism-的-DelegateCommand-vs-ReactiveUI-的-ReactiveCommand" class="headerlink" title="1.4 Prism 的 DelegateCommand vs ReactiveUI 的 ReactiveCommand"></a>1.4 Prism 的 DelegateCommand vs ReactiveUI 的 ReactiveCommand</h3><p>你项目里两种都用了（<code>ShellViewModel</code> 用 <code>DelegateCommand</code>，<code>MainViewModel</code> 用 <code>ReactiveCommand</code>），它们是同一个 <code>ICommand</code> 的两套实现：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>DelegateCommand</code>（Prism）</th>
+<th><code>ReactiveCommand</code>（ReactiveUI）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>命名空间</td>
+<td><code>Prism.Commands</code></td>
+<td><code>ReactiveUI</code></td>
+</tr>
+<tr>
+<td>基础用法</td>
+<td><code>new DelegateCommand(OnSave)</code></td>
+<td><code>ReactiveCommand.Create(OnSave)</code></td>
+</tr>
+<tr>
+<td>可执行条件</td>
+<td><code>ObservesCanExecute(() =&gt; IsValid)</code></td>
+<td>由 <code>IObservable&lt;bool&gt;</code> 流控制</td>
+</tr>
+<tr>
+<td>执行中禁用</td>
+<td>要自己加标志位</td>
+<td><code>IsExecuting</code> 天然可用，自动防重复点击</td>
+</tr>
+<tr>
+<td>异步</td>
+<td>Prism 8 用 <code>FromAsyncHandler</code></td>
+<td>天然支持 <code>async</code></td>
+</tr>
+<tr>
+<td>适合</td>
+<td>简单同步命令</td>
+<td>异步、需要节流&#x2F;组合的场景</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>📌 注意：两者别在同一个 ViewModel 里混着用太深。<code>ReactiveCommand</code> 依赖 ReactiveUI 的调度器（<code>RxApp.MainThreadScheduler</code>），如果你发现命令执行了但界面不刷新，先怀疑线程&#x2F;调度器，而不是 Prism。</p>
+</blockquote>
+<hr>
+<h2 id="2-构造函数注入-IRegionManager"><a href="#2-构造函数注入-IRegionManager" class="headerlink" title="2. 构造函数注入 IRegionManager"></a>2. 构造函数注入 <code>IRegionManager</code></h2><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MainViewModel</span><br>&#123;<br>    <span class="hljs-keyword">public</span> IRegionManager RegionManager &#123; <span class="hljs-keyword">get</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainViewModel</span>(<span class="hljs-params">IRegionManager regionManager</span>)</span><br>    &#123;<br>        <span class="hljs-keyword">this</span>.RegionManager = regionManager;<br>        LogoutCommand = ReactiveCommand.Create(OnLogoutCommand);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h3 id="这段为什么能拿到实例？"><a href="#这段为什么能拿到实例？" class="headerlink" title="这段为什么能拿到实例？"></a>这段为什么能拿到实例？</h3><p>Prism 启动时做了两件事：</p>
+<ol>
+<li>在 <code>RegisterTypes</code> 之前，把 <code>IRegionManager</code> 以<strong>单例</strong>注册进容器；</li>
+<li><code>prism:ViewModelLocator.AutoWireViewModel=&quot;True&quot;</code> 时，ViewModel 也是<strong>由容器创建</strong>的（不是 <code>new</code>），所以构造函数的参数会被容器自动填好。</li>
+</ol>
+<p>这就是”依赖注入”在 WPF 里的样子：<strong>你不 new 对象，容器 new，并且顺手把它需要的东西递进去。</strong></p>
+<h3 id="一个可读性问题"><a href="#一个可读性问题" class="headerlink" title="一个可读性问题"></a>一个可读性问题</h3><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> IRegionManager RegionManager &#123; <span class="hljs-keyword">get</span>; &#125;   <span class="hljs-comment">// ← 属性名和类型名一模一样</span><br>...<br>RegionManager.RequestNavigate(...)             <span class="hljs-comment">// 这里调的是属性，不是类型</span><br></code></pre></td></tr></table></figure>
+
+<p>能编译、能跑（C# 里成员优先于类型名），但有两个隐患：</p>
+<ul>
+<li>读代码的人一眼看不出这是”实例调用”还是”静态调用”；</li>
+<li>万一哪天属性没赋值（为 <code>null</code>），就是 <code>NullReferenceException</code>，而且报错信息很难看出原因。</li>
+</ul>
+<p><strong>建议改成私有字段</strong>：</p>
+<figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br></code></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="3-RequestNavigate-到底做了什么"><a href="#3-RequestNavigate-到底做了什么" class="headerlink" title="3. RequestNavigate 到底做了什么"></a>3. <code>RequestNavigate</code> 到底做了什么</h2><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs csharp">RegionManager.RequestNavigate(RegionNames.MainRegion, ViewNames.LoginView);<br><span class="hljs-comment">//                              &quot;MainRegion&quot;              &quot;LoginView&quot;</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="3-1-两个参数的含义"><a href="#3-1-两个参数的含义" class="headerlink" title="3.1 两个参数的含义"></a>3.1 两个参数的含义</h3><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1 个：区域名</td>
+<td>往哪个”坑位”里放东西</td>
+<td><code>Shell.xaml</code> 里 <code>prism:RegionManager.RegionName=&quot;&#123;x:Static share:RegionNames.MainRegion&#125;&quot;</code></td>
+</tr>
+<tr>
+<td>第 2 个：视图名</td>
+<td>放哪个视图</td>
+<td><code>RegisterForNavigation&lt;LoginView&gt;()</code> 注册时登记的名字，默认就是类型名 <code>&quot;LoginView&quot;</code></td>
+</tr>
+</tbody></table>
+<p><strong>这两个名字必须和”注册”时完全一致</strong>，差一个字母就导航失败。</p>
+<h3 id="3-2-内部七步"><a href="#3-2-内部七步" class="headerlink" title="3.2 内部七步"></a>3.2 内部七步</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">① 在 RegionManager 的 Regions 集合里找 &quot;MainRegion&quot;<br>      找不到 → 导航失败（异常写进 NavigationResult）<br><br>② 向该区域发起导航请求<br>      Region.RequestNavigate(uri, callback)<br><br>③ 用 &quot;LoginView&quot; 去视图注册表里查类型<br>      查不到 → 失败（这就是必须先 RegisterForNavigation 的原因）<br><br>④ 问区域里现有的视图：&quot;你还能不能代表这次导航？&quot;<br>      视图实现 INavigationAware.IsNavigationTarget()，返回 true 就复用旧实例<br><br>⑤ 不能复用 → 让容器创建新实例<br>      （容器创建时会顺带触发 ViewModelLocator 生成 LoginViewModel）<br><br>⑥ 把旧视图（MainView）从区域里移除，把新视图加进去<br>      ContentControl.Content 被替换 → 界面刷新<br><br>⑦ 触发导航生命周期<br>      OnNavigatedFrom（旧视图）→ OnNavigatedTo（新视图）<br>      最后执行你传的导航回调<br></code></pre></td></tr></table></figure>
+
+<h3 id="3-3-为什么”必须先注册”"><a href="#3-3-为什么”必须先注册”" class="headerlink" title="3.3 为什么”必须先注册”"></a>3.3 为什么”必须先注册”</h3><p><code>RequestNavigate</code> 只知道一个<strong>字符串</strong> <code>&quot;LoginView&quot;</code>，它不认识 <code>LoginView</code> 这个类。它要靠注册表把「名字 → 类型」对上：</p>
+<figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">RegisterTypes</span>(<span class="hljs-params">IContainerRegistry containerRegistry</span>)</span><br>&#123;<br>    containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br>    containerRegistry.RegisterForNavigation&lt;MainView&gt;();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><code>RegisterForNavigation&lt;T&gt;()</code> 做了两件事：</p>
+<ol>
+<li>把 <code>T</code> 注册进容器（<code>Register(typeof(object), typeof(T), name)</code>）；</li>
+<li>记下”这个名字对应这个类型”，供导航时查。</li>
+</ol>
+<p>也可以自定义名字：</p>
+<figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs csharp">containerRegistry.RegisterForNavigation&lt;LoginView&gt;(<span class="hljs-string">&quot;登录页&quot;</span>);<br><span class="hljs-comment">// 那导航就必须写 RequestNavigate(&quot;MainRegion&quot;, &quot;登录页&quot;)</span><br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>📌 注意：<strong>忘了注册，编译期完全没事，运行时也常常不报错</strong>——只是页面不动。这是 Prism 项目里最高频的”灵异事件”。</p>
+</blockquote>
+<h3 id="3-4-导航-≠-打开窗口"><a href="#3-4-导航-≠-打开窗口" class="headerlink" title="3.4 导航 ≠ 打开窗口"></a>3.4 导航 ≠ 打开窗口</h3><p>这一点最容易误解。</p>
+<p><code>RequestNavigate</code> 的结果是：**<code>MainRegion</code>** ** 这个区域内显示的东西变了**。它没有新建窗口、没有关闭窗口、没有销毁 <code>Shell</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">Shell（窗口，从头到尾就这一个）<br>└── Grid<br>    └── ContentControl  RegionName=&quot;MainRegion&quot;<br>            ├─ 登录时：装 LoginView<br>            └─ 注销时：装 MainView  （同一个坑位，换内容）<br></code></pre></td></tr></table></figure>
+
+<p>所以你的注销逻辑根本不需要 <code>new LoginWindow()</code>，也不需要 <code>Close()</code>——<strong>窗口一直是 Shell，只是里面换了一页。</strong></p>
+<hr>
+<h2 id="4-你这个注销流程的完整时序"><a href="#4-你这个注销流程的完整时序" class="headerlink" title="4. 你这个注销流程的完整时序"></a>4. 你这个注销流程的完整时序</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs plaintext">头像 MouseUp<br>   ↓  i:Interaction.Triggers + InvokeCommandAction<br>LogoutCommand.Execute()<br>   ↓  ReactiveCommand.Create(OnLogoutCommand)<br>OnLogoutCommand()<br>   ↓  ① 清 token / 清缓存（你现在留空）<br>   ↓  ② RequestNavigate(&quot;MainRegion&quot;, &quot;LoginView&quot;)<br>Region 内部：移除 MainView → 容器创建 LoginView + LoginViewModel → 装载<br>   ↓<br>OnNavigatedFrom（MainView 的 VM，如果你实现了 INavigationAware）<br>   ↓<br>OnNavigatedTo（LoginViewModel）<br>   ↓<br>界面回到登录页<br></code></pre></td></tr></table></figure>
+
+<p>注意最后两步的顺序：**先 ****<code>From</code>** ** 后 ****<code>To</code>**，且都是在新视图装配完成之后触发。</p>
+<hr>
+<h2 id="5-五个坑（按踩到概率排序）"><a href="#5-五个坑（按踩到概率排序）" class="headerlink" title="5. 五个坑（按踩到概率排序）"></a>5. 五个坑（按踩到概率排序）</h2><table>
+<thead>
+<tr>
+<th>##</th>
+<th>现象</th>
+<th>原因</th>
+<th>排查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>点按钮完全没反应</td>
+<td><code>Command</code> 绑定失败（VM 里没这个属性 &#x2F; DataContext 为空）</td>
+<td>看输出窗口的 <code>System.Windows.Data Error</code>；或在 setter 打断点</td>
+</tr>
+<tr>
+<td>2</td>
+<td>命令执行了但页面不跳</td>
+<td><code>MainView</code>&#x2F;<code>LoginView</code> 没 <code>RegisterForNavigation</code></td>
+<td>给导航加回调打印 <code>result.Exception</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>跳转后一片空白</td>
+<td>视图根节点是 <code>Window</code>，不是 <code>UserControl</code></td>
+<td>改成 <code>UserControl</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>跳过去看不到内容 &#x2F; 塌成一小块</td>
+<td><code>ContentControl</code> 没设 <code>HorizontalContentAlignment=&quot;Stretch&quot;</code></td>
+<td>补上 <code>Stretch</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>登出再登录，输入框里还是上次的内容</td>
+<td>视图实例被复用了（<code>IsNavigationTarget</code> 默认行为）</td>
+<td>实现 <code>INavigationAware.IsNavigationTarget</code> 返回 <code>false</code>，或导航前清状态</td>
+</tr>
+</tbody></table>
+<h3 id="调试用导航回调和-MessageBox"><a href="#调试用导航回调和-MessageBox" class="headerlink" title="调试用导航回调和 MessageBox"></a>调试用导航回调和 <code>MessageBox</code></h3><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs csharp">_regionManager.RequestNavigate(<br>    RegionNames.MainRegion,<br>    ViewNames.LoginView,<br>    result =&gt;<br>    &#123;<br>        <span class="hljs-keyword">if</span> (result.Exception != <span class="hljs-literal">null</span>)<br>            MessageBox.Show(result.Exception.ToString());<br>    &#125;);<br></code></pre></td></tr></table></figure>
+
+<p>正式项目里换成日志，但开发阶段这个最能省时间。</p>
+<hr>
+<h2 id="6-面试题"><a href="#6-面试题" class="headerlink" title="6. 面试题"></a>6. 面试题</h2><h3 id="Q1：ICommand-和普通事件有什么区别？CanExecute-什么时候会被调用？"><a href="#Q1：ICommand-和普通事件有什么区别？CanExecute-什么时候会被调用？" class="headerlink" title="Q1：ICommand 和普通事件有什么区别？CanExecute 什么时候会被调用？"></a>Q1：<code>ICommand</code> 和普通事件有什么区别？<code>CanExecute</code> 什么时候会被调用？</h3><blockquote>
+<p><code>ICommand</code> 把”触发”和”处理”解耦：View 只知道有个命令，不知道谁处理。<code>CanExecute</code> 在三种时机被问：命令绑定时、<code>CanExecuteChanged</code> 触发时、<code>CommandManager.RequerySuggested</code> 触发的 UI 活动（如键盘&#x2F;鼠标事件）之后。<code>DelegateCommand</code> 通过 <code>ObservesCanExecute</code> 主动触发 <code>RaiseCanExecuteChanged</code>，比依赖 <code>CommandManager</code> 的轮询更可控。</p>
+</blockquote>
+<h3 id="Q2：RequestNavigate-内部发生了什么？为什么必须先-RegisterForNavigation？"><a href="#Q2：RequestNavigate-内部发生了什么？为什么必须先-RegisterForNavigation？" class="headerlink" title="Q2：RequestNavigate 内部发生了什么？为什么必须先 RegisterForNavigation？"></a>Q2：<code>RequestNavigate</code> 内部发生了什么？为什么必须先 <code>RegisterForNavigation</code>？</h3><blockquote>
+<p>它先按区域名找到 <code>IRegion</code>，再用视图名去视图注册表里查类型（这一步依赖 <code>RegisterForNavigation</code> 的登记），然后询问区域里现有视图能否复用（<code>IsNavigationTarget</code>），不能则让容器创建实例，最后替换区域内容并触发 <code>OnNavigatedFrom</code>&#x2F;<code>OnNavigatedTo</code>。没注册就查不到类型，导航失败但通常不抛异常，只写进 <code>NavigationResult</code>。</p>
+</blockquote>
+<h3 id="Q3：怎么阻止用户在有未保存内容时离开当前页面？"><a href="#Q3：怎么阻止用户在有未保存内容时离开当前页面？" class="headerlink" title="Q3：怎么阻止用户在有未保存内容时离开当前页面？"></a>Q3：怎么阻止用户在有未保存内容时离开当前页面？</h3><blockquote>
+<p>让对应 ViewModel 实现 <code>IConfirmNavigationRequest</code>，在 <code>ConfirmNavigationRequest</code> 里弹确认框，通过 <code>continuationCallback(true/false)</code> 决定是否放行。注意这个回调是异步的，不要直接 <code>return</code>。</p>
+</blockquote>
+<hr>
+<h2 id="7-速查"><a href="#7-速查" class="headerlink" title="7. 速查"></a>7. 速查</h2><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 1. 注册（App.RegisterTypes）</span><br>containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br>containerRegistry.RegisterForNavigation&lt;MainView&gt;();<br><br><span class="hljs-comment">// 2. 区域（Shell.xaml）</span><br>&lt;ContentControl prism:RegionManager.RegionName=<span class="hljs-string">&quot;&#123;x:Static share:RegionNames.MainRegion&#125;&quot;</span><br>                HorizontalContentAlignment=<span class="hljs-string">&quot;Stretch&quot;</span><br>                VerticalContentAlignment=<span class="hljs-string">&quot;Stretch&quot;</span> /&gt;<br><br><span class="hljs-comment">// 3. 注入</span><br><span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br><br><span class="hljs-comment">// 4. 导航</span><br>_regionManager.RequestNavigate(RegionNames.MainRegion, ViewNames.LoginView);<br><br><span class="hljs-comment">// 5. 命令（XAML）</span><br>&lt;Button Command=<span class="hljs-string">&quot;&#123;Binding LogoutCommand&#125;&quot;</span> /&gt;<br></code></pre></td></tr></table></figure>
+
+<p><strong>记住一句话</strong>：域区是”坑位”，注册是”上户口”，导航是”请谁上台”。</p>
+</article><div class="post-copyright"><i class="fab fa-creative-commons post-copyright__watermark" aria-hidden="true"></i><div class="post-copyright__inner"><div class="post-copyright__title">Prism事件转命令与区域导航</div><a class="post-copyright__link" href="https://lunanorth.github.io/posts/9f6e.html">https://lunanorth.github.io/posts/9f6e.html</a><div class="post-copyright__meta"><div class="post-copyright__item"><span class="post-copyright__label">作者</span><span class="post-copyright__value">春煦景明</span></div><div class="post-copyright__item"><span class="post-copyright__label">发布于</span><span class="post-copyright__value">2026-12-02</span></div><div class="post-copyright__item"><span class="post-copyright__label">更新于</span><span class="post-copyright__value">2026-12-02</span></div><div class="post-copyright__item"><span class="post-copyright__label">许可协议</span><span class="post-copyright__value"><a class="post-copyright__license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener external nofollow noreferrer"><i class="fab fa-creative-commons"></i>CC BY-NC-SA 4.0</a></span></div></div></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Prism/">Prism</a></div><div class="post-share"><div class="social-share" data-image="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261202134105580-1209548925.jpg" data-sites="wechat,weibo,qq,x,facebook"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/posts/3bdf.html" title="送给自己的礼物"><img class="cover" src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261122200116864-1039198818.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">送给自己的礼物</div></div><div class="info-2"><div class="info-item-1">这篇文章已加密，请输入密码后继续阅读。</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/posts/fc.html" title="Prism 启动流程与导航时机详解"><img class="cover" src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261120205129958-1737947747.jpg" alt="cover" loading='lazy'><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-20</div><div class="info-item-2">Prism 启动流程与导航时机详解</div></div><div class="info-2"><div class="info-item-1"> 这篇笔记回答四个问题：  OnInitialized() 是什么，为什么导航要写在它里面 Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(...) 这行代码到底在做什么 为什么写在 ShellViewModel 构造函数里就不行 原来的写法错在哪，正确写法为什么正确   本文对照的是 Prism.Wpf 8.1.97 的真...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/images/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">春煦景明</div><div class="author-info-description">记录生活，也记录成长。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">29</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">13</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">7</div></a></div><a id="card-info-btn" target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到捞月亮的小北的博客，愿这里的内容对你有所帮助。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#0-%E5%85%A8%E6%99%AF%E5%9B%BE"><span class="toc-text">0. 全景图</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E4%BA%8B%E4%BB%B6%E8%BD%AC%E5%91%BD%E4%BB%A4%EF%BC%88Event-%E2%86%92-Command%EF%BC%89"><span class="toc-text">1. 事件转命令（Event → Command）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E4%BC%A0%E7%BB%9F%E5%86%99%E6%B3%95%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%A1%8C"><span class="toc-text">1.1 传统写法为什么不行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-ICommand-%E5%8F%AA%E6%9C%89%E4%B8%89%E4%B8%AA%E6%88%90%E5%91%98"><span class="toc-text">1.2 ICommand 只有三个成员</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-3-%E5%AE%8C%E6%95%B4%E9%93%BE%E8%B7%AF"><span class="toc-text">1.3 完整链路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-4-Prism-%E7%9A%84-DelegateCommand-vs-ReactiveUI-%E7%9A%84-ReactiveCommand"><span class="toc-text">1.4 Prism 的 DelegateCommand vs ReactiveUI 的 ReactiveCommand</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0%E6%B3%A8%E5%85%A5-IRegionManager"><span class="toc-text">2. 构造函数注入 IRegionManager</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%99%E6%AE%B5%E4%B8%BA%E4%BB%80%E4%B9%88%E8%83%BD%E6%8B%BF%E5%88%B0%E5%AE%9E%E4%BE%8B%EF%BC%9F"><span class="toc-text">这段为什么能拿到实例？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E5%8F%AF%E8%AF%BB%E6%80%A7%E9%97%AE%E9%A2%98"><span class="toc-text">一个可读性问题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-RequestNavigate-%E5%88%B0%E5%BA%95%E5%81%9A%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-text">3. RequestNavigate 到底做了什么</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E4%B8%A4%E4%B8%AA%E5%8F%82%E6%95%B0%E7%9A%84%E5%90%AB%E4%B9%89"><span class="toc-text">3.1 两个参数的含义</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E5%86%85%E9%83%A8%E4%B8%83%E6%AD%A5"><span class="toc-text">3.2 内部七步</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9D%E5%BF%85%E9%A1%BB%E5%85%88%E6%B3%A8%E5%86%8C%E2%80%9D"><span class="toc-text">3.3 为什么”必须先注册”</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E5%AF%BC%E8%88%AA-%E2%89%A0-%E6%89%93%E5%BC%80%E7%AA%97%E5%8F%A3"><span class="toc-text">3.4 导航 ≠ 打开窗口</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E4%BD%A0%E8%BF%99%E4%B8%AA%E6%B3%A8%E9%94%80%E6%B5%81%E7%A8%8B%E7%9A%84%E5%AE%8C%E6%95%B4%E6%97%B6%E5%BA%8F"><span class="toc-text">4. 你这个注销流程的完整时序</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E4%BA%94%E4%B8%AA%E5%9D%91%EF%BC%88%E6%8C%89%E8%B8%A9%E5%88%B0%E6%A6%82%E7%8E%87%E6%8E%92%E5%BA%8F%EF%BC%89"><span class="toc-text">5. 五个坑（按踩到概率排序）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B0%83%E8%AF%95%E7%94%A8%E5%AF%BC%E8%88%AA%E5%9B%9E%E8%B0%83%E5%92%8C-MessageBox"><span class="toc-text">调试用导航回调和 MessageBox</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E9%9D%A2%E8%AF%95%E9%A2%98"><span class="toc-text">6. 面试题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Q1%EF%BC%9AICommand-%E5%92%8C%E6%99%AE%E9%80%9A%E4%BA%8B%E4%BB%B6%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9FCanExecute-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E4%BC%9A%E8%A2%AB%E8%B0%83%E7%94%A8%EF%BC%9F"><span class="toc-text">Q1：ICommand 和普通事件有什么区别？CanExecute 什么时候会被调用？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q2%EF%BC%9ARequestNavigate-%E5%86%85%E9%83%A8%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%9F%E4%B8%BA%E4%BB%80%E4%B9%88%E5%BF%85%E9%A1%BB%E5%85%88-RegisterForNavigation%EF%BC%9F"><span class="toc-text">Q2：RequestNavigate 内部发生了什么？为什么必须先 RegisterForNavigation？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Q3%EF%BC%9A%E6%80%8E%E4%B9%88%E9%98%BB%E6%AD%A2%E7%94%A8%E6%88%B7%E5%9C%A8%E6%9C%89%E6%9C%AA%E4%BF%9D%E5%AD%98%E5%86%85%E5%AE%B9%E6%97%B6%E7%A6%BB%E5%BC%80%E5%BD%93%E5%89%8D%E9%A1%B5%E9%9D%A2%EF%BC%9F"><span class="toc-text">Q3：怎么阻止用户在有未保存内容时离开当前页面？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E9%80%9F%E6%9F%A5"><span class="toc-text">7. 速查</span></a></li></ol></div></div></div></div></main><footer id="footer" style="background-image: url(/images/footer-bg.svg);"><!--   布局：通栏色块（铺满视口宽度）+ 内部容器与正文等宽对齐--><!--     左：站名 + 版权 + 字数统计--><!--     中：快捷导航（从 theme.menu 自动平铺，改菜单这里自动跟着变）--><!--     右：运行时间 + 框架信息 + 自定义文案--><!--   配色全部走 custom.css 里的 --btf-* 令牌，浅色/深色自动适配--><div class="footer-wrap"><div class="footer-inner"><div class="footer-main"><div class="footer-head"><div class="footer-title">春煦景明</div><div class="footer-copyright">&copy;&nbsp;2026 By 春煦景明</div></div><div class="footer-wordcount"><span class="footer-wordcount-prefix">已经写了</span><span class="footer-wordcount-num">71.0k</span><span class="footer-wordcount-suffix">字，</span><span class="footer-wordcount-note">我国著名的四大名著之一了！</span></div></div><div class="footer-today"><div class="footer-today-date">今天</div><div class="footer-today-row"><span class="footer-today-yi">宜 ——</span><span class="footer-today-ji">忌 ——</span></div></div><div class="footer-side"><div class="footer-runtime"><i class="far fa-clock footer-ico"></i><span class="footer-runtime-label">本站已运行</span><span class="footer-runtime-value" id="footer-runtimeshow" data-publish-date="11/07/2026 00:00:00"></span></div><div class="footer-meta"><i class="fas fa-code footer-ico"></i><span>框架 </span><a href="https://hexo.io" target="_blank" rel="noopener">Hexo 7.3.0</a><span class="footer-separator">·</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener external nofollow noreferrer">Butterfly 5.7.2</a></div><div class="footer-custom"><i class="fas fa-feather-pointed footer-ico"></i><span>用文字记录生活，用代码搭建世界。</span></div></div></div></div><script>(function () {
+  var box = document.querySelector('.footer-today')
+  if (!box) return
+
+  var SETS = [
+    { yi: ['写点东西', '晒太阳', '散散步'], ji: ['熬夜', '久坐不起'] },
+    { yi: ['早点睡', '喝够八杯水', '伸个懒腰'], ji: ['刷手机', '生闷气'] },
+    { yi: ['收拾桌子', '复盘一下', '翻几页书'], ji: ['拖延', '冲动下单'] },
+    { yi: ['出门走走', '拍张照片', '按时吃饭'], ji: ['空腹喝咖啡', '内耗'] },
+    { yi: ['给朋友发消息', '整理房间', '听会儿歌'], ji: ['已读不回', '熬夜'] },
+    { yi: ['记一笔账', '关掉通知', '认真吃饭'], ji: ['无限下滑', '跷二郎腿'] },
+    { yi: ['提前十分钟', '晒晒太阳', '眯一会儿'], ji: ['卡点出门', '和人争执'] },
+    { yi: ['读点书', '散散步', '发会儿呆'], ji: ['追剧到天亮', '一坐一整天'] },
+    { yi: ['写两句日记', '喝碗热汤', '早点洗漱'], ji: ['生闷气', '熬夜'] },
+    { yi: ['整理相册', '给家里打电话', '早睡'], ji: ['冷战', '胡思乱想'] },
+    { yi: ['出门透气', '拉伸一下', '少刷手机'], ji: ['暴饮暴食', '久坐'] },
+    { yi: ['记下今天一件小事', '晒太阳', '早点关灯'], ji: ['熬夜', '自己跟自己较劲'] },
+    { yi: ['学点新东西', '散步', '多喝水'], ji: ['拖延', '生闷气'] },
+    { yi: ['好好吃饭', '收拾书包', '复盘'], ji: ['无限下滑', '熬夜'] }
+  ]
+
+  var WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
+  var now = new Date()
+  var dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 86400000)
+  var set = SETS[dayOfYear % SETS.length]
+
+  var dateEl = box.querySelector('.footer-today-date')
+  var yiEl = box.querySelector('.footer-today-yi')
+  var jiEl = box.querySelector('.footer-today-ji')
+
+  if (dateEl) {
+    dateEl.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 · ' + WEEK[now.getDay()]
+  }
+  if (yiEl) yiEl.textContent = '宜 ' + set.yi.join(' · ')
+  if (jiEl) jiEl.textContent = '忌 ' + set.ji.join(' · ')
+})()</script></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><script src="/js/tw_cn.js?v=5.7.2"></script><script src="https://fastly.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.innerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      <\/head><body>${svgSource}<\/body><\/html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    // Clean up previous event listeners and pending frames
+    if (wrap.__mermaidAbortController) {
+      wrap.__mermaidAbortController.abort()
+      if (wrap.__mermaidRafId) cancelAnimationFrame(wrap.__mermaidRafId)
+    }
+    const ac = new AbortController()
+    wrap.__mermaidAbortController = ac
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+    // Disable default gestures to prevent scroll chaining and pinch-zoom penetration in Chrome
+    svg.style.touchAction = 'none'
+
+    // Cache BoundingClientRect, throttled on scroll to reduce reflow
+    let cachedRect = svg.getBoundingClientRect()
+    let rectDirty = false
+    const markRectDirty = () => { rectDirty = true }
+    window.addEventListener('resize', markRectDirty, { signal: ac.signal })
+    window.addEventListener('scroll', markRectDirty, { signal: ac.signal, capture: true })
+    const getRect = () => {
+      if (rectDirty) {
+        cachedRect = svg.getBoundingClientRect()
+        rectDirty = false
+      }
+      return cachedRect
+    }
+
+    // Precompute clamp bounds from initial viewBox
+    const minW = initVb[2] * 0.1
+    const maxW = initVb[2] * 10
+    const minH = initVb[3] * 0.1
+    const maxH = initVb[3] * 10
+    const clampVb = vb => {
+      const out = vb.slice()
+      out[2] = clamp(out[2], minW, maxW)
+      out[3] = clamp(out[3], minH, maxH)
+      return out
+    }
+
+    // Throttle DOM updates using requestAnimationFrame
+    let pendingVb = null
+    let rafId = null
+    const applyVb = () => {
+      if (pendingVb) {
+        wrap.__mermaidCurViewBox = pendingVb
+        setSvgViewBox(svg, pendingVb)
+        pendingVb = null
+      }
+      rafId = null
+      wrap.__mermaidRafId = null
+    }
+    const setCurVb = vb => {
+      pendingVb = clampVb(vb)
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyVb)
+        wrap.__mermaidRafId = rafId
+      }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      lastPointerX: 0,
+      lastPointerY: 0
+    }
+
+    const onPointerDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      const curVb = wrap.__mermaidCurViewBox
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (state.pointers.size === 1) {
+        state.startVb = curVb.slice()
+        state.lastPointerX = e.clientX
+        state.lastPointerY = e.clientY
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = curVb.slice()
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = state.pointers.values().next().value
+        const dxClient = p.x - state.lastPointerX
+        const dyClient = p.y - state.lastPointerY
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+        const dx = dxClient * (curVb[2] / rect.width)
+        const dy = dyClient * (curVb[3] / rect.height)
+        setCurVb([curVb[0] - dx, curVb[1] - dy, curVb[2], curVb[3]])
+        return
+      }
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const px = curVb[0] + (cx - rect.left) * (curVb[2] / rect.width)
+        const py = curVb[1] + (cy - rect.top) * (curVb[3] / rect.height)
+        setCurVb(zoomAtPoint(state.startVb, factor, px, py))
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      // Release PointerCapture to avoid event capture anomalies
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
+        svg.releasePointerCapture(e.pointerId)
+      }
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+      } else if (state.pointers.size === 1) {
+        const p = state.pointers.values().next().value
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+      }
+    }
+
+    const onWheel = e => {
+      // Prevent event bubbling from triggering external scroll
+      e.preventDefault()
+      e.stopPropagation()
+      // Normalize deltaY across deltaMode (Chrome uses pixels, Safari uses lines)
+      let delta = e.deltaY
+      if (e.deltaMode === 1) delta *= 16
+      else if (e.deltaMode === 2) delta *= 400
+
+      // Continuous zoom factor: smoother than fixed 1.1/0.9 steps
+      const zoomFactor = Math.pow(1.001, delta)
+
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      const px = curVb[0] + (e.clientX - rect.left) * (curVb[2] / rect.width)
+      const py = curVb[1] + (e.clientY - rect.top) * (curVb[3] / rect.height)
+      setCurVb(zoomAtPoint(curVb, zoomFactor, px, py))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (init) setCurVb(init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown, { signal: ac.signal })
+    svg.addEventListener('pointermove', onPointerMove, { signal: ac.signal })
+    svg.addEventListener('pointerup', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('pointercancel', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('wheel', onWheel, { passive: false, signal: ac.signal })
+    svg.addEventListener('dblclick', onDblClick, { signal: ac.signal })
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      // Clean up event listeners and stale content before re-rendering
+      if (item.__mermaidAbortController) {
+        item.__mermaidAbortController.abort()
+      }
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      const oldError = item.querySelector('.mermaid-error')
+      if (oldError) oldError.remove()
+      let config = {}
+      try {
+        config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      } catch (e) {
+        console.warn('[mermaid] failed to parse dataset.config:', e)
+      }
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+      const handleError = err => {
+        console.error(`[mermaid] render failed for block #${index}:`, err)
+        const errorEl = document.createElement('div')
+        errorEl.className = 'mermaid-error'
+        errorEl.textContent = `Mermaid render error: ${err.message || err}`
+        mermaidSrc.insertAdjacentElement('afterend', errorEl)
+      }
+
+      try {
+        const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+        // mermaid v9 and v10 compatibility
+        if (typeof renderFn === 'string') {
+          renderMermaid(renderFn)
+        } else {
+          renderFn.then(({ svg }) => renderMermaid(svg)).catch(handleError)
+        }
+      } catch (err) {
+        handleError(err)
+      }
+    })
+  }
+
+  const codeToMermaid = $article => {
+    const codeMermaidEle = $article.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    const $article = document.getElementById('article-container')
+    if (!$article) return
+
+    if (false) codeToMermaid($article)
+    const $mermaid = $article.querySelectorAll('.mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/color-thief.global.js"></script><script src="/js/custom.js?v=mwjz8r9a.ru"></script><script src="/js/toc-style.js"></script><script src="/js/chinese-lunar.js?v=mwa7939x.sh"></script><script src="/js/calendar-data.js?v=mwa9nvef.ao"></script><script defer src="/js/calendar.js?v=mwa9hrsq.gp"></script><script defer src="/js/health.js"></script><script defer src="/js/habit.js?v=mwace1d3.6ko"></script><script defer src="/js/books.js"></script><script defer src="/js/home_essay_bar.js?v=mw8jvf9g.5x9"></script><script defer src="/js/title.js"></script><script defer src="/js/post-encrypt.js"></script><div id="local-search"><div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="local-search-title"><nav class="search-nav"><span class="search-dialog-title" id="local-search-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button" type="button" aria-label="关闭搜索"><span class="search-close-icon" aria-hidden="true"></span></button></nav><div class="search-wrap"><div class="search-box"><input class="search-box-input" id="search-input" type="search" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="搜索文章..." aria-label="搜索文章..."/></div><div id="search-suggestions" aria-label="热门搜索"><button class="tag-list" type="button" data-query="Hexo">Hexo</button><button class="tag-list" type="button" data-query="Butterfly">Butterfly</button><button class="tag-list" type="button" data-query="Markdown">Markdown</button><button class="tag-list" type="button" data-query="Mermaid">Mermaid</button><button class="tag-list" type="button" data-query="MathJax">MathJax</button></div><ul id="search-results" hidden="hidden"></ul><div id="search-pagination"></div><div id="search-tips"></div><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.2"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    // 页面上没有轮播图容器时（例如 /health/、404 等）直接跳过，避免报错
+    if (!parent_div_git) return;
+    var item_html = "<div class=\"recent-post-item\" style=\"height: auto;width: 100%\"><div class=\"blog-slider swiper-container-fade swiper-container-horizontal\" id=\"swiper_container\"><div class=\"blog-slider__wrp swiper-wrapper\" style=\"transition-duration: 0ms;\"><div class=\"blog-slider__item swiper-slide\" style=\"width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;\"><a class=\"blog-slider__img\" href=\"posts/1917.html\" alt=\"\"><img width=\"48\" height=\"48\" src=\"https://testingcf.jsdelivr.net/gh/LunaNorth/north-img/images20251218080002549.png\" alt=\"\" onerror=\"this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;\" loading='lazy'/></a><div class=\"blog-slider__content\"><span class=\"blog-slider__code\">2026-11-15</span><a class=\"blog-slider__title\" href=\"posts/1917.html\" alt=\"\">轻语时光</a><div class=\"blog-slider__text\">再怎么看我也不知道怎么描述它的啦！</div><a class=\"blog-slider__button\" href=\"posts/1917.html\" alt=\"\">详情   </a></div></div><div class=\"blog-slider__item swiper-slide\" style=\"width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;\"><a class=\"blog-slider__img\" href=\"posts/286c.html\" alt=\"\"><img width=\"48\" height=\"48\" src=\"https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261117085814998-1441235242.jpg\" alt=\"\" onerror=\"this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;\" loading='lazy'/></a><div class=\"blog-slider__content\"><span class=\"blog-slider__code\">2026-11-15</span><a class=\"blog-slider__title\" href=\"posts/286c.html\" alt=\"\">Lumina日志</a><div class=\"blog-slider__text\">再怎么看我也不知道怎么描述它的啦！</div><a class=\"blog-slider__button\" href=\"posts/286c.html\" alt=\"\">详情   </a></div></div><div class=\"blog-slider__item swiper-slide\" style=\"width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;\"><a class=\"blog-slider__img\" href=\"posts/3bdf.html\" alt=\"\"><img width=\"48\" height=\"48\" src=\"https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261122200116864-1039198818.jpg\" alt=\"\" onerror=\"this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;\" loading='lazy'/></a><div class=\"blog-slider__content\"><span class=\"blog-slider__code\">2026-11-30</span><a class=\"blog-slider__title\" href=\"posts/3bdf.html\" alt=\"\">送给自己的礼物</a><div class=\"blog-slider__text\">再怎么看我也不知道怎么描述它的啦！</div><a class=\"blog-slider__button\" href=\"posts/3bdf.html\" alt=\"\">详情   </a></div></div><div class=\"blog-slider__item swiper-slide\" style=\"width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;\"><a class=\"blog-slider__img\" href=\"posts/1b20.html\" alt=\"\"><img width=\"48\" height=\"48\" src=\"https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261108064539734-655427005.png\" alt=\"\" onerror=\"this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;\" loading='lazy'/></a><div class=\"blog-slider__content\"><span class=\"blog-slider__code\">2026-11-29</span><a class=\"blog-slider__title\" href=\"posts/1b20.html\" alt=\"\">常用外挂标签</a><div class=\"blog-slider__text\">自己写的两个 Hexo 标签：图片宫格和微信对话</div><a class=\"blog-slider__button\" href=\"posts/1b20.html\" alt=\"\">详情   </a></div></div><div class=\"blog-slider__item swiper-slide\" style=\"width: 750px; opacity: 1; transform: translate3d(0px, 0px, 0px); transition-duration: 0ms;\"><a class=\"blog-slider__img\" href=\"posts/dcdb.html\" alt=\"\"><img width=\"48\" height=\"48\" src=\"https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261109215137442-11073432.jpg\" alt=\"\" onerror=\"this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;\" loading='lazy'/></a><div class=\"blog-slider__content\"><span class=\"blog-slider__code\">2026-11-09</span><a class=\"blog-slider__title\" href=\"posts/dcdb.html\" alt=\"\">使用100%缩放比例重新启动Visual Studio 界面模糊的解决方案</a><div class=\"blog-slider__text\">再怎么看我也不知道怎么描述它的啦！</div><a class=\"blog-slider__button\" href=\"posts/dcdb.html\" alt=\"\">详情   </a></div></div></div><div class=\"blog-slider__pagination swiper-pagination-clickable swiper-pagination-bullets\"></div></div></div>";
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'posts/,archives/,categories/,tags/,lumina/,health/,404'.split(',');
+  var cpage = location.pathname;
+  var epage = 'all';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer src="/js/swiper.min.js?v=mw7w6vck.e8l"></script><script defer data-pjax src="/js/swiper_init.js?v=mw7zdzw4.9xj"></script><!-- hexo injector body_end end --></body></html>
