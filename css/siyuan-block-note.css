@@ -1,0 +1,135 @@
+/* ============================================================
+   思源提示块的「外挂标签」样式（siyuan-block-note.css）
+
+   开关在 _config.butterfly.yml -> siyuan_block.style:
+     badge  默认，整块浅色底 + 彩色文字 + 左侧图标（样式在 siyuan-color.css）
+     note   就是这一份：圆角卡片 + 左侧 5px 色条 + 浅色底 + 常规正文色，
+            观感对齐主题自带的 {% note xxx no-icon %} 外挂标签（默认不带图标）
+
+   全部选择器都以 html.sy-block-note 开头，这个类由
+   scripts/siyuan-block-style.js 按配置挂到 <html> 上。
+   所以关掉开关（badge）时这份文件根本不会被引入，页面回到原样。
+
+   颜色全部引用主题给标签准备的那两组令牌：
+     --tags-<色>-color          色条 / 图标
+     --tags-<色>-color-lighten  卡片底色
+   深色主题下主题换过一套暗色值，这里跟着走，不用另写暗色规则。
+
+   四种语义色沿用原来的对应关系（跟 note 标签一一对齐）：
+     error   ↔ note pink
+     warning ↔ note orange
+     info    ↔ note blue
+     success ↔ note green
+   ============================================================ */
+
+/* ---------- 卡片本体 ---------- */
+
+html.sy-block-note #article-container .sy-block {
+  display: block;
+  position: relative;
+  margin: 0;
+  padding: 15px 15px 15px 3em;
+  border: 0;
+  border-left: 5px solid var(--sy-note-bar, var(--btf-gray));
+  border-radius: 3px;
+  background-color: var(--sy-note-bg, var(--btf-gray-op));
+  color: var(--font-color);
+}
+
+/* ---------- 四种语义色 ---------- */
+
+html.sy-block-note #article-container .sy-block-error {
+  --sy-note-bar: var(--tags-pink-color);
+  --sy-note-bg: var(--tags-pink-color-lighten);
+}
+
+html.sy-block-note #article-container .sy-block-warning {
+  --sy-note-bar: var(--tags-orange-color);
+  --sy-note-bg: var(--tags-orange-color-lighten);
+}
+
+html.sy-block-note #article-container .sy-block-info {
+  --sy-note-bar: var(--tags-blue-color);
+  --sy-note-bg: var(--tags-blue-color-lighten);
+}
+
+html.sy-block-note #article-container .sy-block-success {
+  --sy-note-bar: var(--tags-green-color);
+  --sy-note-bg: var(--tags-green-color-lighten);
+}
+
+/* ---------- 直接按 note 的色名写也能认 ----------
+   想和 {% note purple %} 那种写法对上，或者以后插件换成输出
+   sy-block-purple 这类类名，这里都接得住 */
+
+html.sy-block-note #article-container .sy-block-blue {
+  --sy-note-bar: var(--tags-blue-color);
+  --sy-note-bg: var(--tags-blue-color-lighten);
+}
+
+html.sy-block-note #article-container .sy-block-pink {
+  --sy-note-bar: var(--tags-pink-color);
+  --sy-note-bg: var(--tags-pink-color-lighten);
+}
+
+html.sy-block-note #article-container .sy-block-red {
+  --sy-note-bar: var(--tags-red-color);
+  --sy-note-bg: var(--tags-red-color-lighten);
+}
+
+html.sy-block-note #article-container .sy-block-orange {
+  --sy-note-bar: var(--tags-orange-color);
+  --sy-note-bg: var(--tags-orange-color-lighten);
+}
+
+html.sy-block-note #article-container .sy-block-purple {
+  --sy-note-bar: var(--tags-purple-color);
+  --sy-note-bg: var(--tags-purple-color-lighten);
+}
+
+html.sy-block-note #article-container .sy-block-green {
+  --sy-note-bar: var(--tags-green-color);
+  --sy-note-bg: var(--tags-green-color-lighten);
+}
+
+/* ---------- 左侧图标 ----------
+   几何位置照抄主题 note 的 .note-icon（top: calc(50% - .5em) / left: .8em / larger），
+   只改颜色：跟着色条走，而不是跟着正文色。 */
+
+html.sy-block-note #article-container .sy-block::before {
+  color: var(--sy-note-bar, var(--btf-gray));
+}
+
+/* ---------- 不带图标：默认就是这个（对齐 {% note xxx no-icon %}）----------
+   只有把 siyuan_block.note_icon 设成 true 才会去掉 sy-block-note--noicon，
+   那时上一条卡片规则里的 3em 左边距和 ::before 图标才生效 */
+
+html.sy-block-note.sy-block-note--noicon #article-container .sy-block {
+  padding-left: 15px;
+}
+
+html.sy-block-note.sy-block-note--noicon #article-container .sy-block::before {
+  content: none;
+}
+
+/* ---------- 嵌套兜底 ----------
+   正文里出现过 <span class="sy-block warning"><span class="sy-block success">…
+   这种层层包裹。卡片只由最外层出，内层退回行内着色，不然会叠出多层留白和图标。
+   这条特异性要比上面的卡片规则高（多一层 .sy-block），才能压得住。 */
+
+html.sy-block-note #article-container .sy-block .sy-block {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+
+html.sy-block-note #article-container .sy-block .sy-block::before {
+  content: none;
+}
+
+html.sy-block-note.sy-block-note--noicon #article-container .sy-block .sy-block {
+  padding: 0;
+}
