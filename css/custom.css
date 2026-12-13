@@ -497,6 +497,13 @@ html.has-dark-bg-pattern {
    刻意保留原值的（它们不是「卡片」，压太狠会丢信息）：
      - 行内代码背景：要保证代码文字可读
      - 日历 / 进度条轨道：必须比卡片深，否则和 10% 黑的卡片糊在一起看不出来 */
+   注意：.tag-cloud-list a（标签页 / 分类页的胶囊）被摘出去了。
+   :is() 取列表里最高的特异性，而列表里有 #sidebar-menus .menus_items
+   这种带 ID 的选择器，整条规则的特异性因此高达 (1,2,1) 且带 !important ——
+   后面任何 .tag-cloud-list 的背景 / 悬停规则都压不过它。
+   结果是：常态胶囊被压成比背景还暗的 10% 黑（看不出「胶囊」，
+   也就是截图里「偏暗」的那一排），鼠标一悬停又被压回同一层黑，
+   看上去就像胶囊「消失」了。胶囊有自己的一套表面 / 悬停色，见 4.11 节。 */
 html.has-dark-bg-pattern :is(
   #sidebar-menus .menus_items,
   .gallery-group,
@@ -506,8 +513,7 @@ html.has-dark-bg-pattern :is(
   .habit-card,
   .fit-card,
   .stats-kpi,
-  .stats-panel,
-  .tag-cloud-list a
+  .stats-panel
 ) {
   background: rgba(0, 0, 0, var(--btf-surface-alpha, 0.1)) !important;
 }
@@ -594,15 +600,15 @@ html.has-dark-bg-pattern .layout > div:first-child:not(.nc) {
   border: none !important;
 }
 
-/* 行内代码：思源笔记 Neo 的做法 —— 底色不是压一层黑，
-   而是「当前文字色 10%」的浅色玻璃药丸，再加 12% 的细描边。
-   这样黑色线稿能透过药丸继续看得见，代码文字也不会糊在底色里。
-   （原来这里用的是 34% 黑药丸，线稿一压就全没了。） */
+/* 行内代码：跟主题色走 —— 底色 / 描边 / 字色都用 --btf-theme，
+   暗色下就是站内那套金色（#ffc848），底色是它的 12%。
+   之前这里是「白色 10% 玻璃药丸 + 正文浅色字」，
+   药丸和正文一个色调，代码直接淹没在段落里，扫一眼分不清哪些是代码。
+   （post.css 里那条是通用写法，这条只在「暗色 + 线稿背景」时补一点对比度。） */
 html.has-dark-bg-pattern .container code:not([class*='language-']):not(.hljs) {
-  background-color: rgba(255, 255, 255, 0.09) !important;
-  color: var(--btf-font-color) !important;
-  /* 用内阴影画那圈细描边：不会撑大行高，也不用改 border-width */
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+  background-color: color-mix(in srgb, var(--btf-theme) 12%, transparent) !important;
+  color: var(--btf-theme) !important;
+  outline: .5px solid color-mix(in srgb, var(--btf-theme) 32%, transparent) !important;
 }
 
 /* 引用块 */
@@ -2922,10 +2928,79 @@ html.search-open {
   opacity: .6;
 }
 
-/* 标签云暗色模式适配（浅底浅边 → 深底深边） */
-[data-theme='dark'] .tag-cloud-list a {
-  border-color: var(--btf-card-border);
-  box-shadow: 0 8px 16px -4px rgba(0, 0, 0, .35) !important;
+/* ---------- 标签页 / 分类页：胶囊（.tag-cloud-list）----------
+   /categories/ 和 /tags/ 用的是同一段模板
+   （themes/butterfly/layout/includes/page/{categories,tags}.pug），
+   渲染出来的都是 .tag-cloud-list.is-center > a，所以下面一套规则两边通用。
+
+   暗色下要解决的三件事（就是截图里看到的三个问题）：
+     1. 「偏暗」：胶囊原本被前面那条全局「所有卡片统一 10% 黑」的 :is()
+        规则接管，叠在 #242424 底色上比背景还暗，只剩一圈发丝边，
+        远看就是一排散落的文字，根本不像胶囊。
+        → 摘掉那条规则（见 4.1 节的 :is() 列表），暗色下改成
+          「比背景亮一档」的玻璃表面：rgba(255,255,255,.085) 叠在 #242424
+          上 ≈ #333333，一眼能看出是一块块胶囊。
+     2. 悬停时胶囊「消失」：悬停背景同样被那条 10% 黑 !important 压回去，
+        鼠标一碰反而比常态更暗，文字也被压成灰影。
+        → 悬停改成主题色（暗色下是金色 #ffc848）的半透明底 + 描边 + 白字，
+          既能看清是悬停态，又不会像实心金块那样在整排胶囊里太跳。
+     3. 悬停时压住邻居：主题的 translateY(-2px) scale(1.02) 会把胶囊
+        抬起来盖住相邻的那个。
+        → transform: none，常态和悬停都不位移、不缩放。
+        另外主题给 `[data-theme='dark'] .tag-cloud-list > a` 挂了
+        filter: brightness(.8)，把文字和底色一起压灰 → filter: none。
+
+   计数徽章跟着反色：常态是「亮一档的白块 + 浅字」，
+   悬停时在金底上反成「深色块 + 金色数字」。
+   特异性：这里的规则都带 html[data-theme='dark']（0,3,2）起底，
+   高于主题的 `.tag-cloud-list a:hover`（0,2,1）和
+   `[data-theme='dark'] .tag-cloud-list > a`（0,2,1），能稳定压住。 */
+
+html[data-theme='dark'] .tag-cloud-list.is-center a {
+  /* 表面：比背景亮一档的半透明白，底下透得出线稿 */
+  background: rgba(255, 255, 255, .085) !important;
+  border: 1px solid rgba(255, 255, 255, .16);
+  color: var(--btf-font-color) !important;
+  /* 主题的 brightness(.8) 会把文字一起压灰，暗色下直接关掉 */
+  filter: none;
+  /* 悬停只改颜色，不位移不缩放（否则会压住相邻的胶囊） */
+  transform: none !important;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .55) !important;
+}
+
+/* 有背景图案时（胶囊下面透出线稿），表面和边框各提亮一档 */
+html.has-dark-bg-pattern[data-theme='dark'] .tag-cloud-list.is-center a {
+  background: rgba(255, 255, 255, .095) !important;
+  border-color: rgba(255, 255, 255, .18);
+}
+
+/* 悬停：主题色的半透明底 + 主题色描边 + 白字
+   （暗色下主题色是金色 #ffc848，22% 的金色叠在 #242424 上 ≈ #54482c，
+    就是参考图里那种「暖琥珀」的调子；不直接上实心金，一排胶囊里
+    亮一块实心色太跳，半透明暖色既能看清是悬停态，又不喧宾夺主） */
+html[data-theme='dark'] .tag-cloud-list.is-center a:hover {
+  background: color-mix(in srgb, var(--btf-theme) 22%, transparent) !important;
+  border-color: var(--btf-theme);
+  color: #fff !important;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .65) !important;
+  transform: none !important;
+  filter: none;
+}
+
+/* 计数徽章：常态亮一档的白块 + 浅字；悬停时在金底上反成深色块 + 金色数字 */
+html[data-theme='dark'] .tag-cloud-list.is-center .tagsPageCount {
+  background: rgba(255, 255, 255, .14);
+  color: var(--btf-font-color);
+  opacity: .9;
+}
+
+html[data-theme='dark'] .tag-cloud-list.is-center a:hover .tagsPageCount {
+  /* 暖色底上的徽章：压深一档的小方块 + 主题色数字，
+     不要再用灰白块 —— 金底上压出来是一块发闷的土灰色，很难看 */
+  background: rgba(0, 0, 0, .22);
+  box-shadow: none;
+  color: var(--btf-theme);
+  opacity: 1;
 }
 
 /* ---------- 4.12 友情链接 ---------- */

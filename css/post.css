@@ -27,22 +27,28 @@
 }
 
 /* ---------- 行内代码 ----------
-   参考思源笔记的行内代码外观：颜色跟随正文，底色与描边都由
-   currentColor 生成，亮色 / 暗色主题自动适配。
+   写法对齐「轻舟」插件那套（就是参考图里的那段 CSS）：
+   底色、描边、字色全部跟着主题色走 —— 亮色是主题蓝 #425AEF，
+   暗色是主题金 #ffc848，用 --btf-theme 一个令牌自动切，
+   不用再为两个模式各写一套。
+   描边用 outline 而不是 border：不会撑大行高，也不用动 border-width。
    box-decoration-break: clone 让代码跨行折断后，每一段都保留
    完整的内边距、圆角和描边，而不是只在首尾两端生效。 */
 
 .container code:not([class*="language-"]):not(.hljs) {
-  margin: 0 4px;
-  padding: 2px 4px;
+  margin: 0 2px;
+  padding: .1em .38em;
   border: none;
   border-radius: 4px;
-  outline: .5px solid oklch(from currentColor l c h / .12);
+  outline: .5px solid color-mix(in srgb, var(--btf-theme) 26%, transparent);
   outline-offset: -.5px;
-  background-color: oklch(from currentColor l c h / .1);
-  color: inherit;
+  background-color: color-mix(in srgb, var(--btf-theme) 10%, transparent);
+  color: var(--btf-theme);
   box-shadow: none;
-  font-size: 14px;
+  font-size: .86em;
+  line-height: 1.4;
+  display: inline;
+  vertical-align: baseline;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
