@@ -1,0 +1,382 @@
+/* ==========================================================================
+   中控台（外观 / 主题色 / 字体）
+
+   面板本体由 source/js/lumina-console.js 渲染在 <body> 末尾，
+   这里只管长相：玻璃卡片、圆角、分段按钮、色板网格、字体药丸。
+   配色全部走站内的 --btf-* 令牌，所以中控台自己也会跟着主题色一起变。
+   ========================================================================== */
+
+/* ---------- 导航栏里的按钮 ---------- */
+
+#nav #nav-right #console-button > .site-page {
+  transition: background-color .3s, color .3s, box-shadow .3s;
+}
+
+/* 面板打开时按钮变成实心主题色，和参考图里那颗「选中」按钮一致 */
+#nav #nav-right #console-button.is-active > .site-page {
+  background: var(--btf-theme);
+  color: var(--btf-nav-hover-text);
+  box-shadow: 0 8px 12px -3px var(--btf-theme-op);
+}
+
+/* ---------- 面板 ---------- */
+
+.lumina-console {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 999;
+  width: min(760px, calc(100vw - 32px));
+  max-height: min(calc(100vh - 64px), 720px);
+  padding: 18px 22px 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid var(--btf-card-border);
+  border-radius: 22px;
+  background: var(--btf-console-bg, rgba(255, 255, 255, .92));
+  box-shadow: 0 20px 48px -16px rgba(0, 0, 0, .28), 0 2px 8px -2px rgba(0, 0, 0, .08);
+  backdrop-filter: blur(18px) saturate(1.2);
+  color: var(--btf-font-color);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -48%) scale(.96);
+  transition: opacity .22s ease, transform .22s ease, visibility .22s;
+}
+
+[data-theme='dark'] .lumina-console {
+  --btf-console-bg: rgba(26, 26, 30, .92);
+  box-shadow: 0 28px 68px -20px rgba(0, 0, 0, .78), 0 2px 10px -2px rgba(0, 0, 0, .45);
+}
+
+.lumina-console.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* 遮罩：把弹窗和页面内容拉开层次，点遮罩即可关闭 */
+.lumina-console-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background: rgba(0, 0, 0, .42);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .22s ease, visibility .22s;
+}
+
+.lumina-console-mask.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+[data-theme='light'] .lumina-console-mask {
+  background: rgba(28, 30, 38, .3);
+}
+
+.lumina-console::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lumina-console::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: var(--btf-card-border);
+}
+
+/* ---------- 标题栏 ---------- */
+
+.lumina-console__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+}
+
+.lumina-console__title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.lumina-console__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--btf-second-text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+
+.lumina-console__close:hover {
+  background: var(--btf-theme-op);
+  color: var(--btf-theme);
+}
+
+/* ---------- 分区 ---------- */
+
+.lumina-console__section {
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--btf-card-border);
+}
+
+.lumina-console__heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--btf-theme);
+}
+
+.lumina-console__heading-icon {
+  display: flex;
+  align-items: center;
+}
+
+.lumina-console__heading-icon svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lumina-console__hint-inline {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--btf-second-text);
+}
+
+/* ---------- 外观（浅色 / 深色 / 跟随系统） ---------- */
+
+.lumina-console__appearance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lumina-console__seg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 132px;
+  padding: 12px 18px;
+  border: 1px solid var(--btf-card-border);
+  border-radius: 12px;
+  background: var(--btf-card-bg);
+  color: var(--btf-font-color);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.lumina-console__seg svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lumina-console__seg:hover {
+  border-color: var(--btf-theme);
+  color: var(--btf-theme);
+}
+
+.lumina-console__seg.is-active {
+  border-color: var(--btf-theme);
+  background: var(--btf-theme);
+  color: var(--btf-nav-hover-text);
+}
+
+/* ---------- 主题色 ---------- */
+
+.lumina-console__palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+}
+
+.lumina-console__color {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 4px 8px;
+  border: 1px solid var(--btf-card-border);
+  border-radius: 12px;
+  background: var(--btf-card-bg);
+  color: var(--btf-font-color);
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, transform .2s;
+}
+
+.lumina-console__color:hover {
+  border-color: var(--btf-theme);
+  transform: translateY(-2px);
+}
+
+.lumina-console__color.is-active {
+  border-color: var(--btf-theme);
+  box-shadow: inset 0 0 0 1px var(--btf-theme);
+}
+
+.lumina-console__color.is-active::after {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  color: var(--btf-theme);
+  font-size: 11px;
+  content: '\2713';
+}
+
+/* 两个叠在一起的圆：左边是亮色模式的主色，右边是暗色模式的主色 */
+.lumina-console__swatch {
+  position: relative;
+  width: 34px;
+  height: 18px;
+}
+
+.lumina-console__swatch i {
+  position: absolute;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--btf-card-bg);
+  border-radius: 50%;
+}
+
+.lumina-console__swatch i:first-child {
+  left: 0;
+}
+
+.lumina-console__swatch i:last-child {
+  right: 0;
+}
+
+.lumina-console__color-name {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lumina-console__color-sub {
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--btf-second-text);
+}
+
+/* ---------- 字体 ---------- */
+
+.lumina-console__font-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+
+.lumina-console__font-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.lumina-console__font-label {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--btf-second-text);
+}
+
+.lumina-console__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lumina-console__pill {
+  padding: 5px 11px;
+  border: 1px solid var(--btf-card-border);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--btf-font-color);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.lumina-console__pill:hover {
+  border-color: var(--btf-theme);
+  color: var(--btf-theme);
+}
+
+.lumina-console__pill.is-active {
+  border-color: var(--btf-theme);
+  background: var(--btf-theme-op);
+  color: var(--btf-theme);
+}
+
+.lumina-console__note {
+  margin: 2px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--btf-second-text);
+}
+
+.lumina-console__note code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--btf-theme-op);
+  color: var(--btf-theme);
+  font-size: 11px;
+}
+
+/* ---------- 移动端：面板铺满，避免超出屏幕 ---------- */
+
+@media screen and (max-width: 768px) {
+  .lumina-console {
+    top: 50%;
+    left: 50%;
+    width: calc(100vw - 24px);
+    max-height: 76vh;
+    padding: 16px 16px 18px;
+    border-radius: 18px;
+  }
+
+  .lumina-console__palette {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .lumina-console__appearance {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .lumina-console__seg {
+    min-width: 0;
+    padding: 10px 4px;
+  }
+
+  .lumina-console__font-grid {
+    grid-template-columns: 1fr;
+  }
+}

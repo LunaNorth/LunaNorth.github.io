@@ -2130,6 +2130,11 @@ html.has-dark-bg-pattern .container td {
 #rightside > div > button,
 #rightside > div > a {
   box-shadow: none;
+  /* 图标常态就用悬停时的颜色。
+     主题把 --btn-color 映射成了正文色（深灰），但这些按钮的底色是
+     --btn-bg（主题色），深字压在主题色上几乎看不清；
+     --btf-nav-hover-text 会跟着主题色亮度走：蓝底白字、金底深字。 */
+  color: var(--btf-nav-hover-text);
 }
 
 #rightside > div > button:hover,
@@ -3680,51 +3685,52 @@ html.has-dark-bg-pattern[data-theme='dark'] .post #page-header.post-bg:not(.not-
 }
 
 /* ==========================================================================
-   深色模式：主题交互色覆盖
+   主题交互色跟随 --btf-theme
 
    Butterfly 把 _config.butterfly.yml 的 theme_color.main 在构建时编译成字面量
-   #425aef（写在 css/index.css 里），深色模式不会跟着 --btf-theme 变，
-   于是暗色下 hover 出来的还是亮色的蓝。
+   #425aef（写在 css/index.css 里），不会跟着 --btf-theme 变 ——
+   深色下 hover 出来的是亮色的蓝；中控台换了主题色之后，
+   浅色模式同样会残留旧蓝。
 
-   下面用 [data-theme="dark"] 前缀提高优先级、只覆盖深色模式；浅色保持原样。
-   只处理 color / border-color，不碰 background —— 深色主色是黄色，
-   拿它当底色再配白字会看不清。
+   所以下面这份清单改成明暗通用：主题色怎么变，这些交互色就怎么变。
+   只处理 color / border-color，不碰 background —— 主色拿来做底色时
+   还要看明暗（浅色主色 + 白字看不清），交给各自的规则处理。
    若日后升级主题后又有遗漏，重新生成这份列表即可。
    ========================================================================== */
 
-[data-theme="dark"] a:hover {
+a:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] .container .highlight-tools i:hover {
+.container .highlight-tools i:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] .article-sort-item.year:hover:before {
+.article-sort-item.year:hover:before {
   border-color: var(--btf-theme);
 }
 
-[data-theme="dark"] .article-sort-item-title:hover {
+.article-sort-item-title:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] .category-lists .category-list a:hover {
+.category-lists .category-list a:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] #recent-posts .recent-post-item >.recent-post-info > .article-title:hover {
+#recent-posts .recent-post-item >.recent-post-info > .article-title:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] #recent-posts .recent-post-item >.recent-post-info > .article-meta-wrap a:hover {
+#recent-posts .recent-post-item >.recent-post-info > .article-meta-wrap a:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] #article-container .shuoshuo-footer .shuoshuo-tag {
+#article-container .shuoshuo-footer .shuoshuo-tag {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] #article-container .shuoshuo-footer .shuoshuo-comment-btn:hover {
+#article-container .shuoshuo-footer .shuoshuo-comment-btn:hover {
   color: var(--btf-theme);
 }
 
@@ -3740,77 +3746,88 @@ html.has-dark-bg-pattern[data-theme='dark'] .post #page-header.post-bg:not(.not-
   opacity: .9;
 }
 
-[data-theme="dark"] #aside-content .aside-list > .aside-list-item .content > .title:hover,
-[data-theme="dark"] #aside-content .aside-list > .aside-list-item .content > .comment:hover {
-  color: var(--btf-theme);
-}
-
-[data-theme="dark"] #aside-content #card-toc .toc-content .toc-link:hover {
-  color: var(--btf-theme);
-}
-
-[data-theme="dark"] .site-data > a:hover div {
+/* 浅色模式：侧栏标签云悬停跟随主题色（主题写死的是 #425aef） */
+#aside-content .card-tags .card-tag-cloud a:hover {
   color: var(--btf-theme) !important;
 }
 
-[data-theme="dark"] #footer a:hover {
+/* 浅色模式：文字选中色跟随主题色（深色那条在文件后面单独处理） */
+*::selection {
+  background: var(--btf-theme);
+  color: #fff;
+}
+
+#aside-content .aside-list > .aside-list-item .content > .title:hover,
+#aside-content .aside-list > .aside-list-item .content > .comment:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] #page-header.nav-fixed #nav #blog-info:hover {
+#aside-content #card-toc .toc-content .toc-link:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] #page-header.nav-fixed #nav a:hover,
-[data-theme="dark"] #page-header.nav-fixed #nav span.site-page:hover,
-[data-theme="dark"] #page-header.nav-fixed #nav #toggle-menu:hover {
+.site-data > a:hover div {
+  color: var(--btf-theme) !important;
+}
+
+#footer a:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] #post-info #post-meta a:hover {
+#page-header.nav-fixed #nav #blog-info:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] .container a {
+#page-header.nav-fixed #nav a:hover,
+#page-header.nav-fixed #nav span.site-page:hover,
+#page-header.nav-fixed #nav #toggle-menu:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] #post .tag_share .post-meta__tags {
+#post-info #post-meta a:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] #waline-wrap {
+.container a {
+  color: var(--btf-theme);
+}
+
+#post .tag_share .post-meta__tags {
+  color: var(--btf-theme);
+}
+
+#waline-wrap {
   --waline-theme-color: var(--btf-theme);
   --waline-active-color: var(--btf-theme);
 }
 
-[data-theme="dark"] .container .tabs > .tab-to-top button:hover {
+.container .tabs > .tab-to-top button:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] .container .timeline .timeline-item:hover .item-circle:before {
+.container .timeline .timeline-item:hover .item-circle:before {
   border-color: var(--btf-theme);
 }
 
-[data-theme="dark"] .search-dialog .search-nav {
+.search-dialog .search-nav {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] .search-dialog .search-nav .search-close-button:hover {
+.search-dialog .search-nav .search-close-button:hover {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] .search-dialog .search-result-list .local-search-hit-item[value]::before,
-[data-theme="dark"] .search-dialog .ais-Hits-list .local-search-hit-item[value]::before,
-[data-theme="dark"] .search-dialog .search-result-list .ais-Hits-item[value]::before,
-[data-theme="dark"] .search-dialog .ais-Hits-list .ais-Hits-item[value]::before {
+.search-dialog .search-result-list .local-search-hit-item[value]::before,
+.search-dialog .ais-Hits-list .local-search-hit-item[value]::before,
+.search-dialog .search-result-list .ais-Hits-item[value]::before,
+.search-dialog .ais-Hits-list .ais-Hits-item[value]::before {
   color: var(--btf-theme);
 }
 
-[data-theme="dark"] .search-dialog .search-result-list .local-search-hit-item a:hover,
-[data-theme="dark"] .search-dialog .ais-Hits-list .local-search-hit-item a:hover,
-[data-theme="dark"] .search-dialog .search-result-list .ais-Hits-item a:hover,
-[data-theme="dark"] .search-dialog .ais-Hits-list .ais-Hits-item a:hover {
+.search-dialog .search-result-list .local-search-hit-item a:hover,
+.search-dialog .ais-Hits-list .local-search-hit-item a:hover,
+.search-dialog .search-result-list .ais-Hits-item a:hover,
+.search-dialog .ais-Hits-list .ais-Hits-item a:hover {
   color: var(--btf-theme);
 }
 
