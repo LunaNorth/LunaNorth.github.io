@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" width="1440" height="420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="学习路线">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#161a29"/>
+      <stop offset="0.5" stop-color="#1c2136"/>
+      <stop offset="1" stop-color="#121624"/>
+    </linearGradient>
+
+    <radialGradient id="glow" cx="0.74" cy="0.26" r="0.62">
+      <stop offset="0" stop-color="#ffc848" stop-opacity="0.20"/>
+      <stop offset="0.55" stop-color="#ffc848" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#ffc848" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowCool" cx="0.16" cy="0.78" r="0.55">
+      <stop offset="0" stop-color="#6f8bff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#6f8bff" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="route" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#5b7bff"/>
+      <stop offset="0.5" stop-color="#8fb6f0"/>
+      <stop offset="1" stop-color="#ffc848"/>
+    </linearGradient>
+
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e1220" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0b0e18" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.7" cy="1.7" r="1.15" fill="#ffffff" opacity="0.07"/>
+    </pattern>
+
+    <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M72 0H0V72" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- 底色 -->
+  <rect width="1440" height="420" fill="url(#bg)"/>
+  <rect width="1440" height="420" fill="url(#grid)"/>
+  <rect width="1440" height="420" fill="url(#dots)"/>
+  <rect width="1440" height="420" fill="url(#glow)"/>
+  <rect width="1440" height="420" fill="url(#glowCool)"/>
+
+  <!-- 远山剪影 -->
+  <path d="M0 300 L150 236 L268 278 L410 196 L560 262 L700 178 L840 250 L1010 168 L1180 246 L1320 198 L1440 258 L1440 420 L0 420 Z"
+        fill="url(#ridge)"/>
+  <path d="M0 344 L120 300 L260 336 L400 278 L540 330 L700 268 L860 322 L1020 274 L1180 316 L1330 282 L1440 320 L1440 420 L0 420 Z"
+        fill="#080b13" opacity="0.55"/>
+
+  <!-- 学习路线 -->
+  <path d="M-30 352 C 170 352 232 268 402 272 C 570 276 630 336 792 286 C 946 238 1010 158 1210 172 C 1310 178 1380 150 1470 118"
+        fill="none" stroke="url(#route)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.5 15" opacity="0.95"/>
+
+  <!-- 里程碑：颜色对应 学习中 / 计划中 / 已完成 / 未开始 -->
+  <g>
+    <circle cx="402" cy="272" r="16" fill="#ffc848" opacity="0.18"/>
+    <circle cx="402" cy="272" r="7" fill="#ffc848"/>
+
+    <circle cx="792" cy="286" r="16" fill="#8fb6f0" opacity="0.18"/>
+    <circle cx="792" cy="286" r="7" fill="#8fb6f0"/>
+
+    <circle cx="1210" cy="172" r="16" fill="#86d3ae" opacity="0.18"/>
+    <circle cx="1210" cy="172" r="7" fill="#86d3ae"/>
+
+    <circle cx="170" cy="330" r="11" fill="#9a9aa8" opacity="0.16"/>
+    <circle cx="170" cy="330" r="5" fill="#9a9aa8"/>
+  </g>
+
+  <!-- 终点小旗 -->
+  <g transform="translate(1326 96)">
+    <path d="M0 0 L0 56" stroke="#ffc848" stroke-width="3" stroke-linecap="round"/>
+    <path d="M2 4 L46 16 L2 30 Z" fill="#ffc848"/>
+  </g>
+
+  <!-- 右上角几颗星点 -->
+  <g fill="#ffffff">
+    <circle cx="560" cy="96" r="1.8" opacity="0.5"/>
+    <circle cx="640" cy="150" r="1.2" opacity="0.35"/>
+    <circle cx="905" cy="82" r="1.6" opacity="0.45"/>
+    <circle cx="1010" cy="120" r="1.1" opacity="0.3"/>
+    <circle cx="330" cy="120" r="1.3" opacity="0.3"/>
+  </g>
+</svg>
