@@ -248,10 +248,15 @@ div#swiper_container {
     display:-ms-inline-flexbox;
     display:inline-box;
     display:inline-flex;
-    background-color:var(--btn-bg);
+    /* 底色跟着主题色走，文字就必须跟着主题色的明度走，
+       否则亮色模式下会出现「深色字压在主题色上」的情况（比如 Wolai 的暗红），
+       移动端这个按钮是通栏的，一眼就能看出字看不清。
+       --btf-nav-hover-text 就是站内专门用来压在主题色上的对比色：
+       深色主题色配白字，浅色主题色配深字，亮暗两套模式都对。 */
+    background-color:var(--btf-theme);
     padding:4px 14px;
     border-radius:8px;
-    color:var(--btn-color);
+    color:var(--btf-nav-hover-text);
     text-decoration:none;
     font-weight:500;
     -webkit-box-pack:center;
@@ -265,8 +270,9 @@ div#swiper_container {
     display:none
 }
 .blog-slider__button:hover {
-    background-color:var(--btn-hover-color);
-    color:var(--btn-color)
+    background-color:var(--btf-theme);
+    color:var(--btf-nav-hover-text);
+    filter:brightness(1.08)
 }
 .blog-slider .swiper-container-horizontal>.swiper-pagination-bullets, .blog-slider .swiper-pagination-custom, .blog-slider .swiper-pagination-fraction {
     bottom:10px;
