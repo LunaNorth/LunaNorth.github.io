@@ -8,7 +8,7 @@
   const CONSOLE = window.LUMINA_CONSOLE
   if (!CONSOLE) return
 
-  const { presets, fonts, state, applyAccent, applyFonts, applyAppearance, save } = CONSOLE
+  const { presets, fonts, state, defaults, applyAccent, applyFonts, applyAppearance, save } = CONSOLE
 
   const button = document.getElementById('console-button')
   if (!button) return
@@ -82,7 +82,8 @@
 
   // 主题色
   const accentSection = section('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M4.5 9h15M4.5 15h15"/></svg>', '主题色')
-  const accentHint = el('span', 'lumina-console__hint-inline', '默认 Lumina')
+  // 这句「默认 XXX」跟 _config.butterfly.yml 里的 console.accent 保持一致
+  const accentHint = el('span', 'lumina-console__hint-inline', `默认 ${(defaults && defaults.accentName) || presets[0].name}`)
   accentSection.querySelector('.lumina-console__heading').appendChild(accentHint)
   const palette = el('div', 'lumina-console__palette')
   presets.forEach(preset => {

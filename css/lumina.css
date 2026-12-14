@@ -6,13 +6,17 @@
    约定：
      - 全部选择器以 .lumina- 为前缀，且都作用在 .lumina-app 内，不污染博客其他页面；
      - 颜色与尺寸写成 --lumina-* 令牌，深浅色只改令牌；
-     - 浅色令牌取自截图实测值，主色 #008241。
+     - 主色（--lumina-primary）跟随站点主题色 --btf-theme，
+       中控台换色后整页跟着换；其余中性色仍是截图实测值。
    ========================================================================== */
 
 /* ---------- 1. 令牌 ---------- */
 
 .lumina-app {
-  --lumina-primary: #008241;
+  /* 主色跟随站点主题色：中控台换色后，轻语页同步换。
+     --btf-nav-hover-text 是「压在主题色上的文字色」，
+     会按主题色亮度自动在白字 / 深字之间切换。 */
+  --lumina-primary: var(--btf-theme, #008241);
   --lumina-mix-base: #ffffff;
   --lumina-primary-lightest: color-mix(in srgb, var(--lumina-primary) 21%, var(--lumina-mix-base));
   --lumina-primary-lighter: color-mix(in srgb, var(--lumina-primary) 38%, var(--lumina-mix-base));
@@ -29,7 +33,7 @@
   --lumina-on-surface-light: #8f8f91;
   --lumina-border: #d9d9db;
   --lumina-list-hover: rgba(0, 0, 0, .05);
-  --lumina-on-primary: #ffffff;
+  --lumina-on-primary: var(--btf-nav-hover-text, #ffffff);
 
   --lumina-font-size: 16px;
   --lumina-line-height: 1.9;
@@ -37,8 +41,8 @@
 }
 
 [data-theme="dark"] .lumina-app {
-  /* 深色下调一档绿，避免整块荧光 */
-  --lumina-primary: #2fa864;
+  /* 深色下同样跟随站点主题色（默认是暗色主题的金色） */
+  --lumina-primary: var(--btf-theme, #ffc848);
   --lumina-mix-base: #1b1c20;
   --lumina-bg: #1b1c20;
   --lumina-card-bg: #1b1c20;
@@ -50,8 +54,8 @@
   --lumina-on-surface-light: #8b8d99;
   --lumina-border: #3d3d3f;
   --lumina-list-hover: rgba(255, 255, 255, .07);
-  --lumina-on-primary: #14161a;
-  /* 热力图色阶：深色下用「半透明绿叠加」，格子越多越亮（浅色仍走 primary-* 令牌） */
+  --lumina-on-primary: var(--btf-nav-hover-text, #14161a);
+  /* 热力图色阶：深色下用「半透明主题色叠加」，格子越多越亮（浅色仍走 primary-* 令牌） */
   --lumina-heat-1: color-mix(in srgb, var(--lumina-primary) 45%, transparent);
   --lumina-heat-2: color-mix(in srgb, var(--lumina-primary) 62%, transparent);
   --lumina-heat-3: color-mix(in srgb, var(--lumina-primary) 80%, transparent);
