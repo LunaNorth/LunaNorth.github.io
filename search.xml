@@ -72,6 +72,13 @@
         </div>
       </div><h2 class="tl-month-anchor" id="tl-2026-12">2026-12</h2><div class='timeline-item'>
         <div class='timeline-item-title'>
+          <div class='item-circle'><p>2026-12-19 21:18</p>
+</div>
+        </div>
+        <div class='timeline-item-content'><p>好冷 ，刚才加班处理了下问题  </p>
+</div>
+      </div><div class='timeline-item'>
+        <div class='timeline-item-title'>
           <div class='item-circle'><p>2026-12-01 13:43</p>
 </div>
         </div>
@@ -293,84 +300,6 @@
       </tags>
   </entry>
   <entry>
-    <title>使用100%缩放比例重新启动Visual Studio 界面模糊的解决方案</title>
-    <url>/posts/dcdb.html</url>
-    <content><![CDATA[<h3 id="问题描述"><a href="#问题描述" class="headerlink" title="问题描述"></a><span data-type="text" style="color: var(--b3-font-color8);">问题描述</span></h3><p>建议：如果是刚开始写WinForm项目 ，建议刚开始就去进行一个替换 ，要不然后面会很麻烦的 ，不仅要计算size 还要去 计算 location 的值</p>
-<p>昨天碰到了这个问题 ，当时设置完之后界面就非常的模糊 ，虽然说界面变大了 ，但是看着异常难受 ，很模糊</p>
-<h3 id="解决方案"><a href="#解决方案" class="headerlink" title="解决方案"></a><span data-type="text" style="color: var(--b3-font-color8);">解决方案</span></h3><ol>
-<li><p>新建​<code>应用程序清单文件（Application Manifest File）</code>​ ， 保持默认名称 ​<code>app.manifest</code>，点击添加。</p>
-</li>
-<li><p>找到这段代码：</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202510/3509019-20251004072422062-1722481762.png" alt="image"></p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">application</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;urn:schemas-microsoft-com:asm.v3&quot;</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">windowsSettings</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">dpiAware</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/SMI/2005/WindowsSettings&quot;</span>&gt;</span>true<span class="hljs-tag">&lt;/<span class="hljs-name">dpiAware</span>&gt;</span><br>  <span class="hljs-tag">&lt;/<span class="hljs-name">windowsSettings</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">application</span>&gt;</span><br></code></pre></td></tr></table></figure>
-</li>
-<li><p>替换DPI相关配置：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">application</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;urn:schemas-microsoft-com:asm.v3&quot;</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">windowsSettings</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">dpiAware</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/SMI/2005/WindowsSettings&quot;</span>&gt;</span>true/pm<span class="hljs-tag">&lt;/<span class="hljs-name">dpiAware</span>&gt;</span><br>    <span class="hljs-comment">&lt;!-- Windows 10 1703+ 支持 Per-Monitor v2 --&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">dpiAwareness</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/SMI/2016/WindowsSettings&quot;</span>&gt;</span>permonitorv2,permonitor<span class="hljs-tag">&lt;/<span class="hljs-name">dpiAwareness</span>&gt;</span><br>     <span class="hljs-comment">&lt;!-- 保留长路径支持（如果需要） --&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">longPathAware</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/SMI/2016/WindowsSettings&quot;</span>&gt;</span>true<span class="hljs-tag">&lt;/<span class="hljs-name">longPathAware</span>&gt;</span><br>  <span class="hljs-tag">&lt;/<span class="hljs-name">windowsSettings</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">application</span>&gt;</span><br></code></pre></td></tr></table></figure>
-</li>
-<li><p>保存文件，重新生成项目即可生效。</p>
-</li>
-</ol>
-<h3 id="替换方案-尺寸不一致解决方案"><a href="#替换方案-尺寸不一致解决方案" class="headerlink" title="替换方案(尺寸不一致解决方案)"></a><span data-type="text" style="color: var(--b3-font-color8);">替换方案(尺寸不一致解决方案)</span></h3><p>因为你刚替换完 ，尺寸与原来的是不一致的 ，所以就需要进一步的替换原先的尺寸</p>
-<hr>
-<p>在 DPI 感知的应用程序中，当系统缩放比例从 100% 变为 150% 时，界面元素的实际像素尺寸计算遵循   <strong>“逻辑尺寸 × 缩放比例 &#x3D; 实际像素尺寸”</strong>   的规则。以下是具体说明：</p>
-<p>假设在 100% 缩放时，某按钮的逻辑尺寸为宽度 100 像素、高度 30 像：</p>
-<ul>
-<li>100% 缩放（系数 1.0）：实际像素尺寸 = 100 × 1.0 = 100 像素（宽），30 × 1.0 = 30 像素（高）。</li>
-<li>150% 缩放（系数 1.5）：实际像素尺寸 = 100 × 1.5 = 150 像素（宽），30 × 1.5 = 45 像素（高）。</li>
-</ul>
-<p><span data-type="text" style="color: var(--b3-font-color3);">举例说明：尺寸计算表（基准：89 × 31）</span></p>
-<table>
-<thead>
-<tr>
-<th>缩放比例</th>
-<th>缩放系数</th>
-<th>实际宽度（像素）</th>
-<th>实际高度（像素）</th>
-<th>计算逻辑</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>100%</td>
-<td>1.0</td>
-<td>89</td>
-<td>31</td>
-<td>89 × 1.0 = 89；31 × 1.0 = 31</td>
-</tr>
-<tr>
-<td>150%</td>
-<td>1.5</td>
-<td>133.5</td>
-<td>46.5</td>
-<td>89 × 1.5 = 133.5；31 × 1.5 = 46.5</td>
-</tr>
-</tbody></table>
-<hr>
-<p>在 WinForms 应用中开启 DPI 感知后，系统缩放比例从 100% 变为 150% 时，​<code>Location</code>​（控件位置，即 X、Y 坐标）的计算核心遵循   <strong>“基准逻辑坐标 × 缩放系数（150%</strong>     <strong>&#x3D;</strong>   <strong>1.5）&#x3D;</strong>   <strong>实际像素坐标”</strong>   规则，同时需结合 WinForms 的 DPI 适配机制（尤其是 .NET Framework 4.6+ 或 .NET Core 3.0+ 的高 DPI 支持），具体细节如下：</p>
-<p>一、核心计算逻辑（手动计算场景）</p>
-<p>若需手动计算 ​<code>Location</code>，需明确两个前提：</p>
-<ol>
-<li><strong>基准坐标</strong>​：100% 缩放时，控件在代码中定义的 ​<code>Location</code>​（如 ​<code>new Point(20, 30)</code>​，即 X=20，Y=30），这是 “逻辑坐标”，对应 100% 缩放时的实际像素。</li>
-<li><strong>缩放系数</strong>​：系统缩放比例对应的系数（100% = 1.0，150% = 1.5）。</li>
-</ol>
-<p>计算公式：：实际像素坐标（150% 缩放）&#x3D; 基准逻辑坐标 × 1.5</p>
-<p>示例：</p>
-<p>假设 100% 缩放时控件基准 ​<code>Location</code>​ 为 ​<code>(14, 6)</code>​（X=14，Y=6）：</p>
-<ul>
-<li>100% 缩放（系数 1.0）：实际坐标 = ​<code>(14×1.0, 6×1.0)</code>​ = ​<code>(14, 6)</code>（像素）。</li>
-<li>150% 缩放（系数 1.5）：实际坐标 = ​<code>(14×1.5, 6×1.5)</code>​ = ​<code>(21, 9)</code>（像素）。</li>
-</ul>
-<hr>
-<h3 id="写到最后"><a href="#写到最后" class="headerlink" title="写到最后"></a>写到最后</h3><p>当然还有像这种自动适配的 ，不需要手动计算 ，就比如DPI自动缩放功能 ，但是我目前还不会这个 ，想着项目刚开始 ，就先以最简单的开始做起 ，也避免了代码中诸多的麻烦所在</p>
-<p>‍</p>
-]]></content>
-      <categories>
-        <category>WinForm</category>
-      </categories>
-      <tags>
-        <tag>问题记录</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Lumina日志</title>
     <url>/posts/286c.html</url>
     <content><![CDATA[<div class="timeline orange"><div class='timeline-item headline'>
@@ -556,18 +485,81 @@
       </tags>
   </entry>
   <entry>
-    <title>发文反思</title>
-    <url>/posts/aef5.html</url>
-    <content><![CDATA[<p><a href="https://lunanorth.netlify.app/posts/fc">Prism 启动流程与导航时机详解</a> 这篇文章是昨天发的 ，但是我在看笔记的时候却发现有很多我不懂的地方以及我甚至都没有去进行验证和标记就开始往上发 ，这跟凑文章数有什么区别 ，我想起来了我重构博客的一个最大的原因就是我之前许多的笔记都没有看我就一股脑的往上发了 ，可以看下<a href="https://lunanorth.netlify.app/posts/56b9">博客重构随记</a> 这个</p>
-<p>这极大的违背了我的一个初衷 ，当然我不会删掉这篇笔记 ，也是用来警示我自己吧 ，希望我以后发文的话是我自己看过并修改的 ，而不是看都不看就往上面发了</p>
-<p>后面就是继续学习了 ，刚好也到了周末了 ，准备复习下本周的学习记录</p>
-<p>还有就是我准备重建一个看板相关的外挂标签 ，看看今天有没有时间给做出来吧</p>
+    <title>使用100%缩放比例重新启动Visual Studio 界面模糊的解决方案</title>
+    <url>/posts/dcdb.html</url>
+    <content><![CDATA[<h3 id="问题描述"><a href="#问题描述" class="headerlink" title="问题描述"></a><span data-type="text" style="color: var(--b3-font-color8);">问题描述</span></h3><p>建议：如果是刚开始写WinForm项目 ，建议刚开始就去进行一个替换 ，要不然后面会很麻烦的 ，不仅要计算size 还要去 计算 location 的值</p>
+<p>昨天碰到了这个问题 ，当时设置完之后界面就非常的模糊 ，虽然说界面变大了 ，但是看着异常难受 ，很模糊</p>
+<h3 id="解决方案"><a href="#解决方案" class="headerlink" title="解决方案"></a><span data-type="text" style="color: var(--b3-font-color8);">解决方案</span></h3><ol>
+<li><p>新建​<code>应用程序清单文件（Application Manifest File）</code>​ ， 保持默认名称 ​<code>app.manifest</code>，点击添加。</p>
+</li>
+<li><p>找到这段代码：</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202510/3509019-20251004072422062-1722481762.png" alt="image"></p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">application</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;urn:schemas-microsoft-com:asm.v3&quot;</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">windowsSettings</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">dpiAware</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/SMI/2005/WindowsSettings&quot;</span>&gt;</span>true<span class="hljs-tag">&lt;/<span class="hljs-name">dpiAware</span>&gt;</span><br>  <span class="hljs-tag">&lt;/<span class="hljs-name">windowsSettings</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">application</span>&gt;</span><br></code></pre></td></tr></table></figure>
+</li>
+<li><p>替换DPI相关配置：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">application</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;urn:schemas-microsoft-com:asm.v3&quot;</span>&gt;</span><br>  <span class="hljs-tag">&lt;<span class="hljs-name">windowsSettings</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">dpiAware</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/SMI/2005/WindowsSettings&quot;</span>&gt;</span>true/pm<span class="hljs-tag">&lt;/<span class="hljs-name">dpiAware</span>&gt;</span><br>    <span class="hljs-comment">&lt;!-- Windows 10 1703+ 支持 Per-Monitor v2 --&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">dpiAwareness</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/SMI/2016/WindowsSettings&quot;</span>&gt;</span>permonitorv2,permonitor<span class="hljs-tag">&lt;/<span class="hljs-name">dpiAwareness</span>&gt;</span><br>     <span class="hljs-comment">&lt;!-- 保留长路径支持（如果需要） --&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">longPathAware</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/SMI/2016/WindowsSettings&quot;</span>&gt;</span>true<span class="hljs-tag">&lt;/<span class="hljs-name">longPathAware</span>&gt;</span><br>  <span class="hljs-tag">&lt;/<span class="hljs-name">windowsSettings</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">application</span>&gt;</span><br></code></pre></td></tr></table></figure>
+</li>
+<li><p>保存文件，重新生成项目即可生效。</p>
+</li>
+</ol>
+<h3 id="替换方案-尺寸不一致解决方案"><a href="#替换方案-尺寸不一致解决方案" class="headerlink" title="替换方案(尺寸不一致解决方案)"></a><span data-type="text" style="color: var(--b3-font-color8);">替换方案(尺寸不一致解决方案)</span></h3><p>因为你刚替换完 ，尺寸与原来的是不一致的 ，所以就需要进一步的替换原先的尺寸</p>
+<hr>
+<p>在 DPI 感知的应用程序中，当系统缩放比例从 100% 变为 150% 时，界面元素的实际像素尺寸计算遵循   <strong>“逻辑尺寸 × 缩放比例 &#x3D; 实际像素尺寸”</strong>   的规则。以下是具体说明：</p>
+<p>假设在 100% 缩放时，某按钮的逻辑尺寸为宽度 100 像素、高度 30 像：</p>
+<ul>
+<li>100% 缩放（系数 1.0）：实际像素尺寸 = 100 × 1.0 = 100 像素（宽），30 × 1.0 = 30 像素（高）。</li>
+<li>150% 缩放（系数 1.5）：实际像素尺寸 = 100 × 1.5 = 150 像素（宽），30 × 1.5 = 45 像素（高）。</li>
+</ul>
+<p><span data-type="text" style="color: var(--b3-font-color3);">举例说明：尺寸计算表（基准：89 × 31）</span></p>
+<table>
+<thead>
+<tr>
+<th>缩放比例</th>
+<th>缩放系数</th>
+<th>实际宽度（像素）</th>
+<th>实际高度（像素）</th>
+<th>计算逻辑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>100%</td>
+<td>1.0</td>
+<td>89</td>
+<td>31</td>
+<td>89 × 1.0 = 89；31 × 1.0 = 31</td>
+</tr>
+<tr>
+<td>150%</td>
+<td>1.5</td>
+<td>133.5</td>
+<td>46.5</td>
+<td>89 × 1.5 = 133.5；31 × 1.5 = 46.5</td>
+</tr>
+</tbody></table>
+<hr>
+<p>在 WinForms 应用中开启 DPI 感知后，系统缩放比例从 100% 变为 150% 时，​<code>Location</code>​（控件位置，即 X、Y 坐标）的计算核心遵循   <strong>“基准逻辑坐标 × 缩放系数（150%</strong>     <strong>&#x3D;</strong>   <strong>1.5）&#x3D;</strong>   <strong>实际像素坐标”</strong>   规则，同时需结合 WinForms 的 DPI 适配机制（尤其是 .NET Framework 4.6+ 或 .NET Core 3.0+ 的高 DPI 支持），具体细节如下：</p>
+<p>一、核心计算逻辑（手动计算场景）</p>
+<p>若需手动计算 ​<code>Location</code>，需明确两个前提：</p>
+<ol>
+<li><strong>基准坐标</strong>​：100% 缩放时，控件在代码中定义的 ​<code>Location</code>​（如 ​<code>new Point(20, 30)</code>​，即 X=20，Y=30），这是 “逻辑坐标”，对应 100% 缩放时的实际像素。</li>
+<li><strong>缩放系数</strong>​：系统缩放比例对应的系数（100% = 1.0，150% = 1.5）。</li>
+</ol>
+<p>计算公式：：实际像素坐标（150% 缩放）&#x3D; 基准逻辑坐标 × 1.5</p>
+<p>示例：</p>
+<p>假设 100% 缩放时控件基准 ​<code>Location</code>​ 为 ​<code>(14, 6)</code>​（X=14，Y=6）：</p>
+<ul>
+<li>100% 缩放（系数 1.0）：实际坐标 = ​<code>(14×1.0, 6×1.0)</code>​ = ​<code>(14, 6)</code>（像素）。</li>
+<li>150% 缩放（系数 1.5）：实际坐标 = ​<code>(14×1.5, 6×1.5)</code>​ = ​<code>(21, 9)</code>（像素）。</li>
+</ul>
+<hr>
+<h3 id="写到最后"><a href="#写到最后" class="headerlink" title="写到最后"></a>写到最后</h3><p>当然还有像这种自动适配的 ，不需要手动计算 ，就比如DPI自动缩放功能 ，但是我目前还不会这个 ，想着项目刚开始 ，就先以最简单的开始做起 ，也避免了代码中诸多的麻烦所在</p>
+<p>‍</p>
 ]]></content>
       <categories>
-        <category>闲聊杂谈</category>
+        <category>WinForm</category>
       </categories>
       <tags>
-        <tag>随记</tag>
+        <tag>问题记录</tag>
       </tags>
   </entry>
   <entry>
@@ -586,6 +578,43 @@
 <p>说起重构的话 ，起始并不容易 ，主题选择之后就开始着手准备魔改 ，是的没听错 ，又是新的一轮魔改 ，不过还好有了AI的协助大部分都给解决了还剩一些细节上的去等着我发现 ，在我连续不断的改了3天之后终于是可以勉强使用了 ，不过结果还是令我很满意的 ，也发现自己的很多不足 ，后面我也准备慢慢的去认真生活 ，认真记录了</p>
 <p>最后就是希望自己可以坚持下去 ，不会中途放弃 ，坚持记录自己所思所想！</p>
 <p>好了 ，我要去着手准备重构轻舟这个插件了 ，打通思源笔记一键发布Hexo的流程！</p>
+]]></content>
+      <categories>
+        <category>闲聊杂谈</category>
+      </categories>
+      <tags>
+        <tag>随记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>发文反思</title>
+    <url>/posts/aef5.html</url>
+    <content><![CDATA[<p><a href="https://lunanorth.netlify.app/posts/fc">Prism 启动流程与导航时机详解</a> 这篇文章是昨天发的 ，但是我在看笔记的时候却发现有很多我不懂的地方以及我甚至都没有去进行验证和标记就开始往上发 ，这跟凑文章数有什么区别 ，我想起来了我重构博客的一个最大的原因就是我之前许多的笔记都没有看我就一股脑的往上发了 ，可以看下<a href="https://lunanorth.netlify.app/posts/56b9">博客重构随记</a> 这个</p>
+<p>这极大的违背了我的一个初衷 ，当然我不会删掉这篇笔记 ，也是用来警示我自己吧 ，希望我以后发文的话是我自己看过并修改的 ，而不是看都不看就往上面发了</p>
+<p>后面就是继续学习了 ，刚好也到了周末了 ，准备复习下本周的学习记录</p>
+<p>还有就是我准备重建一个看板相关的外挂标签 ，看看今天有没有时间给做出来吧</p>
+]]></content>
+      <categories>
+        <category>闲聊杂谈</category>
+      </categories>
+      <tags>
+        <tag>随记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>更换文章字体记录</title>
+    <url>/posts/210a.html</url>
+    <content><![CDATA[<p>今天在逛魔改文章的时候 ，偶然发现 <a href="https://blog.june-pj.cn/">june佬的博客</a> 中有提到可以更换博客字体 ，文章：<a href="https://blog.june-pj.cn/posts/8a0c5a62/">Butterfly美化总结</a> ，然后来了兴趣更换下自己的博客字体看看样式 ，下面这些都是测试得来的 ，准备更换成动态的 ，不同的字体显示的效果不同 ，同时将字体进行一个压缩即可</p>
+<p>通过测试最后决定当切换字体后 ，字体大小改为：16.5px , 描边为：0.15</p>
+<p>也就是：</p>
+<figure class="highlight js"><table><tr><td class="code"><pre><code class="hljs js"><span class="hljs-attr">size</span>: <span class="hljs-string">&#x27;16.5px&#x27;</span>,<br><span class="hljs-attr">stroke</span>: <span class="hljs-string">&#x27;0.15px&#x27;</span>,<br></code></pre></td></tr></table></figure>
+
+<hr>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104408633-373689217.png" alt="image"></p>
+<hr>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104409397-1846506855.png" alt="image"></p>
+<hr>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104410018-1196326389.png" alt="image"></p>
 ]]></content>
       <categories>
         <category>闲聊杂谈</category>
@@ -749,266 +778,6 @@
       </categories>
       <tags>
         <tag>摘抄</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>更换文章字体记录</title>
-    <url>/posts/210a.html</url>
-    <content><![CDATA[<p>今天在逛魔改文章的时候 ，偶然发现 <a href="https://blog.june-pj.cn/">june佬的博客</a> 中有提到可以更换博客字体 ，文章：<a href="https://blog.june-pj.cn/posts/8a0c5a62/">Butterfly美化总结</a> ，然后来了兴趣更换下自己的博客字体看看样式 ，下面这些都是测试得来的 ，准备更换成动态的 ，不同的字体显示的效果不同 ，同时将字体进行一个压缩即可</p>
-<p>通过测试最后决定当切换字体后 ，字体大小改为：16.5px , 描边为：0.15</p>
-<p>也就是：</p>
-<figure class="highlight js"><table><tr><td class="code"><pre><code class="hljs js"><span class="hljs-attr">size</span>: <span class="hljs-string">&#x27;16.5px&#x27;</span>,<br><span class="hljs-attr">stroke</span>: <span class="hljs-string">&#x27;0.15px&#x27;</span>,<br></code></pre></td></tr></table></figure>
-
-<hr>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104408633-373689217.png" alt="image"></p>
-<hr>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104409397-1846506855.png" alt="image"></p>
-<hr>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104410018-1196326389.png" alt="image"></p>
-]]></content>
-      <categories>
-        <category>闲聊杂谈</category>
-      </categories>
-      <tags>
-        <tag>随记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Prism事件转命令与区域导航</title>
-    <url>/posts/9f6e.html</url>
-    <content><![CDATA[<blockquote>
-<p>一句话总结：<strong>按钮的 <code>Click</code> 不写后台代码，而是绑一个 <code>ICommand</code>；命令执行完，ViewModel 通过 <code>IRegionManager</code> 告诉”区域”把显示内容换成另一个视图。</strong></p>
-</blockquote>
-<p>本文以 LuminaOps 的真实代码为例：登录页 <code>LoginView</code> 与主界面 <code>MainView</code> 共用 <code>Shell</code> 里的同一个区域 <code>MainRegion</code>，靠 <code>RequestNavigate</code> 来回切换。</p>
-<hr>
-<h2 id="0-全景图"><a href="#0-全景图" class="headerlink" title="0. 全景图"></a>0. 全景图</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">用户点按钮<br>   ↓<br>Button.Command.Execute()          ← 事件转命令，UI 不碰业务<br>   ↓<br>ViewModel 的方法执行              ← 校验、调接口、改状态<br>   ↓<br>RequestNavigate(区域名, 视图名)   ← 只描述&quot;要显示什么&quot;<br>   ↓<br>Region 把旧视图摘掉、把新视图装进去<br>   ↓<br>新视图的 ViewModel 被创建、OnNavigatedTo 被调用<br></code></pre></td></tr></table></figure>
-
-<p>三个角色分工：</p>
-<table>
-<thead>
-<tr>
-<th>角色</th>
-<th>负责</th>
-<th>不负责</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>View</code>（XAML）</td>
-<td>画界面、绑命令</td>
-<td>业务逻辑、跳转逻辑</td>
-</tr>
-<tr>
-<td><code>ViewModel</code></td>
-<td>命令、状态、决定跳去哪</td>
-<td>不引用任何控件、不 <code>new</code> 窗口</td>
-</tr>
-<tr>
-<td><code>IRegionManager</code></td>
-<td>按名字找到区域、按名字加载视图</td>
-<td>不管视图长什么样</td>
-</tr>
-</tbody></table>
-<hr>
-<h2 id="1-事件转命令（Event-→-Command）"><a href="#1-事件转命令（Event-→-Command）" class="headerlink" title="1. 事件转命令（Event → Command）"></a>1. 事件转命令（Event → Command）</h2><h3 id="1-1-传统写法为什么不行"><a href="#1-1-传统写法为什么不行" class="headerlink" title="1.1 传统写法为什么不行"></a>1.1 传统写法为什么不行</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 老写法：逻辑全在后台代码里</span><br><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">BtnLogout_Click</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> sender, RoutedEventArgs e</span>)</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (!LogoutUser()) <span class="hljs-keyword">return</span>;<br>    <span class="hljs-keyword">var</span> window = <span class="hljs-keyword">new</span> LoginWindow();<br>    window.Show();<br>    <span class="hljs-keyword">this</span>.Close();<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>问题：</p>
-<ol>
-<li>业务逻辑和界面绑死，<strong>没法单元测试</strong>（要 new 一个 Window 才能测）；</li>
-<li>想复用这段逻辑，只能复制粘贴；</li>
-<li>界面一改（按钮换位置），代码要跟着动。</li>
-</ol>
-<p>MVVM 的解法是把「被点击」这件事抽象成一个<strong>命令对象</strong>：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;退出&quot;</span> <span class="hljs-attr">Command</span>=<span class="hljs-string">&quot;&#123;Binding LogoutCommand&#125;&quot;</span> /&gt;</span><br></code></pre></td></tr></table></figure>
-
-<p>View 只声明”我有个命令”，完全不知道它会干什么。</p>
-<h3 id="1-2-ICommand-只有三个成员"><a href="#1-2-ICommand-只有三个成员" class="headerlink" title="1.2 ICommand 只有三个成员"></a>1.2 <code>ICommand</code> 只有三个成员</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">ICommand</span><br>&#123;<br>    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">CanExecute</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> parameter</span>)</span>;   <span class="hljs-comment">// 现在能不能执行？</span><br>    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Execute</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> parameter</span>)</span>;      <span class="hljs-comment">// 执行</span><br>    <span class="hljs-keyword">event</span> EventHandler CanExecuteChanged; <span class="hljs-comment">// 什么时候重新问 CanExecute</span><br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>WPF 的按钮内部逻辑很简单：</p>
-<ul>
-<li>加载时问一次 <code>CanExecute</code>，<code>false</code> 就把自己变灰（<code>IsEnabled = false</code>）；</li>
-<li>点击时调 <code>Execute</code>；</li>
-<li><code>CanExecuteChanged</code> 一触发，重新问一次 <code>CanExecute</code>。</li>
-</ul>
-<blockquote>
-<p>📌 注意：<code>CanExecute</code> 返回 <code>false</code> 时按钮是<strong>变灰不可点</strong>，不是”点了没反应”。如果按钮看着正常但点不动，那是 <code>CanExecute</code> 恒为 <code>false</code>，不是绑定失败。</p>
-</blockquote>
-<h3 id="1-3-完整链路"><a href="#1-3-完整链路" class="headerlink" title="1.3 完整链路"></a>1.3 完整链路</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">鼠标点下<br>  → ButtonBase.OnClick()<br>  → Button.Command.CanExecute() 为 true<br>  → Button.Command.Execute(CommandParameter)<br>  → DelegateCommand / ReactiveCommand 内部 OnNext<br>  → 你写的 OnLogoutCommand()<br></code></pre></td></tr></table></figure>
-
-<p><code>CommandParameter</code> 可以传参，比如列表项里 <code>CommandParameter=&quot;&#123;Binding&#125;&quot;</code>，<code>Execute(object parameter)</code> 里强转回来。</p>
-<h3 id="1-4-Prism-的-DelegateCommand-vs-ReactiveUI-的-ReactiveCommand"><a href="#1-4-Prism-的-DelegateCommand-vs-ReactiveUI-的-ReactiveCommand" class="headerlink" title="1.4 Prism 的 DelegateCommand vs ReactiveUI 的 ReactiveCommand"></a>1.4 Prism 的 DelegateCommand vs ReactiveUI 的 ReactiveCommand</h3><p>你项目里两种都用了（<code>ShellViewModel</code> 用 <code>DelegateCommand</code>，<code>MainViewModel</code> 用 <code>ReactiveCommand</code>），它们是同一个 <code>ICommand</code> 的两套实现：</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th><code>DelegateCommand</code>（Prism）</th>
-<th><code>ReactiveCommand</code>（ReactiveUI）</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>命名空间</td>
-<td><code>Prism.Commands</code></td>
-<td><code>ReactiveUI</code></td>
-</tr>
-<tr>
-<td>基础用法</td>
-<td><code>new DelegateCommand(OnSave)</code></td>
-<td><code>ReactiveCommand.Create(OnSave)</code></td>
-</tr>
-<tr>
-<td>可执行条件</td>
-<td><code>ObservesCanExecute(() =&gt; IsValid)</code></td>
-<td>由 <code>IObservable&lt;bool&gt;</code> 流控制</td>
-</tr>
-<tr>
-<td>执行中禁用</td>
-<td>要自己加标志位</td>
-<td><code>IsExecuting</code> 天然可用，自动防重复点击</td>
-</tr>
-<tr>
-<td>异步</td>
-<td>Prism 8 用 <code>FromAsyncHandler</code></td>
-<td>天然支持 <code>async</code></td>
-</tr>
-<tr>
-<td>适合</td>
-<td>简单同步命令</td>
-<td>异步、需要节流&#x2F;组合的场景</td>
-</tr>
-</tbody></table>
-<blockquote>
-<p>📌 注意：两者别在同一个 ViewModel 里混着用太深。<code>ReactiveCommand</code> 依赖 ReactiveUI 的调度器（<code>RxApp.MainThreadScheduler</code>），如果你发现命令执行了但界面不刷新，先怀疑线程&#x2F;调度器，而不是 Prism。</p>
-</blockquote>
-<hr>
-<h2 id="2-构造函数注入-IRegionManager"><a href="#2-构造函数注入-IRegionManager" class="headerlink" title="2. 构造函数注入 IRegionManager"></a>2. 构造函数注入 <code>IRegionManager</code></h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MainViewModel</span><br>&#123;<br>    <span class="hljs-keyword">public</span> IRegionManager RegionManager &#123; <span class="hljs-keyword">get</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainViewModel</span>(<span class="hljs-params">IRegionManager regionManager</span>)</span><br>    &#123;<br>        <span class="hljs-keyword">this</span>.RegionManager = regionManager;<br>        LogoutCommand = ReactiveCommand.Create(OnLogoutCommand);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<h3 id="这段为什么能拿到实例？"><a href="#这段为什么能拿到实例？" class="headerlink" title="这段为什么能拿到实例？"></a>这段为什么能拿到实例？</h3><p>Prism 启动时做了两件事：</p>
-<ol>
-<li>在 <code>RegisterTypes</code> 之前，把 <code>IRegionManager</code> 以<strong>单例</strong>注册进容器；</li>
-<li><code>prism:ViewModelLocator.AutoWireViewModel=&quot;True&quot;</code> 时，ViewModel 也是<strong>由容器创建</strong>的（不是 <code>new</code>），所以构造函数的参数会被容器自动填好。</li>
-</ol>
-<p>这就是”依赖注入”在 WPF 里的样子：<strong>你不 new 对象，容器 new，并且顺手把它需要的东西递进去。</strong></p>
-<h3 id="一个可读性问题"><a href="#一个可读性问题" class="headerlink" title="一个可读性问题"></a>一个可读性问题</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> IRegionManager RegionManager &#123; <span class="hljs-keyword">get</span>; &#125;   <span class="hljs-comment">// ← 属性名和类型名一模一样</span><br>...<br>RegionManager.RequestNavigate(...)             <span class="hljs-comment">// 这里调的是属性，不是类型</span><br></code></pre></td></tr></table></figure>
-
-<p>能编译、能跑（C# 里成员优先于类型名），但有两个隐患：</p>
-<ul>
-<li>读代码的人一眼看不出这是”实例调用”还是”静态调用”；</li>
-<li>万一哪天属性没赋值（为 <code>null</code>），就是 <code>NullReferenceException</code>，而且报错信息很难看出原因。</li>
-</ul>
-<p><strong>建议改成私有字段</strong>：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br></code></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="3-RequestNavigate-到底做了什么"><a href="#3-RequestNavigate-到底做了什么" class="headerlink" title="3. RequestNavigate 到底做了什么"></a>3. <code>RequestNavigate</code> 到底做了什么</h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">RegionManager.RequestNavigate(RegionNames.MainRegion, ViewNames.LoginView);<br><span class="hljs-comment">//                              &quot;MainRegion&quot;              &quot;LoginView&quot;</span><br></code></pre></td></tr></table></figure>
-
-<h3 id="3-1-两个参数的含义"><a href="#3-1-两个参数的含义" class="headerlink" title="3.1 两个参数的含义"></a>3.1 两个参数的含义</h3><table>
-<thead>
-<tr>
-<th>参数</th>
-<th>含义</th>
-<th>来源</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>第 1 个：区域名</td>
-<td>往哪个”坑位”里放东西</td>
-<td><code>Shell.xaml</code> 里 <code>prism:RegionManager.RegionName=&quot;&#123;x:Static share:RegionNames.MainRegion&#125;&quot;</code></td>
-</tr>
-<tr>
-<td>第 2 个：视图名</td>
-<td>放哪个视图</td>
-<td><code>RegisterForNavigation&lt;LoginView&gt;()</code> 注册时登记的名字，默认就是类型名 <code>&quot;LoginView&quot;</code></td>
-</tr>
-</tbody></table>
-<p><strong>这两个名字必须和”注册”时完全一致</strong>，差一个字母就导航失败。</p>
-<h3 id="3-2-内部七步"><a href="#3-2-内部七步" class="headerlink" title="3.2 内部七步"></a>3.2 内部七步</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">① 在 RegionManager 的 Regions 集合里找 &quot;MainRegion&quot;<br>      找不到 → 导航失败（异常写进 NavigationResult）<br><br>② 向该区域发起导航请求<br>      Region.RequestNavigate(uri, callback)<br><br>③ 用 &quot;LoginView&quot; 去视图注册表里查类型<br>      查不到 → 失败（这就是必须先 RegisterForNavigation 的原因）<br><br>④ 问区域里现有的视图：&quot;你还能不能代表这次导航？&quot;<br>      视图实现 INavigationAware.IsNavigationTarget()，返回 true 就复用旧实例<br><br>⑤ 不能复用 → 让容器创建新实例<br>      （容器创建时会顺带触发 ViewModelLocator 生成 LoginViewModel）<br><br>⑥ 把旧视图（MainView）从区域里移除，把新视图加进去<br>      ContentControl.Content 被替换 → 界面刷新<br><br>⑦ 触发导航生命周期<br>      OnNavigatedFrom（旧视图）→ OnNavigatedTo（新视图）<br>      最后执行你传的导航回调<br></code></pre></td></tr></table></figure>
-
-<h3 id="3-3-为什么”必须先注册”"><a href="#3-3-为什么”必须先注册”" class="headerlink" title="3.3 为什么”必须先注册”"></a>3.3 为什么”必须先注册”</h3><p><code>RequestNavigate</code> 只知道一个<strong>字符串</strong> <code>&quot;LoginView&quot;</code>，它不认识 <code>LoginView</code> 这个类。它要靠注册表把「名字 → 类型」对上：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">RegisterTypes</span>(<span class="hljs-params">IContainerRegistry containerRegistry</span>)</span><br>&#123;<br>    containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br>    containerRegistry.RegisterForNavigation&lt;MainView&gt;();<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p><code>RegisterForNavigation&lt;T&gt;()</code> 做了两件事：</p>
-<ol>
-<li>把 <code>T</code> 注册进容器（<code>Register(typeof(object), typeof(T), name)</code>）；</li>
-<li>记下”这个名字对应这个类型”，供导航时查。</li>
-</ol>
-<p>也可以自定义名字：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">containerRegistry.RegisterForNavigation&lt;LoginView&gt;(<span class="hljs-string">&quot;登录页&quot;</span>);<br><span class="hljs-comment">// 那导航就必须写 RequestNavigate(&quot;MainRegion&quot;, &quot;登录页&quot;)</span><br></code></pre></td></tr></table></figure>
-
-<blockquote>
-<p>📌 注意：<strong>忘了注册，编译期完全没事，运行时也常常不报错</strong>——只是页面不动。这是 Prism 项目里最高频的”灵异事件”。</p>
-</blockquote>
-<h3 id="3-4-导航-≠-打开窗口"><a href="#3-4-导航-≠-打开窗口" class="headerlink" title="3.4 导航 ≠ 打开窗口"></a>3.4 导航 ≠ 打开窗口</h3><p>这一点最容易误解。</p>
-<p><code>RequestNavigate</code> 的结果是：<strong><code>MainRegion</code> 这个区域内显示的东西变了</strong>。它没有新建窗口、没有关闭窗口、没有销毁 <code>Shell</code>。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">Shell（窗口，从头到尾就这一个）<br>└── Grid<br>    └── ContentControl  RegionName=&quot;MainRegion&quot;<br>            ├─ 登录时：装 LoginView<br>            └─ 注销时：装 MainView  （同一个坑位，换内容）<br></code></pre></td></tr></table></figure>
-
-<p>所以你的注销逻辑根本不需要 <code>new LoginWindow()</code>，也不需要 <code>Close()</code>——<strong>窗口一直是 Shell，只是里面换了一页。</strong></p>
-<hr>
-<h2 id="4-你这个注销流程的完整时序"><a href="#4-你这个注销流程的完整时序" class="headerlink" title="4. 你这个注销流程的完整时序"></a>4. 你这个注销流程的完整时序</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">头像 MouseUp<br>   ↓  i:Interaction.Triggers + InvokeCommandAction<br>LogoutCommand.Execute()<br>   ↓  ReactiveCommand.Create(OnLogoutCommand)<br>OnLogoutCommand()<br>   ↓  ① 清 token / 清缓存（你现在留空）<br>   ↓  ② RequestNavigate(&quot;MainRegion&quot;, &quot;LoginView&quot;)<br>Region 内部：移除 MainView → 容器创建 LoginView + LoginViewModel → 装载<br>   ↓<br>OnNavigatedFrom（MainView 的 VM，如果你实现了 INavigationAware）<br>   ↓<br>OnNavigatedTo（LoginViewModel）<br>   ↓<br>界面回到登录页<br></code></pre></td></tr></table></figure>
-
-<p>注意最后两步的顺序：<strong>先 <code>From</code> 后 <code>To</code></strong>，且都是在新视图装配完成之后触发。</p>
-<hr>
-<h2 id="5-五个坑（按踩到概率排序）"><a href="#5-五个坑（按踩到概率排序）" class="headerlink" title="5. 五个坑（按踩到概率排序）"></a>5. 五个坑（按踩到概率排序）</h2><table>
-<thead>
-<tr>
-<th>##</th>
-<th>现象</th>
-<th>原因</th>
-<th>排查</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>点按钮完全没反应</td>
-<td><code>Command</code> 绑定失败（VM 里没这个属性 &#x2F; DataContext 为空）</td>
-<td>看输出窗口的 <code>System.Windows.Data Error</code>；或在 setter 打断点</td>
-</tr>
-<tr>
-<td>2</td>
-<td>命令执行了但页面不跳</td>
-<td><code>MainView</code>&#x2F;<code>LoginView</code> 没 <code>RegisterForNavigation</code></td>
-<td>给导航加回调打印 <code>result.Exception</code></td>
-</tr>
-<tr>
-<td>3</td>
-<td>跳转后一片空白</td>
-<td>视图根节点是 <code>Window</code>，不是 <code>UserControl</code></td>
-<td>改成 <code>UserControl</code></td>
-</tr>
-<tr>
-<td>4</td>
-<td>跳过去看不到内容 &#x2F; 塌成一小块</td>
-<td><code>ContentControl</code> 没设 <code>HorizontalContentAlignment=&quot;Stretch&quot;</code></td>
-<td>补上 <code>Stretch</code></td>
-</tr>
-<tr>
-<td>5</td>
-<td>登出再登录，输入框里还是上次的内容</td>
-<td>视图实例被复用了（<code>IsNavigationTarget</code> 默认行为）</td>
-<td>实现 <code>INavigationAware.IsNavigationTarget</code> 返回 <code>false</code>，或导航前清状态</td>
-</tr>
-</tbody></table>
-<h3 id="调试用导航回调和-MessageBox"><a href="#调试用导航回调和-MessageBox" class="headerlink" title="调试用导航回调和 MessageBox"></a>调试用导航回调和 <code>MessageBox</code></h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">_regionManager.RequestNavigate(<br>    RegionNames.MainRegion,<br>    ViewNames.LoginView,<br>    result =&gt;<br>    &#123;<br>        <span class="hljs-keyword">if</span> (result.Exception != <span class="hljs-literal">null</span>)<br>            MessageBox.Show(result.Exception.ToString());<br>    &#125;);<br></code></pre></td></tr></table></figure>
-
-<p>正式项目里换成日志，但开发阶段这个最能省时间。</p>
-<hr>
-<h2 id="6-面试题"><a href="#6-面试题" class="headerlink" title="6. 面试题"></a>6. 面试题</h2><h3 id="Q1：ICommand-和普通事件有什么区别？CanExecute-什么时候会被调用？"><a href="#Q1：ICommand-和普通事件有什么区别？CanExecute-什么时候会被调用？" class="headerlink" title="Q1：ICommand 和普通事件有什么区别？CanExecute 什么时候会被调用？"></a>Q1：<code>ICommand</code> 和普通事件有什么区别？<code>CanExecute</code> 什么时候会被调用？</h3><blockquote>
-<p><code>ICommand</code> 把”触发”和”处理”解耦：View 只知道有个命令，不知道谁处理。<code>CanExecute</code> 在三种时机被问：命令绑定时、<code>CanExecuteChanged</code> 触发时、<code>CommandManager.RequerySuggested</code> 触发的 UI 活动（如键盘&#x2F;鼠标事件）之后。<code>DelegateCommand</code> 通过 <code>ObservesCanExecute</code> 主动触发 <code>RaiseCanExecuteChanged</code>，比依赖 <code>CommandManager</code> 的轮询更可控。</p>
-</blockquote>
-<h3 id="Q2：RequestNavigate-内部发生了什么？为什么必须先-RegisterForNavigation？"><a href="#Q2：RequestNavigate-内部发生了什么？为什么必须先-RegisterForNavigation？" class="headerlink" title="Q2：RequestNavigate 内部发生了什么？为什么必须先 RegisterForNavigation？"></a>Q2：<code>RequestNavigate</code> 内部发生了什么？为什么必须先 <code>RegisterForNavigation</code>？</h3><blockquote>
-<p>它先按区域名找到 <code>IRegion</code>，再用视图名去视图注册表里查类型（这一步依赖 <code>RegisterForNavigation</code> 的登记），然后询问区域里现有视图能否复用（<code>IsNavigationTarget</code>），不能则让容器创建实例，最后替换区域内容并触发 <code>OnNavigatedFrom</code>&#x2F;<code>OnNavigatedTo</code>。没注册就查不到类型，导航失败但通常不抛异常，只写进 <code>NavigationResult</code>。</p>
-</blockquote>
-<h3 id="Q3：怎么阻止用户在有未保存内容时离开当前页面？"><a href="#Q3：怎么阻止用户在有未保存内容时离开当前页面？" class="headerlink" title="Q3：怎么阻止用户在有未保存内容时离开当前页面？"></a>Q3：怎么阻止用户在有未保存内容时离开当前页面？</h3><blockquote>
-<p>让对应 ViewModel 实现 <code>IConfirmNavigationRequest</code>，在 <code>ConfirmNavigationRequest</code> 里弹确认框，通过 <code>continuationCallback(true/false)</code> 决定是否放行。注意这个回调是异步的，不要直接 <code>return</code>。</p>
-</blockquote>
-<hr>
-<h2 id="7-速查"><a href="#7-速查" class="headerlink" title="7. 速查"></a>7. 速查</h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 1. 注册（App.RegisterTypes）</span><br>containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br>containerRegistry.RegisterForNavigation&lt;MainView&gt;();<br><br><span class="hljs-comment">// 2. 区域（Shell.xaml）</span><br>&lt;ContentControl prism:RegionManager.RegionName=<span class="hljs-string">&quot;&#123;x:Static share:RegionNames.MainRegion&#125;&quot;</span><br>                HorizontalContentAlignment=<span class="hljs-string">&quot;Stretch&quot;</span><br>                VerticalContentAlignment=<span class="hljs-string">&quot;Stretch&quot;</span> /&gt;<br><br><span class="hljs-comment">// 3. 注入</span><br><span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br><br><span class="hljs-comment">// 4. 导航</span><br>_regionManager.RequestNavigate(RegionNames.MainRegion, ViewNames.LoginView);<br><br><span class="hljs-comment">// 5. 命令（XAML）</span><br>&lt;Button Command=<span class="hljs-string">&quot;&#123;Binding LogoutCommand&#125;&quot;</span> /&gt;<br></code></pre></td></tr></table></figure>
-
-<p><strong>记住一句话</strong>：域区是”坑位”，注册是”上户口”，导航是”请谁上台”。</p>
-]]></content>
-      <categories>
-        <category>WPF</category>
-      </categories>
-      <tags>
-        <tag>Prism</tag>
       </tags>
   </entry>
   <entry>
@@ -5758,6 +5527,468 @@
       </tags>
   </entry>
   <entry>
+    <title>WPF 命令绑定三件事：找命令、建命令、执行方法</title>
+    <url>/posts/a34.html</url>
+    <content><![CDATA[<p>我今天在看代码的时候 ，对WPF中命令的认知也是一知半解 ，所以就想要去进行搞懂这个WPF绑定的一个过程通过命令</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Margin</span>=<span class="hljs-string">&quot;0,16,0,0&quot;</span> <span class="hljs-attr">Command</span>=<span class="hljs-string">&quot;&#123;Binding CheckEnvironmentCommand&#125;&quot;</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;检查环境&quot;</span>/&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>还有ViewModels下面的这个代码</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> RelayCommand CheckEnvironmentCommand &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br><br><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">PreparationViewModel</span>()</span><br>&#123;<br>    CheckEnvironmentCommand = <span class="hljs-keyword">new</span> RelayCommand(CheckEnvironment);<br>&#125;<br><br><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">CheckEnvironment</span>()</span><br>&#123;<br>    EnvironmentStatus = <span class="hljs-string">&quot;环境检查完成：按钮已经通过命令调用 ViewModel。&quot;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这段代码其实就是一条完整的“按钮点击链路”：</p>
+<blockquote>
+<p><strong>按钮只负责被点击，命令负责转交，真正做事的是 ViewModel 里的方法。</strong></p>
+</blockquote>
+<p>先看三个角色：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>代码</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>按钮</td>
+<td><code>&lt;Button ... /&gt;</code></td>
+<td>接收用户点击</td>
+</tr>
+<tr>
+<td>命令</td>
+<td><code>CheckEnvironmentCommand</code></td>
+<td>把点击转交给方法</td>
+</tr>
+<tr>
+<td>方法</td>
+<td><code>CheckEnvironment()</code></td>
+<td>真正修改状态、执行逻辑</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="1-先看-XAML-这一行"><a href="#1-先看-XAML-这一行" class="headerlink" title="1. 先看 XAML 这一行"></a>1. 先看 XAML 这一行</h2><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">&lt;Button<br>    Margin=<span class="hljs-string">&quot;0,16,0,0&quot;</span><br>    Command=<span class="hljs-string">&quot;&#123;Binding CheckEnvironmentCommand&#125;&quot;</span><br>    Content=<span class="hljs-string">&quot;检查环境&quot;</span> /&gt;<br></code></pre></td></tr></table></figure>
+
+<p>拆开看：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml">Content=&quot;检查环境&quot;<br></code></pre></td></tr></table></figure>
+
+<p>这是按钮上显示的文字。</p>
+<figure class="highlight css"><table><tr><td class="code"><pre><code class="hljs css"><span class="hljs-attribute">Margin</span>=&quot;<span class="hljs-number">0</span>,<span class="hljs-number">16</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>&quot;<br></code></pre></td></tr></table></figure>
+
+<p>这是按钮的外边距，顺序是：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">左 上 右 下<br>0  16 0  0<br></code></pre></td></tr></table></figure>
+
+<p>也就是按钮上方留 16 像素距离。</p>
+<p>最关键的是这一句：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml">Command=&quot;&#123;Binding CheckEnvironmentCommand&#125;&quot;<br></code></pre></td></tr></table></figure>
+
+<p>它的意思是：</p>
+<blockquote>
+<p>去当前窗口的 <code>DataContext</code> 里，找一个名字叫 <code>CheckEnvironmentCommand</code> 的属性，把它当作按钮的命令。</p>
+</blockquote>
+<p>因为窗口里设置了：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">DataContext = <span class="hljs-keyword">new</span> PreparationViewModel();<br></code></pre></td></tr></table></figure>
+
+<p>所以按钮会去 <code>PreparationViewModel</code> 里面找：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> RelayCommand CheckEnvironmentCommand &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
+
+<p>找到以后，按钮就知道：</p>
+<blockquote>
+<p>我被点击时，不应该直接执行某个后台方法，而应该执行这个命令对象。</p>
+</blockquote>
+<hr>
+<h2 id="2-命令属性是什么意思"><a href="#2-命令属性是什么意思" class="headerlink" title="2. 命令属性是什么意思"></a>2. 命令属性是什么意思</h2><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> RelayCommand CheckEnvironmentCommand &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
+
+<p>这行代码定义了一个“命令属性”。</p>
+<p>它可以拆成三部分理解：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">public<br></code></pre></td></tr></table></figure>
+
+<p>表示外部可以读取它。XAML 绑定需要访问这个属性，所以必须是 <code>public</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">RelayCommand<br></code></pre></td></tr></table></figure>
+
+<p>表示这个属性的类型是 <code>RelayCommand</code>。它不是普通字符串，也不是普通方法，而是一个“命令对象”。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">&#123; get; private set; &#125;<br></code></pre></td></tr></table></figure>
+
+<p>表示：</p>
+<ul>
+<li>外部可以读取这个命令。</li>
+<li>只有 <code>PreparationViewModel</code> 内部可以给它赋值。</li>
+</ul>
+<p>为什么不写普通方法，而要搞一个命令对象？</p>
+<p>因为 WPF 的按钮认识的是 <code>ICommand</code> 接口，不是随便一个普通方法。<code>RelayCommand</code> 就是 MvvmLight 帮你写好的 <code>ICommand</code> 实现。</p>
+<p>你可以把它理解成一个中间人：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">按钮<br>  ↓<br>RelayCommand<br>  ↓<br>CheckEnvironment()<br></code></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="3-构造函数里做了什么"><a href="#3-构造函数里做了什么" class="headerlink" title="3. 构造函数里做了什么"></a>3. 构造函数里做了什么</h2><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">PreparationViewModel</span>()</span><br>&#123;<br>    CheckEnvironmentCommand = <span class="hljs-keyword">new</span> RelayCommand(CheckEnvironment);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><code>PreparationViewModel()</code> 是构造函数。创建 ViewModel 时会执行一次：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">DataContext = <span class="hljs-keyword">new</span> PreparationViewModel();<br></code></pre></td></tr></table></figure>
+
+<p>这时就会执行构造函数里的代码：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">CheckEnvironmentCommand = <span class="hljs-keyword">new</span> RelayCommand(CheckEnvironment);<br></code></pre></td></tr></table></figure>
+
+<p>这行代码的意思是：</p>
+<blockquote>
+<p>创建一个 <code>RelayCommand</code> 对象，并告诉它：以后有人执行你时，你就去调用 <code>CheckEnvironment</code> 方法。</p>
+</blockquote>
+<p>注意，这里只是把方法“交给”命令对象，<strong>并没有立刻执行 <code>CheckEnvironment()</code></strong> 。</p>
+<p>可以把它想成：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">把“检查环境”这个动作装进一个遥控器里<br></code></pre></td></tr></table></figure>
+
+<p>而不是现在就按下遥控器。</p>
+<p>更直白地写，它类似于：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">CheckEnvironmentCommand = <span class="hljs-keyword">new</span> RelayCommand(() =&gt; CheckEnvironment());<br></code></pre></td></tr></table></figure>
+
+<p>意思是：</p>
+<blockquote>
+<p>命令被执行时，调用 <code>CheckEnvironment()</code>。</p>
+</blockquote>
+<hr>
+<h2 id="4-真正做事的方法"><a href="#4-真正做事的方法" class="headerlink" title="4. 真正做事的方法"></a>4. 真正做事的方法</h2><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">CheckEnvironment</span>()</span><br>&#123;<br>    EnvironmentStatus = <span class="hljs-string">&quot;环境检查完成：按钮已经通过命令调用 ViewModel。&quot;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这个方法没有参数，也没有返回值，正好符合 <code>RelayCommand</code> 需要的 <code>Action</code> 形式。</p>
+<p>它里面只做一件事：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">EnvironmentStatus = <span class="hljs-string">&quot;环境检查完成：按钮已经通过命令调用 ViewModel。&quot;</span>;<br></code></pre></td></tr></table></figure>
+
+<p>这行代码会进入你上一条问的 <code>private set</code>：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span><br>&#123;<br>    Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-keyword">nameof</span>(EnvironmentStatus));<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>然后：</p>
+<ol>
+<li><code>Set</code> 更新 <code>_environmentStatus</code>。</li>
+<li><code>Set</code> 发出 <code>PropertyChanged</code> 通知。</li>
+<li>WPF 重新读取 <code>EnvironmentStatus</code>。</li>
+<li>界面上的文字刷新。</li>
+</ol>
+<p>所以按钮点击后的完整链路是：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">用户点击按钮<br>    ↓<br>Button 执行 Command<br>    ↓<br>RelayCommand.Execute()<br>    ↓<br>CheckEnvironment()<br>    ↓<br>EnvironmentStatus = &quot;环境检查完成...&quot;<br>    ↓<br>private set 调用 Set(...)<br>    ↓<br>发出 PropertyChanged 通知<br>    ↓<br>界面重新显示新文字<br></code></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="5-为什么不用-Click-事件"><a href="#5-为什么不用-Click-事件" class="headerlink" title="5. 为什么不用 Click 事件"></a>5. 为什么不用 Click 事件</h2><p>传统 WPF 可以这样写：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">&lt;Button Content=<span class="hljs-string">&quot;检查环境&quot;</span> Click=<span class="hljs-string">&quot;CheckEnvironment_Click&quot;</span> /&gt;<br></code></pre></td></tr></table></figure>
+
+<p>然后在窗口代码隐藏文件里写：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">private void CheckEnvironment_Click(object sender, RoutedEventArgs e)<br>&#123;<br>    // 操作界面控件<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这种写法能用，但问题是：</p>
+<ul>
+<li>按钮逻辑写在窗口后台代码里。</li>
+<li>ViewModel 不容易单独测试。</li>
+<li>界面和业务逻辑容易绑在一起。</li>
+<li>以后按钮状态变化时，还要手动控制按钮是否可用。</li>
+</ul>
+<p>命令写法是：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;检查环境&quot;</span></span><br><span class="hljs-tag">        <span class="hljs-attr">Command</span>=<span class="hljs-string">&quot;&#123;Binding CheckEnvironmentCommand&#125;&quot;</span> /&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>按钮只负责“我被点击了”，具体做什么由 ViewModel 的命令决定。</p>
+<p>这就是 MVVM 想要的方向：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">View 负责显示和输入<br>ViewModel 负责状态和动作<br></code></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="6-private-set-在这里的作用"><a href="#6-private-set-在这里的作用" class="headerlink" title="6. private set 在这里的作用"></a>6. private set 在这里的作用</h2><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> RelayCommand CheckEnvironmentCommand &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
+
+<p>这里用 <code>private set</code> 的原因是：</p>
+<ul>
+<li>XAML 需要读取命令，所以 <code>get</code> 必须是 <code>public</code>。</li>
+<li>命令只应该在 ViewModel 构造函数里创建一次。</li>
+<li>不希望外部随便把命令替换掉。</li>
+</ul>
+<p>所以写成：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> RelayCommand CheckEnvironmentCommand &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
+
+<p>而不是：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">public RelayCommand CheckEnvironmentCommand &#123; get; set; &#125;<br></code></pre></td></tr></table></figure>
+
+<p>这和你前面学的 <code>EnvironmentStatus</code> 的 <code>private set</code> 思路是一样的：</p>
+<blockquote>
+<p>对外可读，对内可写。</p>
+</blockquote>
+<hr>
+<h2 id="7-如果以后想让按钮变灰"><a href="#7-如果以后想让按钮变灰" class="headerlink" title="7. 如果以后想让按钮变灰"></a>7. 如果以后想让按钮变灰</h2><p><code>RelayCommand</code> 还可以接收第二个参数，用来判断“现在能不能执行”：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">CheckEnvironmentCommand = <span class="hljs-keyword">new</span> RelayCommand(<br>    CheckEnvironment,<br>    CanCheckEnvironment);<br></code></pre></td></tr></table></figure>
+
+
+
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-built_in">bool</span> <span class="hljs-title">CanCheckEnvironment</span>()</span><br>&#123;<br>    <span class="hljs-keyword">return</span> !<span class="hljs-built_in">string</span>.IsNullOrWhiteSpace(EnvironmentStatus);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>当 <code>CanExecute</code> 返回 <code>false</code> 时，按钮会自动变灰。</p>
+<p>现在这段代码没有写第二个参数，所以按钮默认一直可以点击。</p>
+<hr>
+<h2 id="8-最容易出错的几个地方"><a href="#8-最容易出错的几个地方" class="headerlink" title="8. 最容易出错的几个地方"></a>8. 最容易出错的几个地方</h2><h3 id="错误一：没有设置-DataContext"><a href="#错误一：没有设置-DataContext" class="headerlink" title="错误一：没有设置 DataContext"></a>错误一：没有设置 DataContext</h3><p>如果窗口没有：这个就特别的重要</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">DataContext = <span class="hljs-keyword">new</span> PreparationViewModel();<br></code></pre></td></tr></table></figure>
+
+<p>那么 <code>&#123;Binding CheckEnvironmentCommand&#125;</code> 找不到命令，按钮点击就不会调用 ViewModel。</p>
+<h3 id="错误二：命令属性不是-public"><a href="#错误二：命令属性不是-public" class="headerlink" title="错误二：命令属性不是 public"></a>错误二：命令属性不是 public</h3><p>如果写成：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">private</span> RelayCommand CheckEnvironmentCommand &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
+
+<p>XAML 绑定读不到它。</p>
+<h3 id="错误三：构造函数里没有创建命令"><a href="#错误三：构造函数里没有创建命令" class="headerlink" title="错误三：构造函数里没有创建命令"></a>错误三：构造函数里没有创建命令</h3><p>如果只写了属性，没有写：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">CheckEnvironmentCommand = <span class="hljs-keyword">new</span> RelayCommand(CheckEnvironment);<br></code></pre></td></tr></table></figure>
+
+<p>那么命令是 <code>null</code>，按钮点击不会执行任何 ViewModel 方法。</p>
+<h3 id="错误四：方法名写错"><a href="#错误四：方法名写错" class="headerlink" title="错误四：方法名写错"></a>错误四：方法名写错</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">CheckEnvironmentCommand = new RelayCommand(CheckEnvironmentTypo);<br></code></pre></td></tr></table></figure>
+
+<p>但类里没有 <code>CheckEnvironmentTypo</code> 方法，编译就会报错。</p>
+<hr>
+<h2 id="9-你可以这样记"><a href="#9-你可以这样记" class="headerlink" title="9. 你可以这样记"></a>9. 你可以这样记</h2><p>把这三句话记住，命令就基本通了：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">XAML 里的 Button 通过 Binding 找命令<br>ViewModel 在构造函数里创建命令<br>RelayCommand 在按钮点击时调用指定方法<br></code></pre></td></tr></table></figure>
+
+<p>再压缩成一句：</p>
+<blockquote>
+<p><strong>按钮不直接调用方法，按钮执行命令，命令再调用方法。</strong></p>
+</blockquote>
+<p>这和你前面学的属性通知可以连起来：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">命令负责“做事”<br>属性负责“保存状态”<br>Set 负责“通知界面”<br></code></pre></td></tr></table></figure>
+
+<p>三者合起来，就是一个完整的 MVVM 小闭环。</p>
+<p><span class="sy-block sy-block-success">到这里一套流程走下去 ，自己就突然明悟了很多 ，以后理解起来也会更加的方便了</span></p>
+]]></content>
+      <categories>
+        <category>WPF</category>
+      </categories>
+      <tags>
+        <tag>MVVM</tag>
+        <tag>MVVMLight</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Prism事件转命令与区域导航</title>
+    <url>/posts/9f6e.html</url>
+    <content><![CDATA[<blockquote>
+<p>一句话总结：<strong>按钮的 <code>Click</code> 不写后台代码，而是绑一个 <code>ICommand</code>；命令执行完，ViewModel 通过 <code>IRegionManager</code> 告诉”区域”把显示内容换成另一个视图。</strong></p>
+</blockquote>
+<p>本文以 LuminaOps 的真实代码为例：登录页 <code>LoginView</code> 与主界面 <code>MainView</code> 共用 <code>Shell</code> 里的同一个区域 <code>MainRegion</code>，靠 <code>RequestNavigate</code> 来回切换。</p>
+<hr>
+<h2 id="0-全景图"><a href="#0-全景图" class="headerlink" title="0. 全景图"></a>0. 全景图</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">用户点按钮<br>   ↓<br>Button.Command.Execute()          ← 事件转命令，UI 不碰业务<br>   ↓<br>ViewModel 的方法执行              ← 校验、调接口、改状态<br>   ↓<br>RequestNavigate(区域名, 视图名)   ← 只描述&quot;要显示什么&quot;<br>   ↓<br>Region 把旧视图摘掉、把新视图装进去<br>   ↓<br>新视图的 ViewModel 被创建、OnNavigatedTo 被调用<br></code></pre></td></tr></table></figure>
+
+<p>三个角色分工：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>负责</th>
+<th>不负责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>View</code>（XAML）</td>
+<td>画界面、绑命令</td>
+<td>业务逻辑、跳转逻辑</td>
+</tr>
+<tr>
+<td><code>ViewModel</code></td>
+<td>命令、状态、决定跳去哪</td>
+<td>不引用任何控件、不 <code>new</code> 窗口</td>
+</tr>
+<tr>
+<td><code>IRegionManager</code></td>
+<td>按名字找到区域、按名字加载视图</td>
+<td>不管视图长什么样</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="1-事件转命令（Event-→-Command）"><a href="#1-事件转命令（Event-→-Command）" class="headerlink" title="1. 事件转命令（Event → Command）"></a>1. 事件转命令（Event → Command）</h2><h3 id="1-1-传统写法为什么不行"><a href="#1-1-传统写法为什么不行" class="headerlink" title="1.1 传统写法为什么不行"></a>1.1 传统写法为什么不行</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 老写法：逻辑全在后台代码里</span><br><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">BtnLogout_Click</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> sender, RoutedEventArgs e</span>)</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (!LogoutUser()) <span class="hljs-keyword">return</span>;<br>    <span class="hljs-keyword">var</span> window = <span class="hljs-keyword">new</span> LoginWindow();<br>    window.Show();<br>    <span class="hljs-keyword">this</span>.Close();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>问题：</p>
+<ol>
+<li>业务逻辑和界面绑死，<strong>没法单元测试</strong>（要 new 一个 Window 才能测）；</li>
+<li>想复用这段逻辑，只能复制粘贴；</li>
+<li>界面一改（按钮换位置），代码要跟着动。</li>
+</ol>
+<p>MVVM 的解法是把「被点击」这件事抽象成一个<strong>命令对象</strong>：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;退出&quot;</span> <span class="hljs-attr">Command</span>=<span class="hljs-string">&quot;&#123;Binding LogoutCommand&#125;&quot;</span> /&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>View 只声明”我有个命令”，完全不知道它会干什么。</p>
+<h3 id="1-2-ICommand-只有三个成员"><a href="#1-2-ICommand-只有三个成员" class="headerlink" title="1.2 ICommand 只有三个成员"></a>1.2 <code>ICommand</code> 只有三个成员</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">ICommand</span><br>&#123;<br>    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">CanExecute</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> parameter</span>)</span>;   <span class="hljs-comment">// 现在能不能执行？</span><br>    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Execute</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> parameter</span>)</span>;      <span class="hljs-comment">// 执行</span><br>    <span class="hljs-keyword">event</span> EventHandler CanExecuteChanged; <span class="hljs-comment">// 什么时候重新问 CanExecute</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>WPF 的按钮内部逻辑很简单：</p>
+<ul>
+<li>加载时问一次 <code>CanExecute</code>，<code>false</code> 就把自己变灰（<code>IsEnabled = false</code>）；</li>
+<li>点击时调 <code>Execute</code>；</li>
+<li><code>CanExecuteChanged</code> 一触发，重新问一次 <code>CanExecute</code>。</li>
+</ul>
+<blockquote>
+<p>📌 注意：<code>CanExecute</code> 返回 <code>false</code> 时按钮是<strong>变灰不可点</strong>，不是”点了没反应”。如果按钮看着正常但点不动，那是 <code>CanExecute</code> 恒为 <code>false</code>，不是绑定失败。</p>
+</blockquote>
+<h3 id="1-3-完整链路"><a href="#1-3-完整链路" class="headerlink" title="1.3 完整链路"></a>1.3 完整链路</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">鼠标点下<br>  → ButtonBase.OnClick()<br>  → Button.Command.CanExecute() 为 true<br>  → Button.Command.Execute(CommandParameter)<br>  → DelegateCommand / ReactiveCommand 内部 OnNext<br>  → 你写的 OnLogoutCommand()<br></code></pre></td></tr></table></figure>
+
+<p><code>CommandParameter</code> 可以传参，比如列表项里 <code>CommandParameter=&quot;&#123;Binding&#125;&quot;</code>，<code>Execute(object parameter)</code> 里强转回来。</p>
+<h3 id="1-4-Prism-的-DelegateCommand-vs-ReactiveUI-的-ReactiveCommand"><a href="#1-4-Prism-的-DelegateCommand-vs-ReactiveUI-的-ReactiveCommand" class="headerlink" title="1.4 Prism 的 DelegateCommand vs ReactiveUI 的 ReactiveCommand"></a>1.4 Prism 的 DelegateCommand vs ReactiveUI 的 ReactiveCommand</h3><p>你项目里两种都用了（<code>ShellViewModel</code> 用 <code>DelegateCommand</code>，<code>MainViewModel</code> 用 <code>ReactiveCommand</code>），它们是同一个 <code>ICommand</code> 的两套实现：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>DelegateCommand</code>（Prism）</th>
+<th><code>ReactiveCommand</code>（ReactiveUI）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>命名空间</td>
+<td><code>Prism.Commands</code></td>
+<td><code>ReactiveUI</code></td>
+</tr>
+<tr>
+<td>基础用法</td>
+<td><code>new DelegateCommand(OnSave)</code></td>
+<td><code>ReactiveCommand.Create(OnSave)</code></td>
+</tr>
+<tr>
+<td>可执行条件</td>
+<td><code>ObservesCanExecute(() =&gt; IsValid)</code></td>
+<td>由 <code>IObservable&lt;bool&gt;</code> 流控制</td>
+</tr>
+<tr>
+<td>执行中禁用</td>
+<td>要自己加标志位</td>
+<td><code>IsExecuting</code> 天然可用，自动防重复点击</td>
+</tr>
+<tr>
+<td>异步</td>
+<td>Prism 8 用 <code>FromAsyncHandler</code></td>
+<td>天然支持 <code>async</code></td>
+</tr>
+<tr>
+<td>适合</td>
+<td>简单同步命令</td>
+<td>异步、需要节流&#x2F;组合的场景</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>📌 注意：两者别在同一个 ViewModel 里混着用太深。<code>ReactiveCommand</code> 依赖 ReactiveUI 的调度器（<code>RxApp.MainThreadScheduler</code>），如果你发现命令执行了但界面不刷新，先怀疑线程&#x2F;调度器，而不是 Prism。</p>
+</blockquote>
+<hr>
+<h2 id="2-构造函数注入-IRegionManager"><a href="#2-构造函数注入-IRegionManager" class="headerlink" title="2. 构造函数注入 IRegionManager"></a>2. 构造函数注入 <code>IRegionManager</code></h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MainViewModel</span><br>&#123;<br>    <span class="hljs-keyword">public</span> IRegionManager RegionManager &#123; <span class="hljs-keyword">get</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainViewModel</span>(<span class="hljs-params">IRegionManager regionManager</span>)</span><br>    &#123;<br>        <span class="hljs-keyword">this</span>.RegionManager = regionManager;<br>        LogoutCommand = ReactiveCommand.Create(OnLogoutCommand);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h3 id="这段为什么能拿到实例？"><a href="#这段为什么能拿到实例？" class="headerlink" title="这段为什么能拿到实例？"></a>这段为什么能拿到实例？</h3><p>Prism 启动时做了两件事：</p>
+<ol>
+<li>在 <code>RegisterTypes</code> 之前，把 <code>IRegionManager</code> 以<strong>单例</strong>注册进容器；</li>
+<li><code>prism:ViewModelLocator.AutoWireViewModel=&quot;True&quot;</code> 时，ViewModel 也是<strong>由容器创建</strong>的（不是 <code>new</code>），所以构造函数的参数会被容器自动填好。</li>
+</ol>
+<p>这就是”依赖注入”在 WPF 里的样子：<strong>你不 new 对象，容器 new，并且顺手把它需要的东西递进去。</strong></p>
+<h3 id="一个可读性问题"><a href="#一个可读性问题" class="headerlink" title="一个可读性问题"></a>一个可读性问题</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> IRegionManager RegionManager &#123; <span class="hljs-keyword">get</span>; &#125;   <span class="hljs-comment">// ← 属性名和类型名一模一样</span><br>...<br>RegionManager.RequestNavigate(...)             <span class="hljs-comment">// 这里调的是属性，不是类型</span><br></code></pre></td></tr></table></figure>
+
+<p>能编译、能跑（C# 里成员优先于类型名），但有两个隐患：</p>
+<ul>
+<li>读代码的人一眼看不出这是”实例调用”还是”静态调用”；</li>
+<li>万一哪天属性没赋值（为 <code>null</code>），就是 <code>NullReferenceException</code>，而且报错信息很难看出原因。</li>
+</ul>
+<p><strong>建议改成私有字段</strong>：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br></code></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="3-RequestNavigate-到底做了什么"><a href="#3-RequestNavigate-到底做了什么" class="headerlink" title="3. RequestNavigate 到底做了什么"></a>3. <code>RequestNavigate</code> 到底做了什么</h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">RegionManager.RequestNavigate(RegionNames.MainRegion, ViewNames.LoginView);<br><span class="hljs-comment">//                              &quot;MainRegion&quot;              &quot;LoginView&quot;</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="3-1-两个参数的含义"><a href="#3-1-两个参数的含义" class="headerlink" title="3.1 两个参数的含义"></a>3.1 两个参数的含义</h3><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1 个：区域名</td>
+<td>往哪个”坑位”里放东西</td>
+<td><code>Shell.xaml</code> 里 <code>prism:RegionManager.RegionName=&quot;&#123;x:Static share:RegionNames.MainRegion&#125;&quot;</code></td>
+</tr>
+<tr>
+<td>第 2 个：视图名</td>
+<td>放哪个视图</td>
+<td><code>RegisterForNavigation&lt;LoginView&gt;()</code> 注册时登记的名字，默认就是类型名 <code>&quot;LoginView&quot;</code></td>
+</tr>
+</tbody></table>
+<p><strong>这两个名字必须和”注册”时完全一致</strong>，差一个字母就导航失败。</p>
+<h3 id="3-2-内部七步"><a href="#3-2-内部七步" class="headerlink" title="3.2 内部七步"></a>3.2 内部七步</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">① 在 RegionManager 的 Regions 集合里找 &quot;MainRegion&quot;<br>      找不到 → 导航失败（异常写进 NavigationResult）<br><br>② 向该区域发起导航请求<br>      Region.RequestNavigate(uri, callback)<br><br>③ 用 &quot;LoginView&quot; 去视图注册表里查类型<br>      查不到 → 失败（这就是必须先 RegisterForNavigation 的原因）<br><br>④ 问区域里现有的视图：&quot;你还能不能代表这次导航？&quot;<br>      视图实现 INavigationAware.IsNavigationTarget()，返回 true 就复用旧实例<br><br>⑤ 不能复用 → 让容器创建新实例<br>      （容器创建时会顺带触发 ViewModelLocator 生成 LoginViewModel）<br><br>⑥ 把旧视图（MainView）从区域里移除，把新视图加进去<br>      ContentControl.Content 被替换 → 界面刷新<br><br>⑦ 触发导航生命周期<br>      OnNavigatedFrom（旧视图）→ OnNavigatedTo（新视图）<br>      最后执行你传的导航回调<br></code></pre></td></tr></table></figure>
+
+<h3 id="3-3-为什么”必须先注册”"><a href="#3-3-为什么”必须先注册”" class="headerlink" title="3.3 为什么”必须先注册”"></a>3.3 为什么”必须先注册”</h3><p><code>RequestNavigate</code> 只知道一个<strong>字符串</strong> <code>&quot;LoginView&quot;</code>，它不认识 <code>LoginView</code> 这个类。它要靠注册表把「名字 → 类型」对上：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">RegisterTypes</span>(<span class="hljs-params">IContainerRegistry containerRegistry</span>)</span><br>&#123;<br>    containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br>    containerRegistry.RegisterForNavigation&lt;MainView&gt;();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><code>RegisterForNavigation&lt;T&gt;()</code> 做了两件事：</p>
+<ol>
+<li>把 <code>T</code> 注册进容器（<code>Register(typeof(object), typeof(T), name)</code>）；</li>
+<li>记下”这个名字对应这个类型”，供导航时查。</li>
+</ol>
+<p>也可以自定义名字：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">containerRegistry.RegisterForNavigation&lt;LoginView&gt;(<span class="hljs-string">&quot;登录页&quot;</span>);<br><span class="hljs-comment">// 那导航就必须写 RequestNavigate(&quot;MainRegion&quot;, &quot;登录页&quot;)</span><br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>📌 注意：<strong>忘了注册，编译期完全没事，运行时也常常不报错</strong>——只是页面不动。这是 Prism 项目里最高频的”灵异事件”。</p>
+</blockquote>
+<h3 id="3-4-导航-≠-打开窗口"><a href="#3-4-导航-≠-打开窗口" class="headerlink" title="3.4 导航 ≠ 打开窗口"></a>3.4 导航 ≠ 打开窗口</h3><p>这一点最容易误解。</p>
+<p><code>RequestNavigate</code> 的结果是：<strong><code>MainRegion</code> 这个区域内显示的东西变了</strong>。它没有新建窗口、没有关闭窗口、没有销毁 <code>Shell</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">Shell（窗口，从头到尾就这一个）<br>└── Grid<br>    └── ContentControl  RegionName=&quot;MainRegion&quot;<br>            ├─ 登录时：装 LoginView<br>            └─ 注销时：装 MainView  （同一个坑位，换内容）<br></code></pre></td></tr></table></figure>
+
+<p>所以你的注销逻辑根本不需要 <code>new LoginWindow()</code>，也不需要 <code>Close()</code>——<strong>窗口一直是 Shell，只是里面换了一页。</strong></p>
+<hr>
+<h2 id="4-你这个注销流程的完整时序"><a href="#4-你这个注销流程的完整时序" class="headerlink" title="4. 你这个注销流程的完整时序"></a>4. 你这个注销流程的完整时序</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">头像 MouseUp<br>   ↓  i:Interaction.Triggers + InvokeCommandAction<br>LogoutCommand.Execute()<br>   ↓  ReactiveCommand.Create(OnLogoutCommand)<br>OnLogoutCommand()<br>   ↓  ① 清 token / 清缓存（你现在留空）<br>   ↓  ② RequestNavigate(&quot;MainRegion&quot;, &quot;LoginView&quot;)<br>Region 内部：移除 MainView → 容器创建 LoginView + LoginViewModel → 装载<br>   ↓<br>OnNavigatedFrom（MainView 的 VM，如果你实现了 INavigationAware）<br>   ↓<br>OnNavigatedTo（LoginViewModel）<br>   ↓<br>界面回到登录页<br></code></pre></td></tr></table></figure>
+
+<p>注意最后两步的顺序：<strong>先 <code>From</code> 后 <code>To</code></strong>，且都是在新视图装配完成之后触发。</p>
+<hr>
+<h2 id="5-五个坑（按踩到概率排序）"><a href="#5-五个坑（按踩到概率排序）" class="headerlink" title="5. 五个坑（按踩到概率排序）"></a>5. 五个坑（按踩到概率排序）</h2><table>
+<thead>
+<tr>
+<th>##</th>
+<th>现象</th>
+<th>原因</th>
+<th>排查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>点按钮完全没反应</td>
+<td><code>Command</code> 绑定失败（VM 里没这个属性 &#x2F; DataContext 为空）</td>
+<td>看输出窗口的 <code>System.Windows.Data Error</code>；或在 setter 打断点</td>
+</tr>
+<tr>
+<td>2</td>
+<td>命令执行了但页面不跳</td>
+<td><code>MainView</code>&#x2F;<code>LoginView</code> 没 <code>RegisterForNavigation</code></td>
+<td>给导航加回调打印 <code>result.Exception</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>跳转后一片空白</td>
+<td>视图根节点是 <code>Window</code>，不是 <code>UserControl</code></td>
+<td>改成 <code>UserControl</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>跳过去看不到内容 &#x2F; 塌成一小块</td>
+<td><code>ContentControl</code> 没设 <code>HorizontalContentAlignment=&quot;Stretch&quot;</code></td>
+<td>补上 <code>Stretch</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>登出再登录，输入框里还是上次的内容</td>
+<td>视图实例被复用了（<code>IsNavigationTarget</code> 默认行为）</td>
+<td>实现 <code>INavigationAware.IsNavigationTarget</code> 返回 <code>false</code>，或导航前清状态</td>
+</tr>
+</tbody></table>
+<h3 id="调试用导航回调和-MessageBox"><a href="#调试用导航回调和-MessageBox" class="headerlink" title="调试用导航回调和 MessageBox"></a>调试用导航回调和 <code>MessageBox</code></h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">_regionManager.RequestNavigate(<br>    RegionNames.MainRegion,<br>    ViewNames.LoginView,<br>    result =&gt;<br>    &#123;<br>        <span class="hljs-keyword">if</span> (result.Exception != <span class="hljs-literal">null</span>)<br>            MessageBox.Show(result.Exception.ToString());<br>    &#125;);<br></code></pre></td></tr></table></figure>
+
+<p>正式项目里换成日志，但开发阶段这个最能省时间。</p>
+<hr>
+<h2 id="6-面试题"><a href="#6-面试题" class="headerlink" title="6. 面试题"></a>6. 面试题</h2><h3 id="Q1：ICommand-和普通事件有什么区别？CanExecute-什么时候会被调用？"><a href="#Q1：ICommand-和普通事件有什么区别？CanExecute-什么时候会被调用？" class="headerlink" title="Q1：ICommand 和普通事件有什么区别？CanExecute 什么时候会被调用？"></a>Q1：<code>ICommand</code> 和普通事件有什么区别？<code>CanExecute</code> 什么时候会被调用？</h3><blockquote>
+<p><code>ICommand</code> 把”触发”和”处理”解耦：View 只知道有个命令，不知道谁处理。<code>CanExecute</code> 在三种时机被问：命令绑定时、<code>CanExecuteChanged</code> 触发时、<code>CommandManager.RequerySuggested</code> 触发的 UI 活动（如键盘&#x2F;鼠标事件）之后。<code>DelegateCommand</code> 通过 <code>ObservesCanExecute</code> 主动触发 <code>RaiseCanExecuteChanged</code>，比依赖 <code>CommandManager</code> 的轮询更可控。</p>
+</blockquote>
+<h3 id="Q2：RequestNavigate-内部发生了什么？为什么必须先-RegisterForNavigation？"><a href="#Q2：RequestNavigate-内部发生了什么？为什么必须先-RegisterForNavigation？" class="headerlink" title="Q2：RequestNavigate 内部发生了什么？为什么必须先 RegisterForNavigation？"></a>Q2：<code>RequestNavigate</code> 内部发生了什么？为什么必须先 <code>RegisterForNavigation</code>？</h3><blockquote>
+<p>它先按区域名找到 <code>IRegion</code>，再用视图名去视图注册表里查类型（这一步依赖 <code>RegisterForNavigation</code> 的登记），然后询问区域里现有视图能否复用（<code>IsNavigationTarget</code>），不能则让容器创建实例，最后替换区域内容并触发 <code>OnNavigatedFrom</code>&#x2F;<code>OnNavigatedTo</code>。没注册就查不到类型，导航失败但通常不抛异常，只写进 <code>NavigationResult</code>。</p>
+</blockquote>
+<h3 id="Q3：怎么阻止用户在有未保存内容时离开当前页面？"><a href="#Q3：怎么阻止用户在有未保存内容时离开当前页面？" class="headerlink" title="Q3：怎么阻止用户在有未保存内容时离开当前页面？"></a>Q3：怎么阻止用户在有未保存内容时离开当前页面？</h3><blockquote>
+<p>让对应 ViewModel 实现 <code>IConfirmNavigationRequest</code>，在 <code>ConfirmNavigationRequest</code> 里弹确认框，通过 <code>continuationCallback(true/false)</code> 决定是否放行。注意这个回调是异步的，不要直接 <code>return</code>。</p>
+</blockquote>
+<hr>
+<h2 id="7-速查"><a href="#7-速查" class="headerlink" title="7. 速查"></a>7. 速查</h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 1. 注册（App.RegisterTypes）</span><br>containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br>containerRegistry.RegisterForNavigation&lt;MainView&gt;();<br><br><span class="hljs-comment">// 2. 区域（Shell.xaml）</span><br>&lt;ContentControl prism:RegionManager.RegionName=<span class="hljs-string">&quot;&#123;x:Static share:RegionNames.MainRegion&#125;&quot;</span><br>                HorizontalContentAlignment=<span class="hljs-string">&quot;Stretch&quot;</span><br>                VerticalContentAlignment=<span class="hljs-string">&quot;Stretch&quot;</span> /&gt;<br><br><span class="hljs-comment">// 3. 注入</span><br><span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br><br><span class="hljs-comment">// 4. 导航</span><br>_regionManager.RequestNavigate(RegionNames.MainRegion, ViewNames.LoginView);<br><br><span class="hljs-comment">// 5. 命令（XAML）</span><br>&lt;Button Command=<span class="hljs-string">&quot;&#123;Binding LogoutCommand&#125;&quot;</span> /&gt;<br></code></pre></td></tr></table></figure>
+
+<p><strong>记住一句话</strong>：域区是”坑位”，注册是”上户口”，导航是”请谁上台”。</p>
+]]></content>
+      <categories>
+        <category>WPF</category>
+      </categories>
+      <tags>
+        <tag>Prism</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>WPF 图标按钮样式逐行解析</title>
     <url>/posts/3ee8.html</url>
     <content><![CDATA[<p><span class="sy-block sy-block-warning">这个是因为起初我在写自定义控件样式的时候 ，并不太了解 ，然后还是看着视频和查阅资料的时候才明白 ，所以写篇文章记录下</span></p>
@@ -6289,230 +6520,6 @@
       </tags>
   </entry>
   <entry>
-    <title>WPF 命令绑定三件事：找命令、建命令、执行方法</title>
-    <url>/posts/a34.html</url>
-    <content><![CDATA[<p>我今天在看代码的时候 ，对WPF中命令的认知也是一知半解 ，所以就想要去进行搞懂这个WPF绑定的一个过程通过命令</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Margin</span>=<span class="hljs-string">&quot;0,16,0,0&quot;</span> <span class="hljs-attr">Command</span>=<span class="hljs-string">&quot;&#123;Binding CheckEnvironmentCommand&#125;&quot;</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;检查环境&quot;</span>/&gt;</span><br></code></pre></td></tr></table></figure>
-
-<p>还有ViewModels下面的这个代码</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> RelayCommand CheckEnvironmentCommand &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br><br><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">PreparationViewModel</span>()</span><br>&#123;<br>    CheckEnvironmentCommand = <span class="hljs-keyword">new</span> RelayCommand(CheckEnvironment);<br>&#125;<br><br><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">CheckEnvironment</span>()</span><br>&#123;<br>    EnvironmentStatus = <span class="hljs-string">&quot;环境检查完成：按钮已经通过命令调用 ViewModel。&quot;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>这段代码其实就是一条完整的“按钮点击链路”：</p>
-<blockquote>
-<p><strong>按钮只负责被点击，命令负责转交，真正做事的是 ViewModel 里的方法。</strong></p>
-</blockquote>
-<p>先看三个角色：</p>
-<table>
-<thead>
-<tr>
-<th>角色</th>
-<th>代码</th>
-<th>作用</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>按钮</td>
-<td><code>&lt;Button ... /&gt;</code></td>
-<td>接收用户点击</td>
-</tr>
-<tr>
-<td>命令</td>
-<td><code>CheckEnvironmentCommand</code></td>
-<td>把点击转交给方法</td>
-</tr>
-<tr>
-<td>方法</td>
-<td><code>CheckEnvironment()</code></td>
-<td>真正修改状态、执行逻辑</td>
-</tr>
-</tbody></table>
-<hr>
-<h2 id="1-先看-XAML-这一行"><a href="#1-先看-XAML-这一行" class="headerlink" title="1. 先看 XAML 这一行"></a>1. 先看 XAML 这一行</h2><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">&lt;Button<br>    Margin=<span class="hljs-string">&quot;0,16,0,0&quot;</span><br>    Command=<span class="hljs-string">&quot;&#123;Binding CheckEnvironmentCommand&#125;&quot;</span><br>    Content=<span class="hljs-string">&quot;检查环境&quot;</span> /&gt;<br></code></pre></td></tr></table></figure>
-
-<p>拆开看：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml">Content=&quot;检查环境&quot;<br></code></pre></td></tr></table></figure>
-
-<p>这是按钮上显示的文字。</p>
-<figure class="highlight css"><table><tr><td class="code"><pre><code class="hljs css"><span class="hljs-attribute">Margin</span>=&quot;<span class="hljs-number">0</span>,<span class="hljs-number">16</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>&quot;<br></code></pre></td></tr></table></figure>
-
-<p>这是按钮的外边距，顺序是：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">左 上 右 下<br>0  16 0  0<br></code></pre></td></tr></table></figure>
-
-<p>也就是按钮上方留 16 像素距离。</p>
-<p>最关键的是这一句：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml">Command=&quot;&#123;Binding CheckEnvironmentCommand&#125;&quot;<br></code></pre></td></tr></table></figure>
-
-<p>它的意思是：</p>
-<blockquote>
-<p>去当前窗口的 <code>DataContext</code> 里，找一个名字叫 <code>CheckEnvironmentCommand</code> 的属性，把它当作按钮的命令。</p>
-</blockquote>
-<p>因为窗口里设置了：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">DataContext = <span class="hljs-keyword">new</span> PreparationViewModel();<br></code></pre></td></tr></table></figure>
-
-<p>所以按钮会去 <code>PreparationViewModel</code> 里面找：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> RelayCommand CheckEnvironmentCommand &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
-
-<p>找到以后，按钮就知道：</p>
-<blockquote>
-<p>我被点击时，不应该直接执行某个后台方法，而应该执行这个命令对象。</p>
-</blockquote>
-<hr>
-<h2 id="2-命令属性是什么意思"><a href="#2-命令属性是什么意思" class="headerlink" title="2. 命令属性是什么意思"></a>2. 命令属性是什么意思</h2><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> RelayCommand CheckEnvironmentCommand &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
-
-<p>这行代码定义了一个“命令属性”。</p>
-<p>它可以拆成三部分理解：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">public<br></code></pre></td></tr></table></figure>
-
-<p>表示外部可以读取它。XAML 绑定需要访问这个属性，所以必须是 <code>public</code>。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">RelayCommand<br></code></pre></td></tr></table></figure>
-
-<p>表示这个属性的类型是 <code>RelayCommand</code>。它不是普通字符串，也不是普通方法，而是一个“命令对象”。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">&#123; get; private set; &#125;<br></code></pre></td></tr></table></figure>
-
-<p>表示：</p>
-<ul>
-<li>外部可以读取这个命令。</li>
-<li>只有 <code>PreparationViewModel</code> 内部可以给它赋值。</li>
-</ul>
-<p>为什么不写普通方法，而要搞一个命令对象？</p>
-<p>因为 WPF 的按钮认识的是 <code>ICommand</code> 接口，不是随便一个普通方法。<code>RelayCommand</code> 就是 MvvmLight 帮你写好的 <code>ICommand</code> 实现。</p>
-<p>你可以把它理解成一个中间人：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">按钮<br>  ↓<br>RelayCommand<br>  ↓<br>CheckEnvironment()<br></code></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="3-构造函数里做了什么"><a href="#3-构造函数里做了什么" class="headerlink" title="3. 构造函数里做了什么"></a>3. 构造函数里做了什么</h2><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">PreparationViewModel</span>()</span><br>&#123;<br>    CheckEnvironmentCommand = <span class="hljs-keyword">new</span> RelayCommand(CheckEnvironment);<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p><code>PreparationViewModel()</code> 是构造函数。创建 ViewModel 时会执行一次：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">DataContext = <span class="hljs-keyword">new</span> PreparationViewModel();<br></code></pre></td></tr></table></figure>
-
-<p>这时就会执行构造函数里的代码：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">CheckEnvironmentCommand = <span class="hljs-keyword">new</span> RelayCommand(CheckEnvironment);<br></code></pre></td></tr></table></figure>
-
-<p>这行代码的意思是：</p>
-<blockquote>
-<p>创建一个 <code>RelayCommand</code> 对象，并告诉它：以后有人执行你时，你就去调用 <code>CheckEnvironment</code> 方法。</p>
-</blockquote>
-<p>注意，这里只是把方法“交给”命令对象，<strong>并没有立刻执行 <code>CheckEnvironment()</code></strong> 。</p>
-<p>可以把它想成：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">把“检查环境”这个动作装进一个遥控器里<br></code></pre></td></tr></table></figure>
-
-<p>而不是现在就按下遥控器。</p>
-<p>更直白地写，它类似于：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">CheckEnvironmentCommand = <span class="hljs-keyword">new</span> RelayCommand(() =&gt; CheckEnvironment());<br></code></pre></td></tr></table></figure>
-
-<p>意思是：</p>
-<blockquote>
-<p>命令被执行时，调用 <code>CheckEnvironment()</code>。</p>
-</blockquote>
-<hr>
-<h2 id="4-真正做事的方法"><a href="#4-真正做事的方法" class="headerlink" title="4. 真正做事的方法"></a>4. 真正做事的方法</h2><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">CheckEnvironment</span>()</span><br>&#123;<br>    EnvironmentStatus = <span class="hljs-string">&quot;环境检查完成：按钮已经通过命令调用 ViewModel。&quot;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>这个方法没有参数，也没有返回值，正好符合 <code>RelayCommand</code> 需要的 <code>Action</code> 形式。</p>
-<p>它里面只做一件事：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">EnvironmentStatus = <span class="hljs-string">&quot;环境检查完成：按钮已经通过命令调用 ViewModel。&quot;</span>;<br></code></pre></td></tr></table></figure>
-
-<p>这行代码会进入你上一条问的 <code>private set</code>：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span><br>&#123;<br>    Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-keyword">nameof</span>(EnvironmentStatus));<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>然后：</p>
-<ol>
-<li><code>Set</code> 更新 <code>_environmentStatus</code>。</li>
-<li><code>Set</code> 发出 <code>PropertyChanged</code> 通知。</li>
-<li>WPF 重新读取 <code>EnvironmentStatus</code>。</li>
-<li>界面上的文字刷新。</li>
-</ol>
-<p>所以按钮点击后的完整链路是：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">用户点击按钮<br>    ↓<br>Button 执行 Command<br>    ↓<br>RelayCommand.Execute()<br>    ↓<br>CheckEnvironment()<br>    ↓<br>EnvironmentStatus = &quot;环境检查完成...&quot;<br>    ↓<br>private set 调用 Set(...)<br>    ↓<br>发出 PropertyChanged 通知<br>    ↓<br>界面重新显示新文字<br></code></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="5-为什么不用-Click-事件"><a href="#5-为什么不用-Click-事件" class="headerlink" title="5. 为什么不用 Click 事件"></a>5. 为什么不用 Click 事件</h2><p>传统 WPF 可以这样写：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">&lt;Button Content=<span class="hljs-string">&quot;检查环境&quot;</span> Click=<span class="hljs-string">&quot;CheckEnvironment_Click&quot;</span> /&gt;<br></code></pre></td></tr></table></figure>
-
-<p>然后在窗口代码隐藏文件里写：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">private void CheckEnvironment_Click(object sender, RoutedEventArgs e)<br>&#123;<br>    // 操作界面控件<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>这种写法能用，但问题是：</p>
-<ul>
-<li>按钮逻辑写在窗口后台代码里。</li>
-<li>ViewModel 不容易单独测试。</li>
-<li>界面和业务逻辑容易绑在一起。</li>
-<li>以后按钮状态变化时，还要手动控制按钮是否可用。</li>
-</ul>
-<p>命令写法是：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;检查环境&quot;</span></span><br><span class="hljs-tag">        <span class="hljs-attr">Command</span>=<span class="hljs-string">&quot;&#123;Binding CheckEnvironmentCommand&#125;&quot;</span> /&gt;</span><br></code></pre></td></tr></table></figure>
-
-<p>按钮只负责“我被点击了”，具体做什么由 ViewModel 的命令决定。</p>
-<p>这就是 MVVM 想要的方向：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">View 负责显示和输入<br>ViewModel 负责状态和动作<br></code></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="6-private-set-在这里的作用"><a href="#6-private-set-在这里的作用" class="headerlink" title="6. private set 在这里的作用"></a>6. private set 在这里的作用</h2><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> RelayCommand CheckEnvironmentCommand &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
-
-<p>这里用 <code>private set</code> 的原因是：</p>
-<ul>
-<li>XAML 需要读取命令，所以 <code>get</code> 必须是 <code>public</code>。</li>
-<li>命令只应该在 ViewModel 构造函数里创建一次。</li>
-<li>不希望外部随便把命令替换掉。</li>
-</ul>
-<p>所以写成：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> RelayCommand CheckEnvironmentCommand &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
-
-<p>而不是：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">public RelayCommand CheckEnvironmentCommand &#123; get; set; &#125;<br></code></pre></td></tr></table></figure>
-
-<p>这和你前面学的 <code>EnvironmentStatus</code> 的 <code>private set</code> 思路是一样的：</p>
-<blockquote>
-<p>对外可读，对内可写。</p>
-</blockquote>
-<hr>
-<h2 id="7-如果以后想让按钮变灰"><a href="#7-如果以后想让按钮变灰" class="headerlink" title="7. 如果以后想让按钮变灰"></a>7. 如果以后想让按钮变灰</h2><p><code>RelayCommand</code> 还可以接收第二个参数，用来判断“现在能不能执行”：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">CheckEnvironmentCommand = <span class="hljs-keyword">new</span> RelayCommand(<br>    CheckEnvironment,<br>    CanCheckEnvironment);<br></code></pre></td></tr></table></figure>
-
-
-
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-built_in">bool</span> <span class="hljs-title">CanCheckEnvironment</span>()</span><br>&#123;<br>    <span class="hljs-keyword">return</span> !<span class="hljs-built_in">string</span>.IsNullOrWhiteSpace(EnvironmentStatus);<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>当 <code>CanExecute</code> 返回 <code>false</code> 时，按钮会自动变灰。</p>
-<p>现在这段代码没有写第二个参数，所以按钮默认一直可以点击。</p>
-<hr>
-<h2 id="8-最容易出错的几个地方"><a href="#8-最容易出错的几个地方" class="headerlink" title="8. 最容易出错的几个地方"></a>8. 最容易出错的几个地方</h2><h3 id="错误一：没有设置-DataContext"><a href="#错误一：没有设置-DataContext" class="headerlink" title="错误一：没有设置 DataContext"></a>错误一：没有设置 DataContext</h3><p>如果窗口没有：这个就特别的重要</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">DataContext = <span class="hljs-keyword">new</span> PreparationViewModel();<br></code></pre></td></tr></table></figure>
-
-<p>那么 <code>&#123;Binding CheckEnvironmentCommand&#125;</code> 找不到命令，按钮点击就不会调用 ViewModel。</p>
-<h3 id="错误二：命令属性不是-public"><a href="#错误二：命令属性不是-public" class="headerlink" title="错误二：命令属性不是 public"></a>错误二：命令属性不是 public</h3><p>如果写成：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">private</span> RelayCommand CheckEnvironmentCommand &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
-
-<p>XAML 绑定读不到它。</p>
-<h3 id="错误三：构造函数里没有创建命令"><a href="#错误三：构造函数里没有创建命令" class="headerlink" title="错误三：构造函数里没有创建命令"></a>错误三：构造函数里没有创建命令</h3><p>如果只写了属性，没有写：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">CheckEnvironmentCommand = <span class="hljs-keyword">new</span> RelayCommand(CheckEnvironment);<br></code></pre></td></tr></table></figure>
-
-<p>那么命令是 <code>null</code>，按钮点击不会执行任何 ViewModel 方法。</p>
-<h3 id="错误四：方法名写错"><a href="#错误四：方法名写错" class="headerlink" title="错误四：方法名写错"></a>错误四：方法名写错</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">CheckEnvironmentCommand = new RelayCommand(CheckEnvironmentTypo);<br></code></pre></td></tr></table></figure>
-
-<p>但类里没有 <code>CheckEnvironmentTypo</code> 方法，编译就会报错。</p>
-<hr>
-<h2 id="9-你可以这样记"><a href="#9-你可以这样记" class="headerlink" title="9. 你可以这样记"></a>9. 你可以这样记</h2><p>把这三句话记住，命令就基本通了：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">XAML 里的 Button 通过 Binding 找命令<br>ViewModel 在构造函数里创建命令<br>RelayCommand 在按钮点击时调用指定方法<br></code></pre></td></tr></table></figure>
-
-<p>再压缩成一句：</p>
-<blockquote>
-<p><strong>按钮不直接调用方法，按钮执行命令，命令再调用方法。</strong></p>
-</blockquote>
-<p>这和你前面学的属性通知可以连起来：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">命令负责“做事”<br>属性负责“保存状态”<br>Set 负责“通知界面”<br></code></pre></td></tr></table></figure>
-
-<p>三者合起来，就是一个完整的 MVVM 小闭环。</p>
-<p><span class="sy-block sy-block-success">到这里一套流程走下去 ，自己就突然明悟了很多 ，以后理解起来也会更加的方便了</span></p>
-]]></content>
-      <categories>
-        <category>WPF</category>
-      </categories>
-      <tags>
-        <tag>MVVM</tag>
-        <tag>MVVMLight</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Prism 启动流程与导航时机详解</title>
     <url>/posts/fc.html</url>
     <content><![CDATA[<blockquote>
@@ -6975,41 +6982,6 @@
       </tags>
   </entry>
   <entry>
-    <title>送给自己的礼物</title>
-    <url>/posts/3bdf.html</url>
-    <content><![CDATA[<div class="hbe hbe-container" id="hexo-blog-encrypt"
-     data-hbe-format="4"
-     data-wpm="抱歉, 这个密码看着不太对, 请再试试."
-     data-whm="抱歉, 这个密码看着不太对, 请再试试."
-     data-salt="1ac27de5131f8565aab0138464ec4263b7715bf3046315de0f2767b2f3c2359c"
-     data-nonce="522f48c9eb4c41d498173f4e"
-     data-kdf-iterations="600000"
-     data-auto-save="true">
-  <script id="hbeData" type="hbeData">
-    227a0dec819bcf11669fdaf8192fffcd77211a18b71488525b6e37ae980833722d0885cea3cf0f857f02385b442a40761ee30d13d8b6d6bfaae17ebfeae3b8dbc0f86282a5d8d9fca609bb2568df0bfbc90f8d1ef352e1cc689baaebe169735f952d3fa1fe564c8f65c13090a2626de50b3275b5107adadc133dbfcc47a88bb9ad04c0306269c0e9c2e478e7d8bd7b84a839f56da74d5a054d179d6ab498105001aa56a88a08d593b3732038d189e25e313f8655a14c7bc78a7a2d90ebab24182a67167e02ddfd48457242162dbd19a3b47d649a82274b2b0c02bd5fcd1f81d76d6f791770c6c87017d02effeb94106ecc5f4f2419f89e45b87de629da146752f50a2cc697fddb1ab01046a8637acbbcedf8552e64d3f99faeb72e4e42ac8e82d31c94820be5a0a057c470061a3d802cb50c222fefddef6e9e5f7f6846cc4148929bf2599436be41647c87d2e7d77bb458023bd2cd5c1fca874f85c1632576076bcf13a19a1be9a80c426bb75ece12bb4f67cecac9e902e6f840c56457361774a26132dfa48ae671539c9e67bea21b65fa67600b4bc27398a530aa88935ee933837bea45da0f70d3426264c95dab8de6d7ecd3ad0d91934c4d0a368534acf123a5c6bba48d271a8ecdfd813632b57aa2b53a98c845e64e6773655b6a1a38d5a97947d5d6fce56d75f660aca26c5996cf34001354b7acb0ec6b6e3f063df02939ed8d0b9635d3adfedf4e84bed46ea8645797bf73773da25c89e45df24072b6fb1ebfcc321a56c0999188ed1612c71426292802c853e5c4bd3056
-  </script>
-  <div class="hbe hbe-content">
-    <form id="hbeForm" class="hbe hbe-form">
-      <div class="hbe hbe-input hbe-input-default">
-      <input class="hbe hbe-input-field hbe-input-field-default" type="password" id="hbePass">
-      <label class="hbe hbe-input-label hbe-input-label-default" for="hbePass">
-        <span class="hbe hbe-input-label-content hbe-input-label-content-default">请输入密码</span>
-      </label>
-    </div>
-      <button class="hbe hbe-button" type="submit">解密</button>
-      <div class="hbe hbe-error" role="alert" aria-live="polite"></div>
-    </form>
-  </div>
-</div>
-<script data-pjax src="/lib/hbe.a3b9f59caa.js"></script><link href="/css/hbe.style.css" rel="stylesheet" type="text/css">]]></content>
-      <categories>
-        <category>闲聊杂谈</category>
-      </categories>
-      <tags>
-        <tag>轻语</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>周末小记</title>
     <url>/posts/2881.html</url>
     <content><![CDATA[<p><span class="sy-block sy-block-warning">本周是双休：2026-11-13 - 2026-11-15</span></p>
@@ -7038,6 +7010,59 @@
       </tags>
   </entry>
   <entry>
+    <title>送给自己的礼物</title>
+    <url>/posts/3bdf.html</url>
+    <content><![CDATA[<div class="hbe hbe-container" id="hexo-blog-encrypt"
+     data-hbe-format="4"
+     data-wpm="抱歉, 这个密码看着不太对, 请再试试."
+     data-whm="抱歉, 这个密码看着不太对, 请再试试."
+     data-salt="1ac27de5131f8565aab0138464ec4263b7715bf3046315de0f2767b2f3c2359c"
+     data-nonce="2c784ea472d5a732918000a0"
+     data-kdf-iterations="600000"
+     data-auto-save="true">
+  <script id="hbeData" type="hbeData">
+    3f0df92395f50ea1210aa3378901f4a638d5b7b61cb0432f5748186ae6cd4e22bcdc5e68e30f55d4c0b3ce5840d2c9da073307412e0bd651750a8f2d37043484358286c408aa88af795cc1707ffaa2aedabf7db24b4010e97ac3f0a0db7c550210e6dc8c485ac7df9ae9409538e7b88db85c26c1a51806ef3b23cb34f00b6fa60be2a8692f9f5a4ba2994600ce67f047137219658b932daa8857106c0215cb13aadc3842f70762ac9301648b87427ca1d9ad421783500b9630ee1e604797d14454a05142b7ee141526d9cb88c2731fba203b86c4218c947fc9eafcf5764e0f095c5a9069c0642cf20b9348e6114899c32257a1591e5c132b3ecbfc0924492dfe7acca90da2fc757fc7dbaa793fc0007a8c8c1cf4e52c7a4a3266050a55d83278766c767d78a97c006c5edca3cf46f268d1137e85d94fc5ef0cddbf3ad3f8001b375baf33f5389b4946e9fa5b5f69c6d6d87e064037d6a92a552734d54dbb7d370faef47bfaef2b1b1d42cf147822c5986a264cb342992c676a3620c1f6d55800208ce60396f68ed2dfded62f7328e15318e5bc970a793c104c0c2d0dbbfcb7b4e076a94dfc2ee22e7d8410e2c4434ee3cbe65ec5f450d93786a5fa9dc50eeabdbd68bbe96a4fd9c1cbe1a17e7e3dfd56268dc41ea13e51a3f3962fa73ca15e44ecfb3536586d63ad7e7c455c46cdc61de414df746ba53496c8b2faa736c4beff3d342abf4160fda59562f10e808ab01eb1c2f15773eac8c53138f504fd672318314d10cf88534ed95604fdbd94290ec783b454429a41d4bc87df
+  </script>
+  <div class="hbe hbe-content">
+    <form id="hbeForm" class="hbe hbe-form">
+      <div class="hbe hbe-input hbe-input-default">
+      <input class="hbe hbe-input-field hbe-input-field-default" type="password" id="hbePass">
+      <label class="hbe hbe-input-label hbe-input-label-default" for="hbePass">
+        <span class="hbe hbe-input-label-content hbe-input-label-content-default">请输入密码</span>
+      </label>
+    </div>
+      <button class="hbe hbe-button" type="submit">解密</button>
+      <div class="hbe hbe-error" role="alert" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script data-pjax src="/lib/hbe.a3b9f59caa.js"></script><link href="/css/hbe.style.css" rel="stylesheet" type="text/css">]]></content>
+      <categories>
+        <category>闲聊杂谈</category>
+      </categories>
+      <tags>
+        <tag>轻语</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>周末小记3</title>
+    <url>/posts/75a8.html</url>
+    <content><![CDATA[<p><span class="sy-block sy-block-error">时间：2026年12月07日 - 2026年12月13日</span></p>
+<p>最近确实是发生了挺多的事情 ，可能是由于精力的投入还是觉得这周过得挺快的 ，到现在不知不觉就已经周六了</p>
+<p>这段时间自己的学习积极性也没有之前的那么高昂了 ，这是是需要给注意下的 ，不要做状态洁癖 ，有时间就继续去进行学习吧</p>
+<p>还有博客园主题 ，这周我做了两款博客园主题 ，一个是仿照目前的 ，另一个是其他的 ，也有可能是动了想要转到博客园的念头了吧 ，还是因为自己就是想要去完整自己很久以前想做一款博客园主题仿照Hexo-butterfly主题的缘故 ，做完之后我会在想我是否继续在博客园中记录笔记呢</p>
+<p>现在的话我还是继续在我的个人博客中去进行一个记录吧 ，主要原因还是不太想要引起什么关注吧 ，自己想发什么就发什么比较自在</p>
+<p>在博客园中会让我觉得有点不太自在的一个感受</p>
+<p>后面不能够懈怠了 ，继续做学习记录</p>
+]]></content>
+      <categories>
+        <category>周末小记</category>
+      </categories>
+      <tags>
+        <tag>随记</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>周末小记2</title>
     <url>/posts/b569.html</url>
     <content><![CDATA[<p><span class="sy-block sy-block-error">时间：2026年11月23日 - 2026年11月29日</span></p>
@@ -7062,24 +7087,6 @@
       </categories>
       <tags>
         <tag>小记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>周末小记3</title>
-    <url>/posts/75a8.html</url>
-    <content><![CDATA[<p><span class="sy-block sy-block-error">时间：2026年12月07日 - 2026年12月13日</span></p>
-<p>最近确实是发生了挺多的事情 ，可能是由于精力的投入还是觉得这周过得挺快的 ，到现在不知不觉就已经周六了</p>
-<p>这段时间自己的学习积极性也没有之前的那么高昂了 ，这是是需要给注意下的 ，不要做状态洁癖 ，有时间就继续去进行学习吧</p>
-<p>还有博客园主题 ，这周我做了两款博客园主题 ，一个是仿照目前的 ，另一个是其他的 ，也有可能是动了想要转到博客园的念头了吧 ，还是因为自己就是想要去完整自己很久以前想做一款博客园主题仿照Hexo-butterfly主题的缘故 ，做完之后我会在想我是否继续在博客园中记录笔记呢</p>
-<p>现在的话我还是继续在我的个人博客中去进行一个记录吧 ，主要原因还是不太想要引起什么关注吧 ，自己想发什么就发什么比较自在</p>
-<p>在博客园中会让我觉得有点不太自在的一个感受</p>
-<p>后面不能够懈怠了 ，继续做学习记录</p>
-]]></content>
-      <categories>
-        <category>周末小记</category>
-      </categories>
-      <tags>
-        <tag>随记</tag>
       </tags>
   </entry>
   <entry>
