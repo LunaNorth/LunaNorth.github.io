@@ -4260,3 +4260,329 @@ html.has-dark-bg-pattern .search-dialog #search-pagination .pagination-button.se
   border-color: var(--btf-theme);
   color: var(--btf-white);
 }
+
+/* ==========================================================================
+   4.21 首页作者资料卡：对齐博客园 Lumina 的渐变卡片
+   配色不再写死：swiper_init.js 会从当前轮播封面提取主色 / 深色 / 辅色，
+   写入下面三个自定义属性；注册成 <color> 后切换轮播时颜色可平滑过渡。
+   ========================================================================== */
+
+@property --lumina-profile-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #8d9c63;
+}
+
+@property --lumina-profile-deep {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #768156;
+}
+
+@property --lumina-profile-secondary {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #82a06a;
+}
+
+#aside-content .card-widget.card-info.lumina-profile-card {
+  --lumina-profile-accent: #8d9c63;
+  --lumina-profile-deep: #768156;
+  --lumina-profile-secondary: #82a06a;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  min-height: 320px;
+  margin-bottom: var(--btf-aside-card-gap);
+  padding: 22px 22px 20px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: var(--btf-radius);
+  background-color: #8d9c63;
+  background:
+    radial-gradient(
+      circle at 86% 4%,
+      color-mix(in srgb, var(--lumina-profile-accent) 52%, transparent) 0,
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at 8% 98%,
+      color-mix(in srgb, var(--lumina-profile-secondary) 42%, transparent) 0,
+      transparent 58%
+    ),
+    linear-gradient(
+      148deg,
+      color-mix(in srgb, var(--lumina-profile-accent) 90%, #fff) 0%,
+      var(--lumina-profile-accent) 50%,
+      var(--lumina-profile-deep) 100%
+    ) !important;
+  box-shadow: 0 10px 28px rgba(79, 104, 83, .12) !important;
+  color: #fff;
+  text-align: center;
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease,
+    --lumina-profile-accent .55s ease,
+    --lumina-profile-deep .55s ease,
+    --lumina-profile-secondary .55s ease;
+}
+
+#aside-content .card-widget.card-info.lumina-profile-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 1px solid rgba(255, 255, 255, .05);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+#aside-content .card-widget.card-info.lumina-profile-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+#aside-content .card-widget.card-info.lumina-profile-card:hover {
+  border-color: rgba(255, 255, 255, .22);
+  box-shadow: 0 12px 32px rgba(79, 104, 83, .16) !important;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-greeting {
+  display: inline-flex;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 5px 15px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .12);
+  color: rgba(255, 255, 255, .96);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-shadow: 0 1px 2px rgba(12, 18, 22, .2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+#aside-content .lumina-profile-card .lumina-profile-stage {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 142px;
+  margin: 14px 0 12px;
+}
+
+#aside-content .lumina-profile-card .lumina-avatar {
+  position: relative;
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 0;
+  border: 4px solid rgba(255, 255, 255, .94);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+  text-decoration: none;
+  transition:
+    opacity .32s ease,
+    transform .38s ease;
+}
+
+#aside-content .lumina-profile-card .lumina-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+#aside-content .lumina-profile-card .lumina-avatar:hover img {
+  transform: scale(1.06);
+}
+
+#aside-content .lumina-profile-card .lumina-avatar-sticker {
+  position: absolute;
+  right: -5px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  color: color-mix(in srgb, var(--lumina-profile-accent) 88%, #0d1a13);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .24);
+}
+
+#aside-content .lumina-profile-card .lumina-avatar-sticker svg {
+  width: 15px;
+  height: 15px;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-bio {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity .32s ease,
+    transform .32s ease,
+    visibility .32s ease;
+  pointer-events: none;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-bio strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-bio-text {
+  display: -webkit-box;
+  overflow: hidden;
+  width: 100%;
+  color: rgba(255, 255, 255, .84);
+  font-size: 14.5px;
+  line-height: 1.8;
+  text-align: left;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+}
+
+#aside-content .card-widget.card-info.lumina-profile-card:hover .lumina-avatar {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.92);
+}
+
+#aside-content .card-widget.card-info.lumina-profile-card:hover .lumina-profile-bio {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#aside-content .lumina-profile-card .lumina-profile-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-name {
+  overflow: hidden;
+  margin: 0;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.32;
+  letter-spacing: .01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-desc {
+  overflow: hidden;
+  margin-top: 3px;
+  color: rgba(255, 255, 255, .86);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-action {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  color: rgba(255, 255, 255, .86);
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    transform .25s ease;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-action svg {
+  width: 19px;
+  height: 19px;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-action i {
+  font-size: 17px;
+  line-height: 1;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-action:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #1a1a1a;
+  box-shadow: none;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-action:active {
+  transform: scale(.94);
+}
+
+#aside-content .lumina-profile-card .lumina-profile-action:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  #aside-content .card-widget.card-info.lumina-profile-card:hover .lumina-avatar {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  #aside-content .card-widget.card-info.lumina-profile-card:hover .lumina-profile-bio {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #aside-content .card-widget.card-info.lumina-profile-card,
+  #aside-content .lumina-profile-card .lumina-avatar,
+  #aside-content .lumina-profile-card .lumina-avatar img,
+  #aside-content .lumina-profile-card .lumina-profile-bio,
+  #aside-content .lumina-profile-card .lumina-profile-action {
+    transition: none;
+  }
+}

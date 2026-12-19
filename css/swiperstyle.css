@@ -1,433 +1,488 @@
-* {
-    -webkit-box-sizing:border-box;
-    -moz-box-sizing:border-box;
-    box-sizing:border-box
-}
-div#swiper_container {
-    background:rgba(255, 255, 255, 0)
-}
-.blog-slider {
-    width:100%;
-    position:relative;
-    border-radius:12px 8px 8px 12px;
-    margin:auto;
-    background:var(--card-bg);
-    padding:10px;
-    -webkit-transition:all .3s;
-    -moz-transition:all .3s;
-    -o-transition:all .3s;
-    -ms-transition:all .3s;
-    transition:all .3s
-}
-.blog-slider__item {
-    display:-webkit-box;
-    display:-moz-box;
-    display:-webkit-flex;
-    display:-ms-flexbox;
-    display:box;
-    display:flex;
-    -webkit-box-align:center;
-    -moz-box-align:center;
-    -o-box-align:center;
-    -ms-flex-align:center;
-    -webkit-align-items:center;
-    align-items:center
-}
-.blog-slider__item.swiper-slide-active .blog-slider__img img {
-    opacity:1;
-    -ms-filter:none;
-    filter:none;
-    -webkit-transition-delay:.3s;
-    -moz-transition-delay:.3s;
-    -o-transition-delay:.3s;
-    -ms-transition-delay:.3s;
-    transition-delay:.3s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>* {
-    opacity:1;
-    -ms-filter:none;
-    filter:none;
-    -webkit-transform:none;
-    -moz-transform:none;
-    -o-transform:none;
-    -ms-transform:none;
-    transform:none
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(1) {
-    -webkit-transition-delay:.3s;
-    -moz-transition-delay:.3s;
-    -o-transition-delay:.3s;
-    -ms-transition-delay:.3s;
-    transition-delay:.3s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(2) {
-    -webkit-transition-delay:.4s;
-    -moz-transition-delay:.4s;
-    -o-transition-delay:.4s;
-    -ms-transition-delay:.4s;
-    transition-delay:.4s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(3) {
-    -webkit-transition-delay:.5s;
-    -moz-transition-delay:.5s;
-    -o-transition-delay:.5s;
-    -ms-transition-delay:.5s;
-    transition-delay:.5s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(4) {
-    -webkit-transition-delay:.6s;
-    -moz-transition-delay:.6s;
-    -o-transition-delay:.6s;
-    -ms-transition-delay:.6s;
-    transition-delay:.6s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(5) {
-    -webkit-transition-delay:.7s;
-    -moz-transition-delay:.7s;
-    -o-transition-delay:.7s;
-    -ms-transition-delay:.7s;
-    transition-delay:.7s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(6) {
-    -webkit-transition-delay:.8s;
-    -moz-transition-delay:.8s;
-    -o-transition-delay:.8s;
-    -ms-transition-delay:.8s;
-    transition-delay:.8s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(7) {
-    -webkit-transition-delay:.9s;
-    -moz-transition-delay:.9s;
-    -o-transition-delay:.9s;
-    -ms-transition-delay:.9s;
-    transition-delay:.9s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(8) {
-    -webkit-transition-delay:1s;
-    -moz-transition-delay:1s;
-    -o-transition-delay:1s;
-    -ms-transition-delay:1s;
-    transition-delay:1s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(9) {
-    -webkit-transition-delay:1.1s;
-    -moz-transition-delay:1.1s;
-    -o-transition-delay:1.1s;
-    -ms-transition-delay:1.1s;
-    transition-delay:1.1s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(10) {
-    -webkit-transition-delay:1.2s;
-    -moz-transition-delay:1.2s;
-    -o-transition-delay:1.2s;
-    -ms-transition-delay:1.2s;
-    transition-delay:1.2s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(11) {
-    -webkit-transition-delay:1.3s;
-    -moz-transition-delay:1.3s;
-    -o-transition-delay:1.3s;
-    -ms-transition-delay:1.3s;
-    transition-delay:1.3s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(12) {
-    -webkit-transition-delay:1.4s;
-    -moz-transition-delay:1.4s;
-    -o-transition-delay:1.4s;
-    -ms-transition-delay:1.4s;
-    transition-delay:1.4s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(13) {
-    -webkit-transition-delay:1.5s;
-    -moz-transition-delay:1.5s;
-    -o-transition-delay:1.5s;
-    -ms-transition-delay:1.5s;
-    transition-delay:1.5s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(14) {
-    -webkit-transition-delay:1.6s;
-    -moz-transition-delay:1.6s;
-    -o-transition-delay:1.6s;
-    -ms-transition-delay:1.6s;
-    transition-delay:1.6s
-}
-.blog-slider__item.swiper-slide-active .blog-slider__content>:nth-child(15) {
-    -webkit-transition-delay:1.7s;
-    -moz-transition-delay:1.7s;
-    -o-transition-delay:1.7s;
-    -ms-transition-delay:1.7s;
-    transition-delay:1.7s
-}
-.blog-slider__img {
-    width:200px;
-    -webkit-flex-shrink:0;
-    flex-shrink:0;
-    height:200px;
-    padding:10px;
-    border-radius:5px;
-    -webkit-transform:translateX(0);
-    -moz-transform:translateX(0);
-    -o-transform:translateX(0);
-    -ms-transform:translateX(0);
-    transform:translateX(0);
-    overflow:hidden
-}
-.blog-slider__img:after {
-    content:'';
-    position:absolute;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    border-radius:5px;
-    opacity:.8
-}
-.blog-slider__img img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-    opacity:0;
-    border-radius:5px;
-    -webkit-transition:all .3s;
-    -moz-transition:all .3s;
-    -o-transition:all .3s;
-    -ms-transition:all .3s;
-    transition:all .3s
-}
-.blog-slider__content {
-    padding-right:50px;
-    padding-left:50px
-}
-.blog-slider__content>* {
-    opacity:0;
-    -webkit-transform:translateY(25px);
-    -moz-transform:translateY(25px);
-    -o-transform:translateY(25px);
-    -ms-transform:translateY(25px);
-    transform:translateY(25px);
-    -webkit-transition:all .4s;
-    -moz-transition:all .4s;
-    -o-transition:all .4s;
-    -ms-transition:all .4s;
-    transition:all .4s
-}
-.blog-slider__code {
-    color:var(--font-color);
-    margin-bottom:0;
-    display:block;
-    font-weight:500
-}
-.blog-slider__title {
-    font-size:18px;
-    font-weight:700;
-    color:var(--font-color);
-    margin-bottom:15px;
-    -webkit-line-clamp:1;
-    display:-webkit-box;
-    overflow:hidden;
-    -webkit-box-orient:vertical
-}
-.blog-slider__text {
-    color:var(--font-color);
-    -webkit-line-clamp:1;
-    display:-webkit-box;
-    overflow:hidden;
-    -webkit-box-orient:vertical;
-    margin-bottom:15px;
-    line-height:1.5em;
-    width:100%;
-    display:block;
-    word-break:break-all;
-    word-wrap:break-word
-}
-.blog-slider__button {
-    display:-webkit-inline-box;
-    display:-moz-inline-box;
-    display:-webkit-inline-flex;
-    display:-ms-inline-flexbox;
-    display:inline-box;
-    display:inline-flex;
-    /* 底色跟着主题色走，文字就必须跟着主题色的明度走，
-       否则亮色模式下会出现「深色字压在主题色上」的情况（比如 Wolai 的暗红），
-       移动端这个按钮是通栏的，一眼就能看出字看不清。
-       --btf-nav-hover-text 就是站内专门用来压在主题色上的对比色：
-       深色主题色配白字，浅色主题色配深字，亮暗两套模式都对。 */
-    background-color:var(--btf-theme);
-    padding:4px 14px;
-    border-radius:8px;
-    color:var(--btf-nav-hover-text);
-    text-decoration:none;
-    font-weight:500;
-    -webkit-box-pack:center;
-    -moz-box-pack:center;
-    -o-box-pack:center;
-    -ms-flex-pack:center;
-    -webkit-justify-content:center;
-    justify-content:center;
-    text-align:center;
-    letter-spacing:1px;
-    display:none
-}
-.blog-slider__button:hover {
-    background-color:var(--btf-theme);
-    color:var(--btf-nav-hover-text);
-    filter:brightness(1.08)
-}
-.blog-slider .swiper-container-horizontal>.swiper-pagination-bullets, .blog-slider .swiper-pagination-custom, .blog-slider .swiper-pagination-fraction {
-    bottom:10px;
-    left:0;
-    width:100%
-}
-.blog-slider__pagination {
-    position:absolute;
-    z-index:21;
-    right:20px;
-    width:11px!important;
-    text-align:center;
-    left:auto!important;
-    top:50%;
-    bottom:auto!important;
-    -webkit-transform:translateY(-50%);
-    -moz-transform:translateY(-50%);
-    -o-transform:translateY(-50%);
-    -ms-transform:translateY(-50%);
-    transform:translateY(-50%)
-}
-.blog-slider__pagination.swiper-pagination-bullets .swiper-pagination-bullet {
-    margin:8px 0
-}
-.blog-slider__pagination .swiper-pagination-bullet {
-    width:11px;
-    height:11px;
-    display:block;
-    border-radius:10px;
-    background:#858585;
-    opacity:.2;
-    -webkit-transition:all .3s;
-    -moz-transition:all .3s;
-    -o-transition:all .3s;
-    -ms-transition:all .3s;
-    transition:all .3s
-}
-.blog-slider__pagination .swiper-pagination-bullet-active {
-    opacity:1;
-    -ms-filter:none;
-    filter:none;
-    background:var(--btn-bg);
-    height:30px
+/* ==========================================================================
+   首页置顶轮播：对齐博客园 Lumina 主题的 pinned slider
+
+   结构：
+     .lumina-pinned-row                   外层占位（不再套卡片底色）
+       #swiper_container.lumina-pinned-slider
+         .lumina-pinned-track             Swiper wrapper
+           .lumina-pinned-slide           封面图 + 底部暗色渐变
+             .lumina-pinned-cover         整张封面可点击
+             .lumina-pinned-content       左下角标题（日期 / 摘要保留但隐藏）
+         .lumina-pinned-glow              指针柔光
+         .lumina-pinned-footer            ★ 全站推荐 + 胶囊分页
+         .lumina-pinned-arrows            右下角圆形上一张 / 下一张
+
+   过渡、自动播放、分页与箭头切换由 Swiper 驱动，这里只负责外观。
+   ========================================================================== */
+
+.lumina-pinned-row {
+  width: 100%;
+  margin-bottom: 10px;
 }
 
-/* ---------- 暗色模式下的轮播圆点 ----------
-   亮色模式没问题：未选中 = #858585 / 20%（白底上算出来是 #e7e7e7），
-   选中 = --btn-bg（淡蓝 #edf0f7），一眼就能看出当前是哪一篇。
+#swiper_container.blog-slider.lumina-pinned-slider {
+  --lumina-glow-x: 50%;
+  --lumina-glow-y: 50%;
+  --lumina-glow-opacity: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 320px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--btf-radius, 12px);
+  background: transparent;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+  transition: background-color 0.3s ease;
+}
 
-   暗色模式就废了：
-   · 底色变成 #202020 之后，20% 的灰点只剩 #343434，和底色几乎融在一起；
-   · 选中的 --btn-bg 在暗色下被统一改成 rgba(0,0,0,.1)，等于完全看不见；
-   · 再叠上黑色线稿，更是雪上加霜。
+.lumina-pinned-slider,
+.lumina-pinned-slider *,
+.lumina-pinned-slider *::before,
+.lumina-pinned-slider *::after {
+  box-sizing: border-box;
+}
 
-   所以暗色下单独给一套：未选中用半透明白做浅色玻璃点，
-   选中用站点主题色（亮金 #ffc848），都加一圈暗描边，
-   就算压在黑色线稿上也一眼能分辨。 */
-[data-theme='dark'] .blog-slider__pagination .swiper-pagination-bullet {
-    background:#fff;
-    opacity:.38;
-    box-shadow:0 0 0 1px rgba(0, 0, 0, .45)
+.lumina-pinned-slider:hover {
+  border-color: transparent;
 }
-[data-theme='dark'] .blog-slider__pagination .swiper-pagination-bullet-active {
-    background:var(--btf-theme);
-    opacity:1;
-    box-shadow:0 0 0 1px rgba(0, 0, 0, .45), 0 0 12px rgba(255, 200, 72, .45)
+
+.lumina-pinned-slider.is-single .lumina-pinned-pagination,
+.lumina-pinned-slider.is-single .lumina-pinned-arrows {
+  display: none;
 }
-@media screen and (max-width:600px) {
-    .blog-slider__pagination {
-        -webkit-transform:translateX(-50%);
-        -moz-transform:translateX(-50%);
-        -o-transform:translateX(-50%);
-        -ms-transform:translateX(-50%);
-        transform:translateX(-50%);
-        left:50%!important;
-        top:320px;
-        width:100%!important;
-        display:-webkit-box;
-        display:-moz-box;
-        display:-webkit-flex;
-        display:-ms-flexbox;
-        display:box;
-        display:flex;
-        -webkit-box-pack:center;
-        -moz-box-pack:center;
-        -o-box-pack:center;
-        -ms-flex-pack:center;
-        -webkit-justify-content:center;
-        justify-content:center;
-        -webkit-box-align:center;
-        -moz-box-align:center;
-        -o-box-align:center;
-        -ms-flex-align:center;
-        -webkit-align-items:center;
-        align-items:center
-    }
-    .blog-slider__pagination.swiper-pagination-bullets .swiper-pagination-bullet {
-        margin:0 5px
-    }
-    .blog-slider__pagination .swiper-pagination-bullet-active {
-        height:11px;
-        width:30px
-    }
-    .blog-slider__button {
-        display:-webkit-inline-box;
-        display:-moz-inline-box;
-        display:-webkit-inline-flex;
-        display:-ms-inline-flexbox;
-        display:inline-box;
-        display:inline-flex;
-        width:100%
-    }
-    .blog-slider__text {
-        margin-bottom:40px
-    }
-    .blog-slider {
-        min-height:350px;
-        height:auto;
-        margin-top:110px;
-        margin-bottom:10px
-    }
-    .blog-slider__content {
-        margin-top:-80px;
-        text-align:center;
-        padding:0 30px
-    }
-    .blog-slider__item {
-        -webkit-box-orient:vertical;
-        -moz-box-orient:vertical;
-        -o-box-orient:vertical;
-        -webkit-flex-direction:column;
-        -ms-flex-direction:column;
-        flex-direction:column
-    }
-    .blog-slider__img {
-        -webkit-transform:translateY(-50%);
-        -moz-transform:translateY(-50%);
-        -o-transform:translateY(-50%);
-        -ms-transform:translateY(-50%);
-        transform:translateY(-50%);
-        width:90%
-    }
-    .blog-slider__content {
-        padding-left:10px;
-        padding-right:10px
-    }
-    .blog-slider__pagination.swiper-pagination-clickable.swiper-pagination-bullets {
-        top:110px
-    }
+
+/* ---------- 指针柔光（内部柔光 + 边缘光束） ---------- */
+
+#swiper_container.blog-slider.lumina-pinned-slider.is-glow-active {
+  --lumina-glow-opacity: 1;
 }
-@media screen and (min-width:600px) {
-    .blog-slider {
-        height:200px
-    }
-    .blog-slider__img {
-        height:200px
-    }
+
+.lumina-pinned-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.lumina-pinned-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--lumina-glow-x, 50%) var(--lumina-glow-y, 50%),
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.055) 14%,
+    rgba(255, 255, 255, 0) 34%
+  );
+  mix-blend-mode: screen;
+  opacity: var(--lumina-glow-opacity, 0);
+  transition: opacity 0.18s ease-out;
+}
+
+.lumina-pinned-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--lumina-glow-x, 50%) var(--lumina-glow-y, 50%),
+    #fff,
+    rgba(255, 255, 255, 0.6) 12%,
+    rgba(255, 255, 255, 0.08) 27%,
+    rgba(255, 255, 255, 0) 38%
+  );
+  opacity: var(--lumina-glow-opacity, 0);
+  transition: opacity 0.18s ease-out;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* ---------- 轨道与幻灯片 ---------- */
+
+.blog-slider__wrp.lumina-pinned-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.blog-slider__item.lumina-pinned-slide {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+}
+
+/* 脚本就绪前先展示第一张，避免首屏空白 */
+.blog-slider__item.lumina-pinned-slide:first-child {
+  opacity: 1;
+}
+
+.blog-slider__item.lumina-pinned-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 12, 0.04) 0%,
+    rgba(8, 9, 12, 0) 34%,
+    rgba(8, 9, 12, 0.35) 62%,
+    rgba(8, 9, 12, 0.82) 100%
+  );
+}
+
+.blog-slider__item.lumina-pinned-slide.swiper-slide-active,
+.blog-slider__item.lumina-pinned-slide.swiper-slide-duplicate-active {
+  z-index: 1;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- 封面 ---------- */
+
+.blog-slider__img.lumina-pinned-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lumina-pinned-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+  opacity: 1;
+  filter: none;
+  transform: scale(1.03);
+  transition: transform 6s linear;
+}
+
+.blog-slider__item.lumina-pinned-slide.swiper-slide-active .lumina-pinned-cover img,
+.blog-slider__item.lumina-pinned-slide.swiper-slide-duplicate-active .lumina-pinned-cover img {
+  transform: scale(1.075);
+}
+
+.lumina-pinned-cover:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+/* ---------- 标题（日期与摘要保留在 DOM 中但不展示） ---------- */
+
+.blog-slider__content.lumina-pinned-content {
+  position: absolute;
+  right: 120px;
+  bottom: 66px;
+  left: 32px;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.blog-slider__title.lumina-pinned-title {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.lumina-pinned-title a {
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.lumina-pinned-title a:hover {
+  color: #fff;
+  opacity: 0.86;
+}
+
+.lumina-pinned-title a:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.lumina-pinned-date,
+.lumina-pinned-text {
+  display: none;
+}
+
+/* ---------- 左下角：★ 全站推荐 + 胶囊分页 ---------- */
+
+.lumina-pinned-footer {
+  position: absolute;
+  right: 104px;
+  bottom: 22px;
+  left: 32px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 26px;
+  color: #fff;
+  pointer-events: none;
+}
+
+.lumina-pinned-badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}
+
+.lumina-pinned-badge-icon {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.lumina-pinned-pagination.swiper-pagination {
+  position: static;
+  z-index: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  opacity: 1;
+  transform: none;
+  transition: none;
+  pointer-events: auto;
+  white-space: normal;
+}
+
+.lumina-pinned-pagination .swiper-pagination-bullet {
+  display: block;
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 1;
+  transform: none;
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.lumina-pinned-pagination .swiper-pagination-bullet-active {
+  width: 26px;
+  background: #fff;
+  opacity: 1;
+}
+
+.lumina-pinned-pagination .swiper-pagination-bullet:hover {
+  background: #fff;
+}
+
+/* ---------- 右下角：圆形上一张 / 下一张 ---------- */
+
+.lumina-pinned-arrows {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.lumina-pinned-arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.lumina-pinned-arrow svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.lumina-pinned-arrow:hover {
+  background: #fff;
+  color: #1b1b1b;
+  transform: scale(1.1);
+}
+
+.lumina-pinned-arrow:active {
+  transform: scale(0.8);
+}
+
+.lumina-pinned-arrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- 响应式（与 Lumina pinned.scss 一致） ---------- */
+
+@media (max-width: 1024px) {
+  #swiper_container.blog-slider.lumina-pinned-slider {
+    height: 250px;
+  }
+
+  .blog-slider__content.lumina-pinned-content {
+    right: 28px;
+    bottom: 60px;
+    left: 24px;
+  }
+
+  .lumina-pinned-footer {
+    right: 100px;
+    bottom: 20px;
+    left: 24px;
+  }
+
+  .lumina-pinned-arrows {
+    right: 18px;
+    bottom: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  #swiper_container.blog-slider.lumina-pinned-slider {
+    height: 220px;
+  }
+
+  .blog-slider__content.lumina-pinned-content {
+    right: 18px;
+    bottom: 58px;
+    left: 18px;
+  }
+
+  .blog-slider__title.lumina-pinned-title {
+    font-size: 18px;
+  }
+
+  .lumina-pinned-footer {
+    right: 86px;
+    bottom: 18px;
+    left: 18px;
+    gap: 10px;
+  }
+
+  .lumina-pinned-badge {
+    font-size: 11px;
+  }
+
+  .lumina-pinned-arrows {
+    right: 14px;
+    bottom: 14px;
+    gap: 6px;
+  }
+
+  .lumina-pinned-arrow {
+    width: 30px;
+    height: 30px;
+  }
+
+  .lumina-pinned-arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumina-pinned-slide,
+  .lumina-pinned-cover img,
+  .lumina-pinned-arrow {
+    transition: none;
+  }
+
+  .lumina-pinned-cover img,
+  .lumina-pinned-slide.swiper-slide-active .lumina-pinned-cover img,
+  .lumina-pinned-slide.swiper-slide-duplicate-active .lumina-pinned-cover img {
+    transform: none;
+  }
+
+  .lumina-pinned-glow {
+    display: none;
+  }
 }
