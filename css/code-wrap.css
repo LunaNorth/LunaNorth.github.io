@@ -1,0 +1,130 @@
+/* ==========================================================================
+   代码块自动换行（2026-12-19）
+   --------------------------------------------------------------------------
+   Hexo highlight.js 输出结构：
+     figure.highlight > table > tbody > tr
+       > td.gutter > pre > span.line…
+       > td.code   > pre > code.hljs…
+
+   Butterfly 的 code_blocks.word_wrap 只在「没开行号」时才生效，而 _config.yml
+   里开着 highlight.line_number: true，所以长行一直是横向滚动、不折行。
+
+   这里按本站 DOM 补齐：
+     · 表格回到真正的 table 布局并吃满卡片宽度：行号列只占内容宽（不折行），
+       代码列拿走剩余宽度；
+     · 代码 pre / code.hljs 允许在任意位置折行（pre-wrap + overflow-wrap:anywhere），
+       同时保留缩进与连续空格；
+     · 亮 / 暗 / 思源风格（html.siyuan-code）共用这一套规则；
+     · 行号与折行后代码的对齐由 /js/code-wrap.js 把每一行包成独立块后再同步
+       行号列高度完成（单靠 CSS 无法让表格左侧的独立 <pre> 知道右侧某一行折成了几行）。
+   ========================================================================== */
+
+/* ---------- 表格：撑满卡片，行号列收窄，代码列吃剩余宽度 ---------- */
+
+.container figure.highlight table {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+  table-layout: auto;
+  overflow: visible;
+}
+
+.container figure.highlight table tbody {
+  display: table-row-group;
+}
+
+.container figure.highlight table tr {
+  display: table-row;
+}
+
+.container figure.highlight table td {
+  vertical-align: top;
+}
+
+.container figure.highlight table td.gutter {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.container figure.highlight table td.code {
+  width: 99%;
+  min-width: 0;
+}
+
+/* ---------- 行号列：永不折行 ---------- */
+
+.container figure.highlight table td.gutter pre {
+  width: auto;
+  overflow: visible;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.container figure.highlight table td.gutter pre .code-wrap-gutter-line {
+  display: block;
+  white-space: pre;
+}
+
+/* ---------- 代码区：长行自动折行 ---------- */
+
+.container figure.highlight .code pre,
+.container figure.highlight table td.code pre {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.container figure.highlight .code pre > code,
+.container figure.highlight .code pre .hljs,
+#article-container figure.highlight .hljs,
+#article-container figure.highlight .code pre code {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* JS 把逻辑行包成的块：空行用 min-height 撑出一行高度，
+   折行后的续行与首行左对齐（不做悬挂缩进，和编辑器里的软换行一致） */
+
+.container figure.highlight .code pre .code-wrap-line {
+  display: block;
+  min-height: var(--code-wrap-line-height, 1.6em);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* 没有行号表格的代码块（关闭行号 / 其它渲染器）也走同一套折行 */
+
+.container figure.highlight > pre {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: visible;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.container figure.highlight > pre > code {
+  display: block;
+  overflow-x: visible;
+  white-space: inherit;
+  word-break: inherit;
+  overflow-wrap: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container figure.highlight .code pre,
+  .container figure.highlight .code pre .code-wrap-line {
+    scroll-behavior: auto;
+  }
+}

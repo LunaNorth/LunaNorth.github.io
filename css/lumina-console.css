@@ -1,9 +1,14 @@
 /* ==========================================================================
-   中控台（外观 / 主题色 / 字体）
+   中控台：总览仪表盘 + 外观设置
 
-   面板本体由 source/js/lumina-console.js 渲染在 <body> 末尾，
-   这里只管长相：玻璃卡片、圆角、分段按钮、色板网格、字体药丸。
-   配色全部走站内的 --btf-* 令牌，所以中控台自己也会跟着主题色一起变。
+   参考 Lumina 中控台（control-panel）的「全屏磨砂 + 玻璃卡片 + 底部胶囊 dock」，
+   配色、圆角、字号换成本站的 --btf-* 令牌；同时保留本站自己的东西：
+     - 遮罩是一层会跟随首页轮播氛围色（--lumina-ambient-accent / secondary）
+       的磨砂柔光，不是一块死灰底；
+     - 卡片、胶囊、dock 都沿用站内「浅色玻璃 + 细描边 + 12px 圆角」的语言；
+     - 暗色模式区分普通暗底与「中性灰 + 线稿」两套表面色。
+
+   面板本体由 source/js/lumina-console.js 渲染在 <body> 末尾。
    ========================================================================== */
 
 /* ---------- 导航栏里的按钮 ---------- */
@@ -12,371 +17,1806 @@
   transition: background-color .3s, color .3s, box-shadow .3s;
 }
 
-/* 面板打开时按钮变成实心主题色，和参考图里那颗「选中」按钮一致 */
-#nav #nav-right #console-button.is-active > .site-page {
-  background: var(--btf-theme);
-  color: var(--btf-nav-hover-text);
-  box-shadow: 0 8px 12px -3px var(--btf-theme-op);
+/* 打开后四宫格旋转收成一支 ×，再点一次关闭。
+   这里只管图标的旋转 / 缩放，不再改写按钮的底色与前景色：
+   悬停时始终沿用站点自己的强调色圆底，点击前后颜色不跳变。 */
+#nav #nav-right #console-button > .site-page > .console-icon-swap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--btf-nav-icon-size);
+  height: var(--btf-nav-icon-size);
 }
 
-/* ---------- 面板 ---------- */
+#nav #nav-right #console-button .console-icon-swap > .nav-icon {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity .26s ease,
+    transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+
+#nav #nav-right #console-button .console-icon--close {
+  opacity: 0;
+  transform: rotate(-90deg) scale(.55);
+}
+
+#nav #nav-right #console-button.is-active .console-icon--open {
+  opacity: 0;
+  transform: rotate(90deg) scale(.55);
+}
+
+#nav #nav-right #console-button.is-active .console-icon--close {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* 说明：JS 仍会给按钮加 .is-active 做状态标记，但不再用高特异性规则去覆盖
+   悬停配色 —— 之前打开瞬间会把主题色圆底打成透明，白色图标压在浅色底上
+   会「闪」一下；现在按钮外观全程交给站点原有的悬停规则。 */
+
+/* 中控台打开时：锁住页面滚动。
+   锁滚动会让页面滚动条消失，视口凭空宽出「滚动条那几像素」（--lumina-console-sbw 由
+   JS 在打开前量好）。不处理的话：版心 / 侧栏会往右挪半条滚动条，关闭后滚动条回来
+   又整体向左弹一下 —— 就是关闭中控台时看到的那下「向左的动作」。
+   这里把这几像素原样补还回去，打开期间页面的布局宽度与开关前完全一致：
+     · body 右侧补 padding-right        → 版心、侧栏、页脚等文档流内容原地不动；
+     · 固定顶部导航 width 减掉同宽（见后面 #nav 那条）→ 胶囊原地不动；
+     · 右侧悬浮工具栏右外边距补同宽（见下）          → 原地不动；
+     · 中控台自身右侧多留同宽内边距（见 .lumina-console）→ 对话框仍居中在版心正中。
+   关闭时补偿撤掉与滚动条回来发生在同一帧，两边正好抵消，全程零位移。 */
+html.lumina-console-open {
+  overflow: hidden;
+}
+
+html.lumina-console-open body {
+  overflow: hidden;
+  padding-right: var(--lumina-console-sbw, 0px);
+}
+
+/* 右侧悬浮工具栏是「固定定位 + 贴视口右边」，视口临时宽出滚动条那几像素时它也会
+   跟着右移。主题给它的是 transition: all .5s，会把 margin-right 也当成动画慢慢滑；
+   这里把过渡属性收窄成它真正会变的几个（显隐仍是原来的 opacity / transform 0.5s），
+   补偿才能与开关同帧生效，不会自己滑一下。 */
+html #rightside {
+  transition-property: opacity, transform, right, bottom;
+}
+
+html.lumina-console-open #rightside {
+  margin-right: var(--lumina-console-sbw, 0px);
+}
+
+/* 主题给 #nav 挂的是 `transition: all .5s`，连 z-index 都会被当成动画属性：
+   打开中控台时 z-index 从 90 慢慢爬到 1200，前约 0.3 秒导航其实还压在
+   面板（z-index: 1000）底下，被磨砂遮罩盖住之后再突然「跳」回最上层 ——
+   顶部栏那一下闪动就是它造成的。这里只保留导航真正会变的过渡属性，
+   z-index 即时生效；开关面板时导航始终稳稳在面板上方。 */
+html #page-header > #nav,
+html #nav {
+  transition-property: transform, opacity, top, background-color, box-shadow, color !important;
+}
+
+/* ==========================================================================
+   1. 根节点 / 令牌
+   ========================================================================== */
 
 .lumina-console {
+  --cp-accent: var(--btf-theme);
+  --cp-on-accent: var(--btf-nav-hover-text);
+  --cp-accent-soft: color-mix(in srgb, var(--btf-theme) 13%, transparent);
+  --cp-text: var(--btf-font-color);
+  --cp-text-soft: var(--btf-second-text);
+  --cp-muted: color-mix(in srgb, var(--btf-second-text) 72%, transparent);
+  --cp-hairline: color-mix(in srgb, var(--btf-font-color) 8%, transparent);
+  --cp-sep: color-mix(in srgb, var(--btf-font-color) 14%, transparent);
+  --cp-border: color-mix(in srgb, var(--btf-card-border) 88%, transparent);
+  --cp-heat-empty: color-mix(in srgb, var(--btf-font-color) 8%, transparent);
+
+  --cp-glass-base: rgba(255, 255, 255, .78);
+  --cp-card-border: rgba(255, 255, 255, .84);
+  --cp-card-shadow: 0 14px 36px rgba(31, 36, 48, .08), inset 0 1px 0 rgba(255, 255, 255, .62);
+  --cp-btn-bg: rgba(255, 255, 255, .64);
+  --cp-dock-bg: rgba(255, 255, 255, .84);
+  --cp-dock-border: rgba(255, 255, 255, .92);
+  --cp-chip-bg: rgba(255, 255, 255, .54);
+  --cp-chip-border: color-mix(in srgb, var(--btf-font-color) 15%, transparent);
+  --cp-radius: 14px;
+  --cp-radius-sm: 11px;
+
+  /* 默认用主题色做柔光；首页由下面 body.btf-home 换成轮播封面提取出的氛围色 */
+  --cp-ambient-a: var(--btf-theme);
+  --cp-ambient-b: var(--btf-theme);
+
   position: fixed;
-  top: 50%;
-  left: 50%;
-  z-index: 999;
-  width: min(760px, calc(100vw - 32px));
-  max-height: min(calc(100vh - 64px), 720px);
-  padding: 18px 22px 20px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  border: 1px solid var(--btf-card-border);
-  border-radius: 22px;
-  background: var(--btf-console-bg, rgba(255, 255, 255, .92));
-  box-shadow: 0 20px 48px -16px rgba(0, 0, 0, .28), 0 2px 8px -2px rgba(0, 0, 0, .08);
-  backdrop-filter: blur(18px) saturate(1.2);
-  color: var(--btf-font-color);
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 右侧多留出打开时量到的滚动条宽度（--lumina-console-sbw 由 JS 写入）：
+     遮罩铺满整个视口，对话框居中时仍与底下的版心对齐，不会偏右半个滚动条。 */
+  padding: calc(60px + 14px) calc(20px + var(--lumina-console-sbw, 0px)) 18px 20px;
+  color: var(--cp-text);
+  font-family: inherit;
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, -48%) scale(.96);
-  transition: opacity .22s ease, transform .22s ease, visibility .22s;
+  pointer-events: none;
+  /* 关闭：先淡出，淡完再隐藏 */
+  transition:
+    opacity .26s cubic-bezier(.4, 0, .2, 1),
+    visibility 0s linear .26s;
 }
 
-[data-theme='dark'] .lumina-console {
-  --btf-console-bg: rgba(26, 26, 30, .92);
-  box-shadow: 0 28px 68px -20px rgba(0, 0, 0, .78), 0 2px 10px -2px rgba(0, 0, 0, .45);
+body.btf-home .lumina-console {
+  --cp-ambient-a: var(--lumina-ambient-accent);
+  --cp-ambient-b: var(--lumina-ambient-secondary);
 }
 
 .lumina-console.is-open {
   opacity: 1;
   visibility: visible;
-  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+  /* 打开：磨砂遮罩用更舒展的缓出曲线淡入 */
+  transition:
+    opacity .42s cubic-bezier(.22, .61, .36, 1),
+    visibility 0s linear 0s;
 }
 
-/* 遮罩：把弹窗和页面内容拉开层次，点遮罩即可关闭 */
-.lumina-console-mask {
-  position: fixed;
+.lumina-console *,
+.lumina-console *::before,
+.lumina-console *::after {
+  box-sizing: border-box;
+}
+
+.lumina-console [hidden] {
+  display: none !important;
+}
+
+.lumina-console__icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- 磨砂柔光遮罩 ---------- */
+
+.lumina-console__mask {
+  position: absolute;
   inset: 0;
-  z-index: 998;
-  background: rgba(0, 0, 0, .42);
-  backdrop-filter: blur(3px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .22s ease, visibility .22s;
+  background-color: color-mix(in srgb, var(--btf-background) 76%, transparent);
+  background-image:
+    radial-gradient(
+      56% 48% at 4% -8%,
+      color-mix(in srgb, var(--cp-ambient-a) 30%, transparent) 0,
+      transparent 72%
+    ),
+    radial-gradient(
+      46% 44% at 98% 0%,
+      color-mix(in srgb, var(--cp-ambient-b) 26%, transparent) 0,
+      transparent 72%
+    ),
+    radial-gradient(
+      52% 46% at 48% 108%,
+      color-mix(in srgb, var(--cp-ambient-a) 16%, transparent) 0,
+      transparent 76%
+    );
+  -webkit-backdrop-filter: blur(28px) saturate(1.25);
+  backdrop-filter: blur(28px) saturate(1.25);
+  transition: background-color .6s ease;
 }
 
-.lumina-console-mask.is-open {
-  opacity: 1;
-  visibility: visible;
-}
+/* ==========================================================================
+   2. 弹窗骨架
+   ========================================================================== */
 
-[data-theme='light'] .lumina-console-mask {
-  background: rgba(28, 30, 38, .3);
-}
-
-.lumina-console::-webkit-scrollbar {
-  width: 6px;
-}
-
-.lumina-console::-webkit-scrollbar-thumb {
-  border-radius: 99px;
-  background: var(--btf-card-border);
-}
-
-/* ---------- 标题栏 ---------- */
-
-.lumina-console__head {
+.lumina-console__dialog {
+  position: relative;
   display: flex;
+  flex-direction: column;
+  width: min(1320px, calc(100vw - 40px));
+  height: min(calc(100vh - 60px - 36px), 880px);
+  height: min(calc(100dvh - 60px - 36px), 880px);
+  max-height: calc(100vh - 60px - 36px);
+  max-height: calc(100dvh - 60px - 36px);
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--cp-text);
+  /* 入场：淡入 + 从下方 26px 处轻轻浮起并放大回原位，缓出曲线带一点「落定」感 */
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(.965);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  transition:
+    transform .22s cubic-bezier(.4, 0, .8, .5),
+    opacity .18s ease-in;
+}
+
+.lumina-console.is-open .lumina-console__dialog {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    transform .6s cubic-bezier(.22, 1, .36, 1),
+    opacity .34s ease-out;
+}
+
+.lumina-console__dialog button {
+  font-family: inherit;
+  color: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+
+.lumina-console__dialog button:focus-visible,
+.lumina-console__dialog a:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--cp-accent) 60%, transparent);
+  outline-offset: 2px;
+}
+
+.lumina-console__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 2px 12px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.lumina-console__body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.lumina-console__view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lumina-console__view--overview {
+  height: 100%;
+  min-height: 0;
+}
+
+/* ==========================================================================
+   3. 总览：顶部数据胶囊 + 打字机题签
+   ========================================================================== */
+
+.lumina-console__metrics {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lumina-console__metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 15px 0 12px;
+  color: var(--cp-text-soft);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--cp-accent) 10%, var(--cp-glass-base)) 0%,
+    color-mix(in srgb, var(--cp-accent) 3%, var(--cp-glass-base)) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--cp-accent) 20%, var(--cp-border));
+  border-radius: 999px;
+  box-shadow:
+    0 6px 18px color-mix(in srgb, var(--cp-accent) 9%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, .5);
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease,
+    transform .25s ease;
+}
+
+.lumina-console__metric:hover {
+  border-color: color-mix(in srgb, var(--cp-accent) 36%, var(--cp-border));
+  box-shadow:
+    0 8px 22px color-mix(in srgb, var(--cp-accent) 13%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, .5);
+  transform: translateY(-1px);
+}
+
+.lumina-console__metric-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cp-accent);
+}
+
+.lumina-console__metric-icon .lumina-console__icon {
+  width: 14px;
+  height: 14px;
+}
+
+.lumina-console__metric-label {
+  color: var(--cp-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.lumina-console__metric-value {
+  color: var(--cp-text);
+  font-size: 15.5px;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+.lumina-console__motto {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding-left: 8px;
+  overflow: hidden;
+  color: var(--cp-text-soft);
+  font-size: clamp(12px, 1.05vw, 13.5px);
+  line-height: 1.5;
+}
+
+.lumina-console__greeting {
+  flex: 0 0 auto;
+  color: var(--cp-accent);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.lumina-console__greeting:not(:empty)::after {
+  margin-left: 7px;
+  color: var(--cp-muted);
+  font-weight: 400;
+  content: '·';
+}
+
+.lumina-console__typing {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lumina-console__typing.is-typing::after {
+  display: inline-block;
+  width: 1.5px;
+  height: .95em;
+  margin-left: 3px;
+  border-radius: 99px;
+  background: var(--cp-accent);
+  vertical-align: -.12em;
+  content: '';
+  animation: lumina-console-caret .72s steps(2, end) infinite;
+}
+
+.lumina-console__updated {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--cp-muted);
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   4. 总览：双列仪表盘（左：热力图 + 最近文章；右：分类 + 标签云）
+   ========================================================================== */
+
+.lumina-console__dashboard {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  gap: 12px;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.lumina-console__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---------- 玻璃卡片 ---------- */
+
+.lumina-console__card,
+.lumina-console__section {
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--cp-card-border);
+  border-radius: var(--cp-radius);
+  background:
+    linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--cp-ambient-a) 7%, var(--cp-glass-base)) 0%,
+      var(--cp-glass-base) 44%,
+      color-mix(in srgb, var(--cp-ambient-b) 5%, var(--cp-glass-base)) 100%
+    );
+  box-shadow: var(--cp-card-shadow);
+}
+
+.lumina-console__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.lumina-console__heatmap-card {
+  flex: 0 0 auto;
+}
+
+.lumina-console__posts-card {
+  flex: 1 1 0;
+}
+
+.lumina-console__cats-card {
+  flex: 0 0 auto;
+  max-height: 52%;
+}
+
+.lumina-console__tags-card {
+  flex: 1 1 0;
+}
+
+.lumina-console__card-head {
+  display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 10px;
+  gap: 10px;
+  min-height: 24px;
 }
 
-.lumina-console__title {
+.lumina-console__card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--cp-text);
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: .02em;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.lumina-console__close {
-  display: flex;
+.lumina-console__card-title > .lumina-console__icon {
+  width: 15px;
+  height: 15px;
+  color: var(--cp-accent);
+}
+
+.lumina-console__card-tools {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.lumina-console__more {
+  display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   width: 24px;
   height: 24px;
-  padding: 0;
-  border: none;
+  color: var(--cp-accent);
+  background: color-mix(in srgb, var(--cp-accent) 13%, transparent);
   border-radius: 50%;
-  background: transparent;
-  color: var(--btf-second-text);
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color .2s, color .2s;
+  text-decoration: none;
+  transition:
+    color .18s ease,
+    background-color .18s ease,
+    transform .18s ease;
 }
 
-.lumina-console__close:hover {
-  background: var(--btf-theme-op);
-  color: var(--btf-theme);
+.lumina-console__more .lumina-console__icon {
+  width: 12px;
+  height: 12px;
 }
 
-/* ---------- 分区 ---------- */
+.lumina-console__more:hover {
+  color: var(--cp-on-accent);
+  background: var(--cp-accent);
+  transform: translateX(1px);
+}
+
+.lumina-console__count {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  color: var(--cp-muted);
+  font-size: 10.5px;
+  line-height: 1.2;
+  background: var(--cp-hairline);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lumina-console__scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.lumina-console__scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ---------- 发布热力图 ---------- */
+
+.lumina-console__heatmap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lumina-console__heatmap-body {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lumina-console__heatmap-weekdays {
+  display: grid;
+  flex: 0 0 16px;
+  grid-template-rows: repeat(7, 10px);
+  gap: 3px;
+  color: var(--cp-muted);
+  font-size: 9px;
+  line-height: 10px;
+  text-align: center;
+}
+
+.lumina-console__heatmap-chart {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.lumina-console__heatmap-months {
+  display: grid;
+  grid-template-columns: repeat(var(--cp-weeks, 26), minmax(0, 1fr));
+  height: 14px;
+  color: var(--cp-muted);
+  font-size: 9px;
+  line-height: 14px;
+}
+
+.lumina-console__heatmap-month {
+  grid-row: 1;
+  white-space: nowrap;
+}
+
+.lumina-console__heatmap-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 10px);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 3px;
+}
+
+.lumina-console__heatmap-cell {
+  display: block;
+  min-width: 0;
+  background: var(--cp-heat-empty);
+  border-radius: 2.5px;
+  transition: transform .15s ease;
+}
+
+.lumina-console__heatmap-grid .lumina-console__heatmap-cell:hover {
+  transform: scale(1.25);
+}
+
+.lumina-console__heatmap-cell[data-level='1'] {
+  background: var(--cp-accent);
+  opacity: .3;
+}
+
+.lumina-console__heatmap-cell[data-level='2'] {
+  background: var(--cp-accent);
+  opacity: .52;
+}
+
+.lumina-console__heatmap-cell[data-level='3'] {
+  background: var(--cp-accent);
+  opacity: .76;
+}
+
+.lumina-console__heatmap-cell[data-level='4'] {
+  background: var(--cp-accent);
+  opacity: 1;
+}
+
+.lumina-console__heatmap-cell.is-future {
+  visibility: hidden;
+}
+
+.lumina-console__heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--cp-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.lumina-console__heatmap-scale {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.lumina-console__heatmap-scale .lumina-console__heatmap-cell {
+  width: 9px;
+  height: 9px;
+}
+
+/* ---------- 最近文章 ---------- */
+
+.lumina-console__post-list,
+.lumina-console__cat-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lumina-console__post-item {
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--cp-hairline);
+}
+
+.lumina-console__post-item:last-child {
+  border-bottom: none;
+}
+
+.lumina-console__post-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 2px;
+  color: var(--cp-text);
+  text-decoration: none;
+  transition: color .18s ease;
+}
+
+.lumina-console__post-link:hover .lumina-console__post-title {
+  color: var(--cp-accent);
+}
+
+.lumina-console__post-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color .18s ease;
+}
+
+.lumina-console__post-date {
+  flex: 0 0 auto;
+  color: var(--cp-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 文章分类 ---------- */
+
+.lumina-console__cat-item {
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--cp-hairline);
+}
+
+.lumina-console__cat-item:last-child {
+  border-bottom: none;
+}
+
+.lumina-console__cat-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 2px;
+  color: var(--cp-text);
+  text-decoration: none;
+}
+
+.lumina-console__cat-link:hover .lumina-console__cat-name {
+  color: var(--cp-accent);
+}
+
+.lumina-console__cat-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 48%;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color .18s ease;
+}
+
+.lumina-console__cat-track {
+  flex: 1 1 44px;
+  height: 5px;
+  min-width: 28px;
+  margin-left: auto;
+  overflow: hidden;
+  background: var(--cp-heat-empty);
+  border-radius: 999px;
+}
+
+.lumina-console__cat-track i {
+  display: block;
+  height: 100%;
+  background: color-mix(in srgb, var(--cp-accent) 78%, transparent);
+  border-radius: inherit;
+}
+
+.lumina-console__cat-count {
+  flex: 0 0 18px;
+  color: var(--cp-muted);
+  font-size: 11px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 标签云 ---------- */
+
+.lumina-console__tag-cloud {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  align-content: flex-start;
+  gap: 8px;
+  min-height: 0;
+  padding: 2px 0;
+}
+
+.lumina-console__tag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 12px;
+  color: var(--cp-text-soft);
+  font-size: 12.5px;
+  line-height: 1.3;
+  text-decoration: none;
+  background: var(--cp-chip-bg);
+  border: 1px solid var(--cp-chip-border);
+  border-radius: 999px;
+  transition:
+    color .18s ease,
+    background-color .18s ease,
+    border-color .18s ease,
+    transform .18s ease;
+}
+
+.lumina-console__tag[data-weight='warm'] {
+  color: var(--cp-text);
+  font-size: 13px;
+}
+
+.lumina-console__tag[data-weight='hot'] {
+  color: var(--cp-accent);
+  font-size: 13.5px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--cp-accent) 13%, transparent);
+  border-color: color-mix(in srgb, var(--cp-accent) 34%, transparent);
+}
+
+.lumina-console__tag:hover {
+  color: var(--cp-accent);
+  background: color-mix(in srgb, var(--cp-accent) 13%, transparent);
+  border-color: color-mix(in srgb, var(--cp-accent) 48%, transparent);
+  transform: translateY(-1px);
+}
+
+.lumina-console__tag-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lumina-console__tag-count {
+  flex: 0 0 auto;
+  color: var(--cp-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.lumina-console__tag[data-weight='hot'] .lumina-console__tag-count {
+  color: var(--cp-accent);
+  opacity: .78;
+}
+
+.lumina-console__empty-item {
+  width: 100%;
+  padding: 26px 2px;
+  color: var(--cp-muted);
+  font-size: 12.5px;
+  text-align: center;
+  list-style: none;
+}
+
+/* ==========================================================================
+   5. 设置视图
+   ========================================================================== */
+
+.lumina-console__settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
 
 .lumina-console__section {
-  padding: 12px 0 4px;
-  border-top: 1px solid var(--btf-card-border);
+  padding: 16px 18px;
 }
 
-.lumina-console__heading {
+.lumina-console__section--wide {
+  grid-column: 1 / -1;
+}
+
+.lumina-console__section--appearance {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.lumina-console__section--palette {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.lumina-console__section--heading {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.lumina-console__section-title {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin: 0 0 10px;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--cp-text);
   font-size: 13px;
-  font-weight: 600;
-  color: var(--btf-theme);
+  font-weight: 700;
+  line-height: 1.4;
 }
 
-.lumina-console__heading-icon {
-  display: flex;
+.lumina-console__section-title > .lumina-console__icon {
+  width: 16px;
+  height: 16px;
+  color: var(--cp-accent);
+}
+
+.lumina-console__section-title > em {
+  margin-left: auto;
+  color: var(--cp-muted);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* ---------- 外观 / 文章标题：分段按钮 ---------- */
+
+.lumina-console__modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lumina-console__modes--heading {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lumina-console__modes button,
+.lumina-console__palette {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  color: var(--cp-text-soft);
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--cp-btn-bg);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-sm);
+  transition:
+    color .18s ease,
+    border-color .18s ease,
+    background-color .18s ease,
+    box-shadow .18s ease,
+    transform .18s ease;
 }
 
-.lumina-console__heading-icon svg {
+.lumina-console__modes button {
+  white-space: nowrap;
+}
+
+.lumina-console__modes button .lumina-console__icon {
   width: 15px;
   height: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
-.lumina-console__hint-inline {
-  margin-left: auto;
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--btf-second-text);
+.lumina-console__modes button:hover,
+.lumina-console__palette:hover {
+  color: var(--cp-accent);
+  border-color: var(--cp-accent);
 }
 
-/* ---------- 外观（浅色 / 深色 / 跟随系统） ---------- */
-
-.lumina-console__appearance {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+.lumina-console__modes button:active,
+.lumina-console__palette:active {
+  transform: scale(.985);
 }
 
-.lumina-console__seg {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  min-width: 132px;
-  padding: 12px 18px;
-  border: 1px solid var(--btf-card-border);
-  border-radius: 12px;
-  background: var(--btf-card-bg);
-  color: var(--btf-font-color);
-  font-size: 12px;
-  cursor: pointer;
-  transition: background-color .2s, border-color .2s, color .2s;
+.lumina-console__modes button.is-active,
+.lumina-console__palette.is-active {
+  color: var(--cp-accent);
+  background: color-mix(in srgb, var(--cp-accent) 13%, transparent);
+  border-color: var(--cp-accent);
+  box-shadow: inset 0 0 0 1px var(--cp-accent);
 }
 
-.lumina-console__seg svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* ---------- 主题色预设 ---------- */
 
-.lumina-console__seg:hover {
-  border-color: var(--btf-theme);
-  color: var(--btf-theme);
+.lumina-console__palettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
 }
-
-.lumina-console__seg.is-active {
-  border-color: var(--btf-theme);
-  background: var(--btf-theme);
-  color: var(--btf-nav-hover-text);
-}
-
-/* ---------- 主题色 ---------- */
 
 .lumina-console__palette {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 10px;
+  gap: 7px;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 12.5px;
 }
 
-.lumina-console__color {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  padding: 10px 4px 8px;
-  border: 1px solid var(--btf-card-border);
-  border-radius: 12px;
-  background: var(--btf-card-bg);
-  color: var(--btf-font-color);
-  cursor: pointer;
-  transition: background-color .2s, border-color .2s, transform .2s;
+.lumina-console__palette > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.lumina-console__color:hover {
-  border-color: var(--btf-theme);
-  transform: translateY(-2px);
-}
-
-.lumina-console__color.is-active {
-  border-color: var(--btf-theme);
-  box-shadow: inset 0 0 0 1px var(--btf-theme);
-}
-
-.lumina-console__color.is-active::after {
-  position: absolute;
-  top: 3px;
-  right: 6px;
-  color: var(--btf-theme);
-  font-size: 11px;
-  content: '\2713';
-}
-
-/* 两个叠在一起的圆：左边是亮色模式的主色，右边是暗色模式的主色 */
-.lumina-console__swatch {
-  position: relative;
-  width: 34px;
-  height: 18px;
-}
-
-.lumina-console__swatch i {
-  position: absolute;
-  top: 0;
-  width: 18px;
-  height: 18px;
-  border: 2px solid var(--btf-card-bg);
+.lumina-console__palette-dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  background: var(--cp-dot-light, var(--cp-accent));
   border-radius: 50%;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cp-dot-light, var(--cp-accent)) 20%, transparent);
+  transition: box-shadow .18s ease, transform .18s ease;
 }
 
-.lumina-console__swatch i:first-child {
-  left: 0;
-}
-
-.lumina-console__swatch i:last-child {
-  right: 0;
-}
-
-.lumina-console__color-name {
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.lumina-console__color-sub {
-  font-size: 10px;
-  line-height: 1.2;
-  color: var(--btf-second-text);
+.lumina-console__palette.is-active .lumina-console__palette-dot {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cp-dot-light, var(--cp-accent)) 28%, transparent);
+  transform: scale(1.06);
 }
 
 /* ---------- 字体 ---------- */
 
-.lumina-console__font-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 24px;
+.lumina-console__font {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .lumina-console__font-row {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  margin-bottom: 8px;
+  align-items: center;
+  gap: 12px;
 }
 
 .lumina-console__font-label {
-  flex: 0 0 auto;
+  flex: 0 0 64px;
+  color: var(--cp-text-soft);
   font-size: 12px;
-  color: var(--btf-second-text);
+  font-weight: 600;
 }
 
-.lumina-console__pills {
+.lumina-console__font-options {
   display: flex;
+  flex: 1 1 auto;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
-.lumina-console__pill {
-  padding: 5px 11px;
-  border: 1px solid var(--btf-card-border);
-  border-radius: 99px;
-  background: transparent;
-  color: var(--btf-font-color);
+.lumina-console__font-options button {
+  min-height: 34px;
+  padding: 6px 12px;
+  color: var(--cp-text-soft);
   font-size: 12px;
+  background: var(--cp-btn-bg);
+  border: 1px solid var(--cp-border);
+  border-radius: 9px;
+  transition:
+    color .18s ease,
+    border-color .18s ease,
+    background-color .18s ease,
+    box-shadow .18s ease;
+}
+
+.lumina-console__font-options button:hover {
+  color: var(--cp-accent);
+  border-color: var(--cp-accent);
+}
+
+.lumina-console__font-options button.is-active {
+  color: var(--cp-accent);
+  background: color-mix(in srgb, var(--cp-accent) 13%, transparent);
+  border-color: var(--cp-accent);
+  box-shadow: inset 0 0 0 1px var(--cp-accent);
+}
+
+/* ---------- 暗色模式风格：线稿暗色 / 正常暗色 ----------
+   两张并排的预览卡：上面是「实景小样」——
+   · 线稿暗色：直接平铺站点的线稿素材，底色 #242424；
+   · 正常暗色：纯深色底 #18171d + 深色卡片 #1b1c20 的迷你文章页小样，没有任何背景图。
+   选中态沿用站内分段按钮的语言：主题色描边 + 10% 主题色底 + 右上角勾。 */
+
+.lumina-console__dark {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lumina-console__dark-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
-  transition: background-color .2s, border-color .2s, color .2s;
+  background: var(--cp-btn-bg);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius);
+  transition:
+    border-color .18s ease,
+    background-color .18s ease,
+    box-shadow .18s ease,
+    transform .18s ease;
 }
 
-.lumina-console__pill:hover {
-  border-color: var(--btf-theme);
-  color: var(--btf-theme);
+.lumina-console__dark-choice:hover {
+  border-color: var(--cp-accent);
+  transform: translateY(-1px);
 }
 
-.lumina-console__pill.is-active {
-  border-color: var(--btf-theme);
-  background: var(--btf-theme-op);
-  color: var(--btf-theme);
+.lumina-console__dark-choice:active {
+  transform: translateY(0) scale(.995);
 }
 
-.lumina-console__note {
-  margin: 2px 0 0;
+.lumina-console__dark-choice:focus-visible {
+  outline: 2px solid var(--cp-accent);
+  outline-offset: 2px;
+}
+
+.lumina-console__dark-choice.is-active {
+  background: color-mix(in srgb, var(--cp-accent) 10%, transparent);
+  border-color: var(--cp-accent);
+  box-shadow:
+    inset 0 0 0 1px var(--cp-accent),
+    0 10px 24px -14px color-mix(in srgb, var(--cp-accent) 55%, transparent);
+}
+
+/* 预览条：固定高度，并排时不随宽度变形 */
+
+.lumina-console__dark-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 106px;
+  overflow: hidden;
+  border-bottom: 1px solid color-mix(in srgb, var(--cp-border) 75%, transparent);
+}
+
+.lumina-console__dark-preview--pattern {
+  background-color: #242424;
+  background-position: 10px -18px;
+  background-repeat: repeat;
+  background-size: 132px auto;
+  box-shadow: inset 0 0 48px rgba(0, 0, 0, .42);
+}
+
+.lumina-console__dark-preview--normal {
+  background:
+    radial-gradient(120% 170% at 50% 0%, #23222c 0%, #18171d 48%, #131217 100%);
+}
+
+/* 「正常暗色」小样：迷你导航胶囊 + 深色文章卡片 + 主题色标题条 */
+
+.lumina-console__dark-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.lumina-console__dark-scene-nav {
+  display: block;
+  width: 64px;
+  height: 6px;
+  background: rgba(255, 255, 255, .16);
+  border-radius: 999px;
+}
+
+.lumina-console__dark-scene-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 168px;
+  max-width: 54%;
+  padding: 9px 11px 11px;
+  background: #1b1c20;
+  border: 1px solid #33333b;
+  border-radius: 9px;
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .7);
+}
+
+.lumina-console__dark-scene-title {
+  display: block;
+  width: 36%;
+  height: 6px;
+  background: var(--cp-accent);
+  border-radius: 3px;
+  opacity: .92;
+}
+
+.lumina-console__dark-scene-line {
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, .2);
+  border-radius: 2px;
+}
+
+.lumina-console__dark-scene-line--short {
+  width: 64%;
+  background: rgba(255, 255, 255, .12);
+}
+
+/* 预览条左上角的风格标签 + 右上角的选中勾 */
+
+.lumina-console__dark-badge {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 2px 8px 3px;
+  color: rgba(255, 255, 255, .82);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  background: rgba(16, 17, 22, .5);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.lumina-console__dark-check {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: var(--cp-on-accent);
+  background: var(--cp-accent);
+  border: 2px solid rgba(20, 20, 24, .55);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity .18s ease, transform .24s cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+
+.lumina-console__dark-check .lumina-console__icon {
+  width: 11px;
+  height: 11px;
+}
+
+.lumina-console__dark-choice.is-active .lumina-console__dark-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lumina-console__dark-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 15px 14px;
+}
+
+.lumina-console__dark-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
+.lumina-console__dark-name {
+  color: var(--cp-text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  transition: color .18s ease;
+}
+
+.lumina-console__dark-choice:hover .lumina-console__dark-name,
+.lumina-console__dark-choice.is-active .lumina-console__dark-name {
+  color: var(--cp-accent);
+}
+
+.lumina-console__dark-sub {
+  color: var(--cp-muted);
   font-size: 11px;
-  line-height: 1.6;
-  color: var(--btf-second-text);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: .02em;
+  white-space: nowrap;
 }
 
-.lumina-console__note code {
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--btf-theme-op);
-  color: var(--btf-theme);
+.lumina-console__dark-desc {
+  color: var(--cp-text-soft);
+  font-size: 12px;
+  line-height: 1.68;
+}
+
+.lumina-console__dark-hint {
+  margin: 11px 2px 0;
+  color: var(--cp-muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+/* ---------- 设置底部 ---------- */
+
+.lumina-console__settings-foot {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 0;
+  color: var(--cp-muted);
   font-size: 11px;
 }
 
-/* ---------- 移动端：面板铺满，避免超出屏幕 ---------- */
+.lumina-console__settings-foot button {
+  padding: 6px 10px;
+  color: var(--cp-text-soft);
+  font-size: 11px;
+  background: var(--cp-btn-bg);
+  border: 1px solid var(--cp-card-border);
+  border-radius: 8px;
+  transition: color .18s ease, border-color .18s ease;
+}
 
-@media screen and (max-width: 768px) {
-  .lumina-console {
-    top: 50%;
-    left: 50%;
-    width: calc(100vw - 24px);
-    max-height: 76vh;
-    padding: 16px 16px 18px;
-    border-radius: 18px;
+.lumina-console__settings-foot button:hover {
+  color: var(--cp-accent);
+  border-color: var(--cp-accent);
+}
+
+/* ==========================================================================
+   6. 底部胶囊 dock
+   ========================================================================== */
+
+.lumina-console__dock {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0 4px;
+}
+
+.lumina-console__dock-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lumina-console__dock-sep {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 18px;
+  background: var(--cp-sep);
+  border-radius: 1px;
+}
+
+.lumina-console__dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 40px;
+  padding: 0;
+  color: var(--cp-text-soft);
+  text-decoration: none;
+  background: var(--cp-dock-bg);
+  border: 1px solid var(--cp-dock-border);
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(31, 36, 48, .07), inset 0 1px 0 rgba(255, 255, 255, .5);
+  transition:
+    color .18s ease,
+    background-color .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease,
+    transform .18s ease;
+}
+
+.lumina-console__dock-btn .lumina-console__icon {
+  width: 17px;
+  height: 17px;
+}
+
+.lumina-console__dock-btn:hover {
+  color: var(--cp-accent);
+  border-color: color-mix(in srgb, var(--cp-accent) 45%, transparent);
+  transform: translateY(-1px);
+}
+
+.lumina-console__dock-btn.is-active {
+  color: var(--cp-on-accent);
+  background: var(--cp-accent);
+  border-color: transparent;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--cp-accent) 32%, transparent);
+}
+
+.lumina-console__dock-btn.is-spinning .lumina-console__icon {
+  animation: lumina-console-spin .8s linear infinite;
+}
+
+.lumina-console__dock-btn[disabled] {
+  cursor: progress;
+  opacity: .72;
+}
+
+/* ==========================================================================
+   7. 暗色模式
+   ========================================================================== */
+
+[data-theme='dark'] .lumina-console {
+  --cp-glass-base: rgba(32, 33, 38, .82);
+  --cp-card-border: rgba(255, 255, 255, .08);
+  --cp-card-shadow: 0 14px 36px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .06);
+  --cp-btn-bg: rgba(255, 255, 255, .055);
+  --cp-dock-bg: rgba(36, 37, 42, .88);
+  --cp-dock-border: rgba(255, 255, 255, .09);
+  --cp-chip-bg: rgba(255, 255, 255, .045);
+  --cp-chip-border: rgba(255, 255, 255, .14);
+  --cp-border: rgba(255, 255, 255, .11);
+  --cp-heat-empty: rgba(255, 255, 255, .09);
+  --cp-hairline: rgba(255, 255, 255, .07);
+  --cp-sep: rgba(255, 255, 255, .14);
+  --cp-muted: rgba(190, 192, 210, .68);
+}
+
+[data-theme='dark'] .lumina-console__mask {
+  background-color: rgba(24, 23, 29, .8);
+  background-image:
+    radial-gradient(
+      56% 48% at 4% -8%,
+      color-mix(in srgb, var(--cp-ambient-a) 20%, transparent) 0,
+      transparent 72%
+    ),
+    radial-gradient(
+      46% 44% at 98% 0%,
+      color-mix(in srgb, var(--cp-ambient-b) 16%, transparent) 0,
+      transparent 72%
+    ),
+    radial-gradient(
+      52% 46% at 48% 108%,
+      color-mix(in srgb, var(--cp-ambient-a) 10%, transparent) 0,
+      transparent 76%
+    );
+}
+
+[data-theme='dark'] .lumina-console__metric {
+  box-shadow:
+    0 6px 18px color-mix(in srgb, var(--cp-accent) 9%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+[data-theme='dark'] .lumina-console__metric:hover {
+  box-shadow:
+    0 8px 22px color-mix(in srgb, var(--cp-accent) 13%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+[data-theme='dark'] .lumina-console__palette-dot {
+  background: var(--cp-dot-dark, var(--cp-accent));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--cp-dot-dark, var(--cp-accent)) 20%, transparent);
+}
+
+[data-theme='dark'] .lumina-console__palette.is-active .lumina-console__palette-dot {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cp-dot-dark, var(--cp-accent)) 28%, transparent);
+}
+
+[data-theme='dark'] .lumina-console__dock-btn {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+/* 暗色 + 中性灰线稿：表面改成半透明黑，让磨砂柔光透一点进来 */
+html.has-dark-bg-pattern[data-theme='dark'] .lumina-console {
+  --cp-glass-base: rgba(0, 0, 0, .42);
+  --cp-card-border: rgba(255, 255, 255, .09);
+  --cp-card-shadow: 0 14px 36px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .06);
+  --cp-btn-bg: rgba(0, 0, 0, .22);
+  --cp-dock-bg: rgba(0, 0, 0, .46);
+  --cp-dock-border: rgba(255, 255, 255, .1);
+  --cp-chip-bg: rgba(0, 0, 0, .2);
+  --cp-chip-border: rgba(255, 255, 255, .14);
+}
+
+html.has-dark-bg-pattern[data-theme='dark'] .lumina-console__mask {
+  background-color: rgba(30, 30, 32, .72);
+}
+
+/* ==========================================================================
+   8. 打开中控台时：顶部导航保留在面板上方 —— 只抬层级，不改写外观
+   --------------------------------------------------------------------------
+   之前这里用 !important 把三颗胶囊的渐变背景、阴影、字色整套换了一遍：
+   background-image 渐变无法做过渡，开面板的瞬间会直接「跳」成另一种底色；
+   阴影 / 模糊 / 字色又在各自动画，再加上滚动条消失、z-index 还在走 0.5s，
+   顶部栏看起来就是闪了一下、还带点横移。现在导航保持站点原本的样式不动，
+   开关中控台前后完全一致：
+     · 首页 / 滚动后（not-top-img / nav-fixed）本来就是玻璃胶囊 + 深色字，
+       打开中控台只是把它抬到面板之上，视觉零变化，菜单也保持原来的状态；
+     · 只有「带顶部大图、页面还在最顶上」这一屏，导航原本是透明底 + 白字，
+       直接压在浅色磨砂面板上会看不清，所以只给三颗胶囊淡入一层深色玻璃底
+       （background-color 可以平滑过渡），文字与图标继续保持白色，
+       悬停仍是站点原来的白色薄底 + 白字，全程不需要换色。
+   ========================================================================== */
+
+html.lumina-console-open #page-header > #nav,
+html.lumina-console-open #nav {
+  z-index: 1200 !important;
+  /* 打开时页面锁滚动会收起滚动条：按打开前量到的滚动条宽度把导航宽度让回来，
+     胶囊不会因为视口宽了几像素而整体横移（--lumina-console-sbw 见 JS）。 */
+  width: calc(100% - var(--lumina-console-sbw, 0px));
+}
+
+html.lumina-console-open #page-header:not(.nav-fixed):not(.not-top-img) #nav > #nav-group > #blog-info,
+html.lumina-console-open #page-header:not(.nav-fixed):not(.not-top-img) #nav #menus > .menus_items,
+html.lumina-console-open #page-header:not(.nav-fixed):not(.not-top-img) #nav > #nav-group > #nav-right {
+  background-color: rgba(26, 28, 38, .52);
+}
+
+[data-theme='dark'].lumina-console-open #page-header:not(.nav-fixed):not(.not-top-img) #nav > #nav-group > #blog-info,
+[data-theme='dark'].lumina-console-open #page-header:not(.nav-fixed):not(.not-top-img) #nav #menus > .menus_items,
+[data-theme='dark'].lumina-console-open #page-header:not(.nav-fixed):not(.not-top-img) #nav > #nav-group > #nav-right {
+  background-color: rgba(22, 23, 28, .62);
+}
+
+/* ==========================================================================
+   9. 动画
+   ========================================================================== */
+
+@keyframes lumina-console-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lumina-console-caret {
+  0%,
+  45% {
+    opacity: 1;
   }
 
-  .lumina-console__palette {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 入场错峰：磨砂遮罩淡入 → 对话框浮起 → 数据胶囊 / 两列卡片 / 底部 dock 依次落定 */
+@keyframes lumina-console-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
   }
 
-  .lumina-console__appearance {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.lumina-console.is-open .lumina-console__metrics {
+  animation: lumina-console-rise .5s cubic-bezier(.22, 1, .36, 1) .07s backwards;
+}
+
+.lumina-console.is-open .lumina-console__dashboard > .lumina-console__col:nth-child(1) {
+  animation: lumina-console-rise .54s cubic-bezier(.22, 1, .36, 1) .12s backwards;
+}
+
+.lumina-console.is-open .lumina-console__dashboard > .lumina-console__col:nth-child(2) {
+  animation: lumina-console-rise .58s cubic-bezier(.22, 1, .36, 1) .19s backwards;
+}
+
+.lumina-console.is-open .lumina-console__dock {
+  animation: lumina-console-rise .5s cubic-bezier(.22, 1, .36, 1) .16s backwards;
+}
+
+/* ==========================================================================
+   10. 响应式
+   ========================================================================== */
+
+@media (max-width: 1159px) {
+  .lumina-console__motto {
+    display: none;
   }
 
-  .lumina-console__seg {
-    min-width: 0;
-    padding: 10px 4px;
+  .lumina-console__updated {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .lumina-console__view--overview {
+    height: auto;
   }
 
-  .lumina-console__font-grid {
+  .lumina-console__dashboard {
     grid-template-columns: 1fr;
+  }
+
+  .lumina-console__posts-card,
+  .lumina-console__cats-card,
+  .lumina-console__tags-card {
+    flex: 0 0 auto;
+    max-height: none;
+  }
+
+  .lumina-console__post-list,
+  .lumina-console__cat-list {
+    max-height: 320px;
+  }
+
+  .lumina-console__tag-cloud {
+    max-height: 300px;
+    align-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .lumina-console {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .lumina-console__dialog {
+    width: 100%;
+    height: calc(100vh - 60px - 8px);
+    height: calc(100dvh - 60px - 8px);
+    max-height: calc(100vh - 60px - 8px);
+    max-height: calc(100dvh - 60px - 8px);
+    transform: translate3d(0, 34px, 0);
+  }
+
+  .lumina-console.is-open .lumina-console__dialog {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .lumina-console__body {
+    padding: 14px 14px 8px;
+  }
+
+  .lumina-console__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .lumina-console__metric {
+    gap: 5px;
+    height: 38px;
+    padding: 0 9px;
+  }
+
+  .lumina-console__metric-icon {
+    display: none;
+  }
+
+  .lumina-console__metric-label {
+    font-size: 11px;
+  }
+
+  .lumina-console__metric-value {
+    font-size: 12.5px;
+  }
+
+  .lumina-console__updated {
+    display: none;
+  }
+
+  .lumina-console__card {
+    padding: 14px 16px;
+  }
+
+  .lumina-console__settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lumina-console__section--appearance,
+  .lumina-console__section--palette,
+  .lumina-console__section--heading {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .lumina-console__section {
+    padding: 14px 16px;
+  }
+
+  .lumina-console__font-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .lumina-console__font-label {
+    flex: none;
+  }
+
+  .lumina-console__modes--heading {
+    gap: 6px;
+  }
+
+  .lumina-console__modes--heading button {
+    gap: 6px;
+    padding: 0 6px;
+    font-size: 12.5px;
+  }
+
+  /* 窄屏下「线稿暗色 / 正常暗色」上下排，说明文字不挤成细条 */
+  .lumina-console__dark {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .lumina-console__dark-preview {
+    height: 96px;
+  }
+
+  .lumina-console__dock {
+    gap: 5px;
+    padding: 8px 8px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .lumina-console__dock-btn {
+    width: 46px;
+    height: 36px;
+  }
+
+  .lumina-console__dock-btn .lumina-console__icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .lumina-console__dock-group {
+    gap: 5px;
+  }
+
+  .lumina-console__dock-sep {
+    height: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .lumina-console__modes--heading button {
+    gap: 4px;
+    padding: 0 4px;
+    font-size: 12px;
+  }
+
+  .lumina-console__modes--heading button .lumina-console__icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .lumina-console__dock {
+    gap: 4px;
+  }
+
+  .lumina-console__dock-btn {
+    width: 42px;
+    height: 34px;
+  }
+
+  .lumina-console__dock-group {
+    gap: 4px;
+  }
+
+  .lumina-console__dock-sep {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumina-console,
+  .lumina-console__dialog,
+  .lumina-console__metric,
+  .lumina-console__more,
+  .lumina-console__tag,
+  .lumina-console__modes button,
+  .lumina-console__palette,
+  .lumina-console__font-options button,
+  .lumina-console__dark-choice,
+  .lumina-console__dock-btn {
+    transition: none !important;
+  }
+
+  .lumina-console__dock-btn.is-spinning .lumina-console__icon,
+  .lumina-console__typing.is-typing::after {
+    animation: none !important;
+  }
+
+  .lumina-console.is-open .lumina-console__metrics,
+  .lumina-console.is-open .lumina-console__dashboard > .lumina-console__col:nth-child(1),
+  .lumina-console.is-open .lumina-console__dashboard > .lumina-console__col:nth-child(2),
+  .lumina-console.is-open .lumina-console__dock {
+    animation: none !important;
+  }
+
+  #nav #nav-right #console-button .console-icon-swap > .nav-icon {
+    transition: none !important;
   }
 }

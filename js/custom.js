@@ -92,6 +92,147 @@
     root.style.setProperty('--btf-on-cover', 'var(--btf-font-color)')
   }
 
+  const clampNumber = (value, min, max) => Math.min(max, Math.max(min, value))
+
+  const rgbToHsl = (r, g, b) => {
+    const red = r / 255
+    const green = g / 255
+    const blue = b / 255
+    const max = Math.max(red, green, blue)
+    const min = Math.min(red, green, blue)
+    const lightness = (max + min) / 2
+    const delta = max - min
+    let hue = 0
+    let saturation = 0
+
+    if (delta) {
+      saturation = lightness > 0.5
+        ? delta / (2 - max - min)
+        : delta / (max + min)
+      if (max === red) hue = ((green - blue) / delta + (green < blue ? 6 : 0)) * 60
+      else if (max === green) hue = ((blue - red) / delta + 2) * 60
+      else hue = ((red - green) / delta + 4) * 60
+    }
+
+    return [hue, saturation, lightness]
+  }
+
+  const hslToHex = (hue, saturation, lightness) => {
+    const normalizedHue = ((hue % 360) + 360) % 360
+    const sat = clampNumber(saturation, 0, 1)
+    const light = clampNumber(lightness, 0, 1)
+    const chroma = (1 - Math.abs(2 * light - 1)) * sat
+    const x = chroma * (1 - Math.abs(((normalizedHue / 60) % 2) - 1))
+    const offset = light - chroma / 2
+    let red = 0
+    let green = 0
+    let blue = 0
+
+    if (normalizedHue < 60) [red, green, blue] = [chroma, x, 0]
+    else if (normalizedHue < 120) [red, green, blue] = [x, chroma, 0]
+    else if (normalizedHue < 180) [red, green, blue] = [0, chroma, x]
+    else if (normalizedHue < 240) [red, green, blue] = [0, x, chroma]
+    else if (normalizedHue < 300) [red, green, blue] = [x, 0, chroma]
+    else [red, green, blue] = [chroma, 0, x]
+
+    const toHex = value =>
+      Math.round((value + offset) * 255).toString(16).padStart(2, '0')
+    return `#${toHex(red)}${toHex(green)}${toHex(blue)}`
+  }
+
+  // 文章页资料卡配色：对齐 Lumina 的 profilePaletteFromTheme，
+  // 直接把题头主色当作卡片主色，再派生同色系的深色与辅色；
+  // 首页轮播仍由 swiper_init.js 按当前封面取色。
+  const profilePaletteFromTheme = value => {
+    const color = normalizeHex(String(value || '').trim())
+    if (!color) return null
+    const [red, green, blue] = color.match(/[0-9a-f]{2}/gi).map(part => parseInt(part, 16))
+    const [hue, saturation, lightness] = rgbToHsl(red, green, blue)
+    const softSaturation = clampNumber(saturation, 0.18, 0.36)
+    return {
+      accent: color,
+      deep: hslToHex(
+        hue,
+        clampNumber(softSaturation * 0.95, 0.18, 0.34),
+        clampNumber(lightness - 0.09, 0.34, 0.56)
+      ),
+      secondary: hslToHex(
+        (hue + 26) % 360,
+        clampNumber(softSaturation * 0.95, 0.18, 0.34),
+        clampNumber(lightness + 0.03, 0.54, 0.66)
+      )
+    }
+  }
+
+  const applyPostProfileColor = value => {
+    const palette = profilePaletteFromTheme(value)
+    const card = document.querySelector('.lumina-profile-card')
+    if (!palette || !card) return
+    card.style.setProperty('--lumina-profile-accent', palette.accent)
+    card.style.setProperty('--lumina-profile-deep', palette.deep)
+    card.style.setProperty('--lumina-profile-secondary', palette.secondary)
+  }
+
+  const cssColorToHex = value => {
+    if (!value) return null
+    const direct = normalizeHex(value)
+    if (direct) return direct
+
+    const rgbMatch = value.match(/^rgba?\(([^)]+)\)$/i)
+    if (rgbMatch) {
+      const channels = rgbMatch[1].split(/[\s,/]+/).filter(Boolean).map(Number)
+      if (
+        channels.length >= 3 &&
+        channels.slice(0, 3).every(Number.isFinite) &&
+        (channels.length < 4 || channels[3] !== 0)
+      ) {
+        return rgbToHex(channels.slice(0, 3))
+      }
+    }
+
+    const colorMatch = value.match(/^color\(srgb\s+([^)]+)\)$/i)
+    if (colorMatch) {
+      const channels = colorMatch[1].split(/[\s/]+/).filter(Boolean).map(Number)
+      if (
+        channels.length >= 3 &&
+        channels.slice(0, 3).every(Number.isFinite) &&
+        (channels.length < 4 || channels[3] !== 0)
+      ) {
+        return rgbToHex(channels.slice(0, 3).map(channel => channel * 255))
+      }
+    }
+
+    return null
+  }
+
+  const readHeaderFallbackColor = header => {
+    try {
+      const raw = window.getComputedStyle(header).getPropertyValue('--btf-header-theme').trim()
+      if (raw) {
+        const direct = cssColorToHex(raw)
+        if (direct) return direct
+        const probe = document.createElement('span')
+        probe.style.display = 'none'
+        probe.style.color = raw
+        if (probe.style.color) {
+          document.body.appendChild(probe)
+          const resolved = window.getComputedStyle(probe).color
+          probe.remove()
+          const fromVar = cssColorToHex(resolved)
+          if (fromVar) return fromVar
+        }
+      }
+    } catch (error) {
+      // 读取不到兜底色时保留卡片默认配色。
+    }
+
+    try {
+      return cssColorToHex(window.getComputedStyle(header, '::before').backgroundColor)
+    } catch (error) {
+      return null
+    }
+  }
+
   const applyHeaderColor = (header, value) => {
     const color = normalizeHex(value)
     if (!color) {
@@ -100,6 +241,7 @@
       header.style.removeProperty('--btf-header-theme-op-deep')
       header.style.removeProperty('--btf-nav-hover-text')
       setRootCover(null)
+      applyPostProfileColor(readHeaderFallbackColor(header))
       return
     }
 
@@ -122,6 +264,7 @@
     header.style.setProperty('--btf-header-theme-op', `${adjusted}23`)
     header.style.setProperty('--btf-header-theme-op-deep', `${adjusted}dd`)
     setRootCover(adjusted)
+    applyPostProfileColor(adjusted)
   }
 
   // 首页（以及其它带头图的页面）：从 #page-header 的 background-image 里
@@ -179,6 +322,7 @@
       return
     }
 
+    applyPostProfileColor(readHeaderFallbackColor(header))
     extractColor(source)
       .then(color => {
         cacheColor(cacheKey, color)
@@ -223,6 +367,71 @@
     cover.addEventListener('pointermove', updateTilt)
     cover.addEventListener('pointerleave', resetTilt)
     cover.addEventListener('pointercancel', resetTilt)
+  }
+
+  /* ---------- 资料卡指针柔光 ----------
+     和首页轮播图（swiper_init.js 的 setupGlow）同款：
+     指针在卡片上移动时，把位置写成卡片上的 --lumina-glow-x / --lumina-glow-y，
+     剩下的内部柔光 + 边缘光束都交给 custom.css「4.26」的样式。
+     光层只在指针设备 + 未开启「减少动态效果」时显示；触屏不挂载。 */
+  const initProfileGlow = () => {
+    const cards = document.querySelectorAll('#aside-content .lumina-profile-card')
+    if (!cards.length) return
+
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const enabled = () => finePointer.matches && !reducedMotion.matches
+
+    cards.forEach(card => {
+      if (card.dataset.btfProfileGlow === '1') return
+      card.dataset.btfProfileGlow = '1'
+
+      let glow = card.querySelector(':scope > .lumina-profile-glow')
+      if (!glow) {
+        glow = document.createElement('span')
+        glow.className = 'lumina-profile-glow'
+        glow.setAttribute('aria-hidden', 'true')
+        card.insertBefore(glow, card.firstChild)
+      }
+
+      let frame = 0
+      let lastX = 0
+      let lastY = 0
+
+      const paint = () => {
+        frame = 0
+        const rect = card.getBoundingClientRect()
+        if (!rect.width || !rect.height) return
+        const x = Math.min(1, Math.max(0, (lastX - rect.left) / rect.width))
+        const y = Math.min(1, Math.max(0, (lastY - rect.top) / rect.height))
+        card.style.setProperty('--lumina-glow-x', `${(x * 100).toFixed(2)}%`)
+        card.style.setProperty('--lumina-glow-y', `${(y * 100).toFixed(2)}%`)
+      }
+
+      const hide = () => {
+        if (frame) {
+          window.cancelAnimationFrame(frame)
+          frame = 0
+        }
+        card.classList.remove('is-glow-active')
+      }
+
+      card.addEventListener('pointermove', event => {
+        if (!enabled() || event.pointerType === 'touch') return
+        lastX = event.clientX
+        lastY = event.clientY
+        card.classList.add('is-glow-active')
+        if (!frame) frame = window.requestAnimationFrame(paint)
+      })
+      card.addEventListener('pointerleave', hide)
+      card.addEventListener('pointercancel', hide)
+
+      const syncPreference = () => {
+        if (!enabled()) hide()
+      }
+      if (finePointer.addEventListener) finePointer.addEventListener('change', syncPreference)
+      if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncPreference)
+    })
   }
 
   const initNavMenu = () => {
@@ -422,6 +631,7 @@
   const init = () => {
     initHeaderColor()
     initCoverTilt()
+    initProfileGlow()
     initNavMenu()
     initNavButtons()
     initNavTooltip()

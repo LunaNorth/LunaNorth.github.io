@@ -2,6 +2,11 @@
    首页轻语速览条
    参考「鱼佬」bbTimeList 方案，样式参考 Leonus 的 main_top，
    配色改用本站的 --btf-* 令牌，深浅色自动适配。
+
+   浅色下再叠一层 Lumina home-essay-bar.scss 的「环境色磨砂玻璃」配方：
+   底色、描边、投影、喇叭图标都轻微染上从当前轮播封面提取的主色 / 辅色
+   （--lumina-ambient-accent / --lumina-ambient-secondary），
+   和首页氛围背景一起在切换轮播时平滑换色，见文件末尾「7.」段。
    ========================================================================== */
 
 /* ---------- 1. 外层容器 ---------- */
@@ -70,7 +75,8 @@
   transform: translateY(-50%);
   width: 20px;
   height: 20px;
-  color: var(--btf-gray);
+  /* 对齐 Lumina：喇叭图标取「环境主色 46% + 次要灰」，跟着氛围背景一起变色 */
+  color: color-mix(in srgb, var(--lumina-ambient-accent, var(--btf-theme)) 46%, var(--btf-gray));
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -213,4 +219,85 @@
     width: 18px;
     height: 18px;
   }
+}
+
+/* ---------- 7. 首页氛围色适配（对齐 Lumina home-essay-bar.scss） ----------
+   Lumina 里轻语速览条是首页最靠近顶部的一块玻璃，它不写死白底，
+   而是把 --lumina-ambient-accent / --lumina-ambient-secondary 按很低的比例
+   混进半透明白里：底色 115° 从浅主色过渡到浅辅色，22px 磨砂提纯，投影也带主色，
+   描边退到 58% 透明，这样整条才和氛围背景融在一起，而不是一块白贴纸。
+
+   变量由 swiper_init.js 写在 body 上（custom.css 4.22 注册 @property），
+   切换轮播时颜色跟着封面 0.8s 过渡；深色保持原来的中性黑玻璃
+   （Lumina 暗色也是回到 #2a2b31 中性色），只有喇叭图标跟着环境色走。 */
+[data-theme='light'] #bbTimeList {
+  border-color: color-mix(in srgb, var(--btf-card-border) 58%, transparent);
+  background: linear-gradient(
+    115deg,
+    color-mix(
+      in srgb,
+      var(--lumina-ambient-accent, var(--btf-theme)) 9%,
+      rgba(255, 255, 255, .72)
+    ),
+    color-mix(
+      in srgb,
+      var(--lumina-ambient-secondary, var(--btf-theme)) 7%,
+      rgba(255, 255, 255, .82)
+    )
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(1.12);
+  backdrop-filter: blur(22px) saturate(1.12);
+  box-shadow: 0 6px 22px
+    color-mix(in srgb, var(--lumina-ambient-accent, var(--btf-theme)) 10%, transparent);
+  transition:
+    border-color var(--btf-transition),
+    box-shadow var(--btf-transition);
+}
+
+/* 悬停仍沿用全站卡片规范：只把边框换成主题色，投影保持环境色不跳变。
+   必须带上 [data-theme='light'] 前缀，否则优先级压不过上面的染色规则。 */
+[data-theme='light'] #bbTimeList:hover {
+  border-color: var(--btf-card-border-hover);
+  box-shadow: 0 6px 22px
+    color-mix(in srgb, var(--lumina-ambient-accent, var(--btf-theme)) 10%, transparent);
+}
+
+/* ---------- 8. 正常暗色（无背景图）：氛围色「暗玻璃」 ----------
+   亮色下的速览条之所以好看，是因为它是一块掺了轮播环境色的磨砂玻璃，
+   和首页氛围背景是同一套颜色。到了暗色，旧规则直接落回实色卡片底 #1b1c20，
+   在深色氛围背景上就是一块不透光的黑砖：没有环境色、没有透光，
+   也不跟顶部导航的深色胶囊呼应。这里只针对「正常暗色」
+   （没有 has-dark-bg-pattern）补一套和亮色一一对应的暗玻璃配方：
+     · 底色：深色玻璃里掺 16% / 12% 环境主色、辅色，115° 渐变；
+     · 磨砂：backdrop blur 22px + 轻微提饱和，让氛围光柔柔地透上来；
+     · 描边：环境主色 20% 混发丝白；顶部一道内高光，底部一层很轻的落影；
+     · 喇叭图标：环境主色 56% 混亮白，比原来的灰绿更清透、对比更高。
+   线稿暗色（有 has-dark-bg-pattern）仍沿用原来的 10% 黑透明底，不受影响。 */
+html[data-theme='dark']:not(.has-dark-bg-pattern) #bbTimeList {
+  border-color: color-mix(in srgb, var(--lumina-ambient-accent, var(--btf-theme)) 20%, rgba(255, 255, 255, .09));
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--lumina-ambient-accent, var(--btf-theme)) 16%, rgba(24, 23, 29, .8)) 0%,
+    color-mix(in srgb, var(--lumina-ambient-secondary, var(--btf-theme)) 12%, rgba(27, 28, 32, .88)) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(1.16);
+  backdrop-filter: blur(22px) saturate(1.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    0 12px 30px -14px rgba(0, 0, 0, .6);
+  transition:
+    border-color var(--btf-transition),
+    box-shadow var(--btf-transition);
+}
+
+/* 悬停仍按全站卡片规范：只换主题色边框，投影保持环境色不跳变 */
+html[data-theme='dark']:not(.has-dark-bg-pattern) #bbTimeList:hover {
+  border-color: var(--btf-card-border-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    0 12px 30px -14px color-mix(in srgb, var(--lumina-ambient-accent, var(--btf-theme)) 24%, rgba(0, 0, 0, .6));
+}
+
+html[data-theme='dark']:not(.has-dark-bg-pattern) #bbTimeList .bber-logo {
+  color: color-mix(in srgb, var(--lumina-ambient-accent, var(--btf-theme)) 56%, #f3f3f6);
 }

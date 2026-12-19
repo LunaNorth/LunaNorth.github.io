@@ -15,12 +15,34 @@
   // 所以不需要等那个元素出现。
 
   // 挂到 <html> 上的开关类。CSS 全部靠它做判断：
-  // 没有这个类 = 主题默认暗色（紫色底）；有这个类 = 中性灰底 + 线条图案。
+  // 没有这个类 = 正常暗色（主题原本的纯深色底 #18171d，无背景图）；
+  // 有这个类 = 定制线稿暗色（中性灰底 + 线条图案）。
   const PATTERN_CLASS = 'has-dark-bg-pattern'
   const count = Math.max(1, Number(config.count) || 42)
   const directory = config.path || '/images/background/'
   const fileName = config.file || 'pattern-{n}.min.svg'
   const useRandom = config.random !== false
+
+  // 默认用哪套暗色风格：_config.butterfly.yml 里 dark_background.style
+  //   pattern（默认）→ 定制线稿暗色
+  //   normal / plain / pure / solid → 正常暗色（无背景图）
+  // 注意这里和 scripts/lumina-console.js 里的判断要保持一致。
+  const styleName = String(config.style || 'pattern').trim().toLowerCase()
+  const DEFAULT_PATTERN = !/^(normal|plain|pure|solid)$/.test(styleName)
+
+  // 访客在中控台里选过「线稿暗色 / 正常暗色」后，偏好存在 localStorage 的
+  // lumina-console 里（字段 darkPattern：true = 线稿，false = 正常）。
+  // 这里每次 apply 都现读：本脚本比中控台首帧脚本先执行，如果只按默认值加类，
+  // 访客选了「正常暗色」时就得靠后面的脚本再把类摘掉 —— 现读偏好能从源头
+  // 避免先加后删，切换主题 / PJAX 翻页时也不会把线稿又铺回来。
+  const STORE_KEY = 'lumina-console'
+  const wantsPattern = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}
+      if (typeof saved.darkPattern === 'boolean') return saved.darkPattern
+    } catch (e) {}
+    return DEFAULT_PATTERN
+  }
 
   // 卡片表面压黑百分比 → CSS 变量。
   // 配置里写 10 就代表 10%，这里换算成 0.1 存进变量，
@@ -61,9 +83,12 @@
       return
     }
 
+    const usePattern = wantsPattern()
     currentIndex = pickIndex()
 
-    root.classList.add(PATTERN_CLASS)
+    // 正常暗色：不挂类名，CSS 里所有 has-dark-bg-pattern 规则都不生效，
+    // 页面回到 [data-theme="dark"] 的纯深色令牌（#18171d 底 + #1b1c20 卡片）。
+    root.classList.toggle(PATTERN_CLASS, usePattern)
     root.style.setProperty('--btf-dark-bg-pattern', `url("${buildUrl(currentIndex)}")`)
     root.style.setProperty('--btf-dark-bg-opacity', String(config.opacity ?? 1))
 

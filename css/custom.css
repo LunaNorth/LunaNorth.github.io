@@ -75,6 +75,8 @@
   --btf-theme-op-deep: #425AEFdd;
   --btf-theme-op-light: #4259ef0d;
   --btf-theme-none: #425AEF00;
+  /* 实心色块（目录当前小节）用的主题色：亮色就是主题色本身，暗色另见 [data-theme="dark"] */
+  --btf-theme-muted: var(--btf-theme);
   --btf-nav-hover-text: #ffffff;
   --btf-hovertext: var(--btf-theme);
 
@@ -174,6 +176,12 @@
   --btf-theme-op-deep: #ffc848dd;
   --btf-theme-op-light: #ffc8480d;
   --btf-theme-none: #ffc84800;
+  /* 实心色块（目录当前小节）用的暗调主题色：
+     亮金 #ffc848 直接铺底 + 白字对比只有 1.4:1，太跳也难读；
+     取 42% 主题色调入暗底 #2b2b2b，默认金正好落成 #846d37 的暗琥珀，
+     白字对比约 5:1，和回到顶部圆钮那套 --btf-theme-soft 是同一个色感。
+     用 color-mix 现算，中控台换主题色时这里自动跟着变。 */
+  --btf-theme-muted: color-mix(in srgb, var(--btf-theme) 42%, #2b2b2b);
   --btf-nav-hover-text: #1b1c20;
   --btf-hovertext: #0a84ff;
 
@@ -263,9 +271,11 @@
    暗色下胶囊会比底色亮一档，边界更清楚。只在暗色生效。
    只覆盖原本就有玻璃底的两个状态：无头图页面 / 滚动后。
    顶部有头图时胶囊本来是透明压在横幅上的，这里保持不动。 */
-/* 二级菜单（导航下拉浮层）：原本是 --btf-mask-bg-deep（暗色≈rgba(0,0,0,.85)），改成同一档卡片表面色 */
+/* 二级菜单（导航下拉浮层）：原本是 --btf-mask-bg-deep（暗色≈rgba(0,0,0,.85)），改成同一档卡片表面色。
+   2026-12-19：首页无大图后下拉会直接盖在轻语速览条上，半透明的底色会让底下的字透出来，
+   这里改成不透明的卡片表面色（浅色那边同理），浮层就是一块干净的卡片。 */
 [data-theme="dark"] #nav .menus_items .menus_item > .menus_item_child {
-  background: color-mix(in srgb, #2a2b31 30%, transparent) !important;
+  background: #2a2b31 !important;
 }
 
 /* 文章页滚动后居中的标题胶囊（#nav > .nav-page-title） */
@@ -283,6 +293,88 @@
 [data-theme="dark"] #page-header.nav-fixed #nav #nav-right,
 [data-theme="dark"] #page-header.nav-fixed #nav #menus > .menus_items {
   background: color-mix(in srgb, #2a2b31 30%, transparent) !important;
+}
+
+/* ---------- 4.0.2 正常暗色（无背景图）：顶部导航胶囊「霜面玻璃」 ----------
+   4.0.1 那套 30% #2a2b31 是给「线稿暗色」调的：底下有线稿图案时薄薄一层就够，
+   胶囊的轮廓靠图案衬出来。可到了正常暗色（没有 has-dark-bg-pattern），
+   底下是 #18171d + 深色氛围光，30% 透明几乎看不出胶囊，品牌名和图标像直接
+   飘在背景上，速览条又退成一块不透明黑砖 —— 所以单独给正常暗色补一套顶栏。
+
+   注意不能往「更黑」的方向调：背景本身已经是深色，再用近黑实底压上去
+   （试过 rgba(24,25,30,.8)），三颗胶囊就成了三块黑坨坨，太沉。
+   这里改成一块略亮一档的「石板磨砂玻璃」——
+     · 底色：74% 的灰蓝石板色 #3a3e4c。叠在暗色氛围背景上，结果比背景
+       亮一档（不再是黑块），又会透出背后的轮播环境色（绿 / 蓝 / 玫瑰随封面走）；
+     · 为什么不用「7.5% 白」提亮：试过，在首页深色氛围上确实轻盈，但文章页
+       滚动后胶囊会压在浅色卡片 / 封面图上，白字对比会不够；石板色 74% 不透明
+       的底子既能保证白字在亮底上依然清楚，又不至于把暗底压黑；
+     · 磨砂：blur 20px + saturate 1.25，把背后的氛围光揉成一片柔雾；
+     · 描边：inset 1px 发丝白（10%）+ 顶部内高光（10%），边界清楚但不生硬；
+     · 投影：很轻的一层落影（-16px 扩散），只负责把胶囊从背景上托起来。
+   只作用于正常暗色；线稿暗色与浅色完全保持原样。 */
+html[data-theme='dark']:not(.has-dark-bg-pattern) #page-header.not-top-img #nav #blog-info,
+html[data-theme='dark']:not(.has-dark-bg-pattern) #page-header.not-top-img #nav #menus > .menus_items,
+html[data-theme='dark']:not(.has-dark-bg-pattern) #page-header.nav-fixed #nav #blog-info,
+html[data-theme='dark']:not(.has-dark-bg-pattern) #page-header.nav-fixed #nav #menus > .menus_items {
+  background: rgba(58, 62, 76, .74) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  backdrop-filter: blur(20px) saturate(1.25);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    0 8px 22px -16px rgba(0, 0, 0, .45);
+}
+
+/* 右侧图标胶囊自带 1px 描边（常态透明），这里直接把描边染成发丝白（10%），
+   不再叠 inset 环，免得边框变粗一圈。 */
+html[data-theme='dark']:not(.has-dark-bg-pattern) #page-header.not-top-img #nav #nav-right,
+html[data-theme='dark']:not(.has-dark-bg-pattern) #page-header.nav-fixed #nav #nav-right {
+  background: rgba(58, 62, 76, .74) !important;
+  border-color: rgba(255, 255, 255, .10);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  backdrop-filter: blur(20px) saturate(1.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    0 8px 22px -16px rgba(0, 0, 0, .45);
+}
+
+/* 文章页滚动后居中的标题胶囊：和上面三颗保持同一套石板玻璃语言，
+   悬停仍沿用后面原有的主题色染色层与投影。 */
+html[data-theme='dark']:not(.has-dark-bg-pattern) #nav > .nav-page-title {
+  background: rgba(58, 62, 76, .74);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  backdrop-filter: blur(20px) saturate(1.25);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    0 8px 22px -16px rgba(0, 0, 0, .45);
+}
+
+/* ---------- 4.0.2.1 首页正常暗色：导航胶囊也吃「氛围色」 ----------
+   上面的石板玻璃是中性色，放在首页会显得和周围的轮播氛围色各走各的：
+   速览条和背景已经染上封面的主色 / 辅色，三颗导航胶囊却还是冷灰蓝。
+   这里让首页的导航胶囊和速览条共用同一套配色逻辑 ——
+   底色 = 石板玻璃（rgba(58,62,76) .76/.8）+ 16% 环境主色 → 13% 环境辅色，
+   115° 渐变，blur 20px 磨砂：
+     · 绿色封面 → 橄榄灰的雾面玻璃；蓝色 + 玫瑰封面 → 蓝灰 → 紫灰的渐变玻璃；
+     · 亮度仍比身后的氛围背景高一档，不会退回到「黑坨坨」；
+     · 不透明度约 80%，白字压在文章封面 / 浅色卡片上依旧清楚；
+     · 环境色是 @property 注册过的过渡变量，切换轮播时 0.8s 平滑换色。
+   只作用于首页（body.btf-home）的正常暗色；其它页面的导航仍是中性石板玻璃，
+   线稿暗色与浅色不受影响。 */
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #page-header.not-top-img #nav #blog-info,
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #page-header.not-top-img #nav #menus > .menus_items,
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #page-header.not-top-img #nav #nav-right,
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #page-header.nav-fixed #nav #blog-info,
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #page-header.nav-fixed #nav #menus > .menus_items,
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #page-header.nav-fixed #nav #nav-right,
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #nav > .nav-page-title {
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--lumina-ambient-accent, var(--btf-theme)) 16%, rgba(58, 62, 76, .76)) 0%,
+    color-mix(in srgb, var(--lumina-ambient-secondary, var(--btf-theme)) 13%, rgba(58, 62, 76, .8)) 100%
+  ) !important;
 }
 
 /* ==========================================================================
@@ -806,13 +898,14 @@ html.has-dark-bg-pattern .container td {
   padding: 6px 3.5px;
   border: var(--btf-border);
   border-radius: 100px;
-  background-color: var(--btf-mask-bg-deep) !important;
+  /* 浮层要盖在正文 / 速览条上，直接用卡片表面色（#fff），底下文字不会透出来 */
+  background-color: var(--btf-card-bg) !important;
   box-shadow: var(--btf-shadow-black) !important;
   /* 主题的 sub_menus 动画会把 opacity/transform 锁死在结束帧，
      导致下拉常显且 translateX(-50%) 居中失效，这里必须关掉 */
   animation: none !important;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   opacity: 0;
   pointer-events: none;
   transform: translateX(-50%) translateY(-10px) scale(.8);
@@ -1125,7 +1218,7 @@ html.has-dark-bg-pattern .container td {
   overflow: visible;
 }
 
-#nav #nav-right .nav-button:not(#nav-totop) > .site-page > span {
+#nav #nav-right .nav-button:not(#nav-totop) > .site-page > span:not(.console-icon-swap) {
   display: none;
 }
 
@@ -2205,6 +2298,9 @@ html.has-dark-bg-pattern .container td {
   transition: all .3s;
 }
 
+/* 浅色悬停：主题色实底 + 对比色文字（--btf-nav-hover-text 由中控台按主题色明暗
+   自动取白 / 深色）。字色千万别改成 var(--btf-theme) —— 那就和刚铺上的主题色
+   背景同色了，标签名会整个“消失”，只剩右上角的计数。暗色另有半透明底的覆盖。 */
 #aside-content .card-tags .card-tag-cloud a:hover {
   background: var(--btf-theme);
   color: var(--btf-nav-hover-text) !important;
@@ -3746,11 +3842,6 @@ a:hover {
   opacity: .9;
 }
 
-/* 浅色模式：侧栏标签云悬停跟随主题色（主题写死的是 #425aef） */
-#aside-content .card-tags .card-tag-cloud a:hover {
-  color: var(--btf-theme) !important;
-}
-
 /* 浅色模式：文字选中色跟随主题色（深色那条在文件后面单独处理） */
 *::selection {
   background: var(--btf-theme);
@@ -3920,23 +4011,24 @@ a:hover {
   box-shadow: 0 8px 12px -3px var(--btf-header-theme-op, var(--btf-theme-op));
 }
 
-/* 首页例外：头图主色偏沉，悬停时不跟它走，改用弱化的暗色主题色。
+/* 首页例外：悬停时不跟封面主色走，改用弱化的暗色主题色。
    45% 的主题黄叠在深色底上就是暗琥珀，和文章页的封面雾蓝是两种气质；
    文字 / 图标颜色维持上一条规则（正文浅色）不变。
-   只作用于首页：首页 DOM 里有 #site-info，文章页没有。 */
-[data-theme="dark"] body:has(#site-info) #nav .menus_items .menus_item > .menus_item_child .site-page.child:hover,
-[data-theme="dark"] body:has(#site-info) #page-header #nav .menus_items .menus_item > .menus_item_child .site-page.child:hover,
-[data-theme="dark"] body:has(#site-info) #nav #menus > .menus_items > .menus_item > .site-page:hover,
-[data-theme="dark"] body:has(#site-info) #nav #nav-right .nav-button > .site-page:hover,
-[data-theme="dark"] body:has(#site-info) #nav #nav-right #toggle-menu > .site-page:hover,
-[data-theme="dark"] body:has(#site-info) #nav #blog-info .nav-site-title:hover {
+   只作用于首页：2026-12-19 起首页改成无头图布局，由 layout.pug 给
+   <body> 挂上 btf-home 类（原来的 body:has(#site-info) 已随 #site-info 一起消失）。 */
+[data-theme="dark"] body.btf-home #nav .menus_items .menus_item > .menus_item_child .site-page.child:hover,
+[data-theme="dark"] body.btf-home #page-header #nav .menus_items .menus_item > .menus_item_child .site-page.child:hover,
+[data-theme="dark"] body.btf-home #nav #menus > .menus_items > .menus_item > .site-page:hover,
+[data-theme="dark"] body.btf-home #nav #nav-right .nav-button > .site-page:hover,
+[data-theme="dark"] body.btf-home #nav #nav-right #toggle-menu > .site-page:hover,
+[data-theme="dark"] body.btf-home #nav #blog-info .nav-site-title:hover {
   background: var(--btf-theme-soft);
 }
 
 /* 回到顶部的圆钮：常态底色在首页也改用弱化主题色（悬停态一起带上，
    否则鼠标移上去会闪回深色）。数字颜色不变，仍是正文浅色。 */
-[data-theme="dark"] body:has(#site-info) #nav #nav-right #nav-totop .totopbtn,
-[data-theme="dark"] body:has(#site-info) #nav #nav-right #nav-totop:hover .totopbtn {
+[data-theme="dark"] body.btf-home #nav #nav-right #nav-totop .totopbtn,
+[data-theme="dark"] body.btf-home #nav #nav-right #nav-totop:hover .totopbtn {
   background: var(--btf-theme-soft);
 }
 
@@ -4140,16 +4232,29 @@ a:hover {
   color: var(--btf-theme);
 }
 
-/* 当前小节：蓝色实心圆角块 + 白字（对齐 Stalux） */
+/* 当前小节：实心圆角块 + 白字（对齐 Stalux）
+   之前这里写死了 #425aef（主题编译期字面量），换主题色 / 切到深色后目录
+   还是残留蓝色；现在底色走 --btf-theme-muted，中控台切哪套配色都跟随：
+     · 亮色 = 主题色本身（默认蓝 #425AEF，或所选配色的亮色）
+     · 暗色 = 主题色压暗后的暗琥珀（默认金 #ffc848 → #846d37，
+       即回到顶部金色圆钮那个色感），不再是一整块刺眼的亮黄。
+   文字固定白色：暗色下不能用 --btf-nav-hover-text 那套自动反色，
+   否则块里的字会变成黑色；暗琥珀底够深，白字对比约 5:1 读得清。 */
 #aside-content #card-toc .toc-content .toc-link.active {
-  background: #425aef;
+  background: var(--btf-theme-muted);
   color: #fff;
   font-weight: 600;
 }
 
 #aside-content #card-toc .toc-content .toc-link.active:hover {
-  background: #425aef;
+  background: var(--btf-theme-muted);
   color: #fff;
+}
+
+/* 暗色下主题色偏亮时，白字靠一点柔和的投影撑住可读性（不把文字翻成深色） */
+[data-theme='dark'] #aside-content #card-toc .toc-content .toc-link.active,
+[data-theme='dark'] #aside-content #card-toc .toc-content .toc-link.active:hover {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .22);
 }
 
 /* 子目录左边那条竖线 --------------------------------------------------
@@ -4263,8 +4368,10 @@ html.has-dark-bg-pattern .search-dialog #search-pagination .pagination-button.se
 
 /* ==========================================================================
    4.21 首页作者资料卡：对齐博客园 Lumina 的渐变卡片
-   配色不再写死：swiper_init.js 会从当前轮播封面提取主色 / 深色 / 辅色，
-   写入下面三个自定义属性；注册成 <color> 后切换轮播时颜色可平滑过渡。
+   配色不再写死：首页由 swiper_init.js 从当前轮播封面提取主色 / 深色 / 辅色；
+   文章页由 custom.js 直接以题头主色派生同色系的深浅色（对齐 Lumina 的
+   profilePaletteFromTheme）。两者都写入下面三个自定义属性，注册成
+   <color> 后换色可平滑过渡。
    ========================================================================== */
 
 @property --lumina-profile-accent {
@@ -4585,4 +4692,564 @@ html.has-dark-bg-pattern .search-dialog #search-pagination .pagination-button.se
   #aside-content .lumina-profile-card .lumina-profile-action {
     transition: none;
   }
+}
+
+
+/* ==========================================================================
+   4.22 首页紧凑布局：无大图 Banner + 跟随轮播封面的氛围背景（2026-12-19）
+   --------------------------------------------------------------------------
+   对齐 Lumina 首页（图 2）：顶部不再铺 500px 的 index_img 大图，
+   导航三颗胶囊直接浮在页面背景上，下面紧接轻语速览条 → 轮播 / 资料卡。
+
+   实现分三层：
+     1. _config.butterfly.yml 把 index_img 设为 false → 首页走 Butterfly
+        的 not-top-img 分支：无 #site-info / #scroll-down，导航（在 custom.css
+        4.3 段）自动切到「浅色玻璃胶囊 + 深色文字」的静息态；
+     2. 这里补首页顶部间距（导航 60 + 10px 缝）与柔光背景；
+     3. 柔光颜色由 swiper_init.js 从当前轮播封面提取后写在 body 的
+        --lumina-ambient-accent / --lumina-ambient-secondary 上，
+        切换轮播时跟着封面一起变（Lumina ambient.scss 同款配方）。
+   ========================================================================== */
+
+@property --lumina-ambient-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #77a65e;
+}
+
+@property --lumina-ambient-secondary {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #6db0ab;
+}
+
+/* 首页：导航条本身占文档流 60px，去掉主题给 not-top-img 的 10px 下边距，
+   速览条再留 10px 上间距 → 导航胶囊到速览条共 18px，与 Lumina
+   #home { padding-top: calc(var(--lumina-nav-height) + 10px) } 一致。 */
+#body-wrap.has-essay-bar > #page-header.not-top-img {
+  height: 60px;
+  margin-bottom: 0;
+}
+
+#body-wrap.has-essay-bar #main_top {
+  margin-top: 10px;
+}
+
+/* 首页氛围背景：跟随当前轮播封面主色 / 辅色，整页铺一层柔和光晕。
+   颜色过渡靠上面注册的 @property：切换轮播时 0.8s 平滑换色。
+   深色模式只保留很淡的一层，底下仍是中性灰 + 线稿图案（不洗掉图案）。 */
+body.btf-home {
+  --lumina-ambient-accent: #77a65e;
+  --lumina-ambient-secondary: #6db0ab;
+  --lumina-ambient-bg:
+    radial-gradient(
+      58% 46% at 8% 0%,
+      color-mix(in srgb, var(--lumina-ambient-accent) 34%, transparent) 0,
+      transparent 72%
+    ),
+    radial-gradient(
+      48% 42% at 92% 4%,
+      color-mix(in srgb, var(--lumina-ambient-secondary) 30%, transparent) 0,
+      transparent 72%
+    ),
+    radial-gradient(
+      64% 52% at 50% 108%,
+      color-mix(in srgb, var(--lumina-ambient-accent) 20%, transparent) 0,
+      transparent 75%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--lumina-ambient-accent) 10%, transparent) 0%,
+      transparent 48%
+    );
+  transition: --lumina-ambient-accent .8s ease, --lumina-ambient-secondary .8s ease;
+}
+
+html[data-theme='dark'] body.btf-home {
+  --lumina-ambient-bg:
+    radial-gradient(
+      58% 46% at 8% 0%,
+      color-mix(in srgb, var(--lumina-ambient-accent) 22%, transparent) 0,
+      transparent 72%
+    ),
+    radial-gradient(
+      48% 42% at 92% 4%,
+      color-mix(in srgb, var(--lumina-ambient-secondary) 16%, transparent) 0,
+      transparent 72%
+    ),
+    radial-gradient(
+      64% 52% at 50% 108%,
+      color-mix(in srgb, var(--lumina-ambient-accent) 10%, transparent) 0,
+      transparent 75%
+    );
+}
+
+/* #web_bg 是全站最底层的固定底色（z-index: -999），custom.css 4.1 把它的
+   ::before 关成了 display:none；首页把它重新打开，只叠渐变不改底色。
+   #web_bg::after 是暗色线稿图案，按绘制顺序在 ::before 之上，所以图案不会被盖住。 */
+body.btf-home #web_bg::before {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: var(--lumina-ambient-bg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.btf-home {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   4.23 侧边栏公告：Lumina 同款「小广播站」（2026-12-19）
+   --------------------------------------------------------------------------
+   结构：card_announcement.pug 加了右侧三根信号条 .announcement-signal。
+   样式对齐 Lumina sidebar.scss 的 .lumina-announcement-card：
+     - 卡片：留白 18/20/20，底色是 145° 的「暖红 2.5% → 主题色 2.5%」冲白渐变，
+       描边 = 主题色 16% 混边框色，悬停变主题色；无阴影、12px 圆角。
+     - 标题行：flex 居中、gap 10px、下内边距 12px，
+       「公告」16.8px / 500 / 字距 .03em，颜色跟随正文。
+     - 右侧信号条：3 根 3px 圆头竖条，高度 48% / 82% / 62%，
+       跟随主题色的浅色渐变，透明度 .56 / .78 / .66，保持低调不抢喇叭。
+     - 正文：14px、行高 1.95、pre-line 保留换行、长词可断行。
+   保留本站独有动效：喇叭仍是 Font Awesome 的 i.fas.fa-bullhorn.fa-shake，
+   持续摇头的动画由 Font Awesome 的 fa-shake 驱动，这里只调了占位尺寸，
+   不碰 animation / transform，动画原样保留。
+   ========================================================================== */
+
+#aside-content .card-widget.card-announcement {
+  padding: 18px 20px 20px;
+  border-color: color-mix(in srgb, var(--btf-theme) 16%, var(--btf-card-border));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, #ff7a68 2.5%, var(--btf-card-bg)) 0%,
+    color-mix(in srgb, var(--btf-theme) 2.5%, var(--btf-card-bg)) 100%
+  );
+  transition: border-color var(--btf-transition);
+}
+
+#aside-content .card-widget.card-announcement:hover {
+  border-color: var(--btf-theme);
+}
+
+#aside-content .card-widget.card-announcement .item-headline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 12px;
+  color: var(--btf-font-color);
+  font-size: 16.8px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .03em;
+}
+
+/* 红色喇叭：保留 i.fas.fa-bullhorn.fa-shake 与它的摇头动画，只给一个方形的居中占位。
+   ⚠ 不要在这里写 animation / transform，会盖掉 Font Awesome 的 fa-shake。 */
+#aside-content .card-widget.card-announcement .item-headline > i.fa-bullhorn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+#aside-content .card-widget.card-announcement .item-headline > span:not(.announcement-signal) {
+  /* 主题原来的 .item-headline span { margin-left: 6px } 是给图标+文字用的，
+     现在间距交给 flex gap，标题清掉左外边距。 */
+  margin-left: 0;
+  color: var(--btf-font-color);
+  font-size: 16.8px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .03em;
+}
+
+/* 右侧信号条：Lumina 的三根「收音」小竖条，统一跟随主题色并压淡 */
+#aside-content .card-widget.card-announcement .announcement-signal {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 15px;
+  margin-left: auto;
+}
+
+#aside-content .card-widget.card-announcement .announcement-signal > i {
+  display: block;
+  width: 3px;
+  border-radius: 99px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btf-theme) 58%, transparent) 0%,
+    color-mix(in srgb, var(--btf-theme) 82%, transparent) 100%
+  );
+  font-style: normal;
+}
+
+#aside-content .card-widget.card-announcement .announcement-signal > i:nth-child(1) {
+  height: 48%;
+  opacity: .56;
+}
+
+#aside-content .card-widget.card-announcement .announcement-signal > i:nth-child(2) {
+  height: 82%;
+  opacity: .78;
+}
+
+#aside-content .card-widget.card-announcement .announcement-signal > i:nth-child(3) {
+  height: 62%;
+  opacity: .66;
+}
+
+#aside-content .card-widget.card-announcement .announcement_content {
+  padding-top: 1px;
+  color: var(--btf-font-color);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* 暗色 + 线稿图案：其它侧栏卡片统一是 10% 黑玻璃（custom.css 4.1 的
+   html.has-dark-bg-pattern #aside-content .card-widget 带 !important），
+   这里把公告卡的渐变也换成同层级的半透明底再掺一点暖红 / 主题色，
+   否则深底上会突然出现一块亮的白色混合色。 */
+html.has-dark-bg-pattern[data-theme='dark'] #aside-content .card-widget.card-announcement {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, #ff7a68 7%, rgba(0, 0, 0, var(--btf-surface-alpha, .1))) 0%,
+    color-mix(in srgb, var(--btf-theme) 8%, rgba(0, 0, 0, var(--btf-surface-alpha, .1))) 100%
+  ) !important;
+  border-color: color-mix(in srgb, var(--btf-theme) 26%, var(--btf-card-border));
+}
+
+html.has-dark-bg-pattern[data-theme='dark'] #aside-content .card-widget.card-announcement:hover {
+  border-color: var(--btf-theme);
+}
+
+
+/* ==========================================================================
+   4.24 首页氛围色 · 卡片可选染色（配置：ambient.tint_cards）
+   --------------------------------------------------------------------------
+   默认 false：下面这些规则全部不生效，文章卡片和侧边栏卡片保持现在的白底。
+   在 _config.butterfly.yml 里把 ambient.tint_cards 改成 true 并重启
+   hexo server 后，layout.pug 会给 <body> 多挂一个 btf-ambient-cards 类，
+   以下两处卡片就会和轻语速览条一起，随当前轮播封面提取的
+   --lumina-ambient-accent / --lumina-ambient-secondary 换色：
+     1. 首页文章卡片   #recent-posts .recent-post-item
+     2. 首页侧边栏卡片 #aside-content .card-widget:not(.card-info)
+        （公告 / 倒计时 / 打卡与习惯 / 标签 / 分类 / 归档 / 网站资讯……）
+        彩色个人资料卡 .card-info.lumina-profile-card 自带完整渐变，排除在外。
+
+   浅色：把环境主色 / 辅色按 9% / 7% 混进半透明白里，底色 135° 从浅主色
+   渐变到浅辅色，描边带 22% 主色，投影是 10% 主色；悬停仍按全站规范换主题色边框。
+   颜色都由 @property 注册过的环境色变量驱动，切换轮播时 0.8s 平滑过渡；
+   只作用在首页的这两类卡片，其它页面、文章页正文不受影响。
+   暗色：不铺浅色半透明白，而是在深色卡片玻璃里掺一点环境色，保持深色层级。
+   ========================================================================== */
+
+/* 浅色：文章卡片 + 侧边栏卡片（不含彩色个人资料卡）共用同一套环境色玻璃 */
+html[data-theme='light'] body.btf-home.btf-ambient-cards #recent-posts .recent-post-item,
+html[data-theme='light'] body.btf-home.btf-ambient-cards #aside-content .card-widget:not(.card-info) {
+  border-color: color-mix(in srgb, var(--lumina-ambient-accent) 22%, var(--btf-card-border));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--lumina-ambient-accent) 9%, rgba(255, 255, 255, .76)) 0%,
+    color-mix(in srgb, var(--lumina-ambient-secondary) 7%, rgba(255, 255, 255, .86)) 100%
+  );
+  box-shadow: 0 10px 28px
+    color-mix(in srgb, var(--lumina-ambient-accent) 10%, transparent) !important;
+  transition: border-color var(--btf-transition), box-shadow var(--btf-transition);
+}
+
+/* 暗色（不铺浅色玻璃）：卡片基色仍是深色，只掺入环境色，和氛围背景同一色系 */
+html[data-theme='dark'] body.btf-home.btf-ambient-cards #recent-posts .recent-post-item,
+html[data-theme='dark'] body.btf-home.btf-ambient-cards #aside-content .card-widget:not(.card-info) {
+  border-color: color-mix(in srgb, var(--lumina-ambient-accent) 26%, var(--btf-card-border));
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--lumina-ambient-accent) 10%, var(--btf-card-bg)) 0%,
+    color-mix(in srgb, var(--lumina-ambient-secondary) 8%, var(--btf-card-bg)) 100%
+  );
+  box-shadow: 0 10px 30px
+    color-mix(in srgb, var(--lumina-ambient-accent) 12%, transparent) !important;
+  transition: border-color var(--btf-transition), box-shadow var(--btf-transition);
+}
+
+/* 暗色 + 线稿图案：跟其它卡片同为 10% 黑玻璃，里面掺 14% / 10% 环境色
+   （custom.css 4.1 的 !important 10% 黑规则在这里被更高优先级的 !important 覆盖） */
+html.has-dark-bg-pattern[data-theme='dark'] body.btf-home.btf-ambient-cards #recent-posts .recent-post-item,
+html.has-dark-bg-pattern[data-theme='dark'] body.btf-home.btf-ambient-cards #aside-content .card-widget:not(.card-info) {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--lumina-ambient-accent) 14%, rgba(0, 0, 0, var(--btf-surface-alpha, .1))) 0%,
+    color-mix(in srgb, var(--lumina-ambient-secondary) 10%, rgba(0, 0, 0, var(--btf-surface-alpha, .1))) 100%
+  ) !important;
+}
+
+/* 悬停：沿用全站规范把边框换成主题色，投影仍带一点环境色，不跳回无阴影 */
+html body.btf-home.btf-ambient-cards #recent-posts .recent-post-item:hover,
+html body.btf-home.btf-ambient-cards #aside-content .card-widget:not(.card-info):hover {
+  border-color: var(--btf-card-border-hover) !important;
+  box-shadow: 0 12px 32px
+    color-mix(in srgb, var(--lumina-ambient-accent) 14%, transparent) !important;
+}
+
+/* ==========================================================================
+   4.26 资料卡指针柔光：和首页轮播图同款（2026-12-19）
+   --------------------------------------------------------------------------
+   配方直接取自 swiperstyle.css 的 .lumina-pinned-glow：
+     · 内部柔光：径向白色柔光跟着鼠标走，screen 混合把卡片底色提亮一档；
+     · 边缘光束：2px 的描边光束，同样以指针为圆心，沿卡片圆角流动。
+   指针坐标由 custom.js 的 initProfileGlow() 写到卡片上的
+   --lumina-glow-x / --lumina-glow-y；进入加 .is-glow-active，离开淡出。
+   光层是卡片里的第一颗子元素（.lumina-profile-glow），z-index: 0 压在
+   背景之上、文字 / 头像 / 按钮之下，不挡任何点击；触屏与减少动态效果时隐藏。
+   ========================================================================== */
+
+#aside-content .card-widget.card-info.lumina-profile-card {
+  --lumina-glow-x: 50%;
+  --lumina-glow-y: 50%;
+  --lumina-glow-opacity: 0;
+  isolation: isolate;
+}
+
+#aside-content .card-widget.card-info.lumina-profile-card.is-glow-active {
+  --lumina-glow-opacity: 1;
+}
+
+#aside-content .card-widget.card-info.lumina-profile-card > .lumina-profile-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--lumina-glow-x, 50%) var(--lumina-glow-y, 50%),
+    rgba(255, 255, 255, .26),
+    rgba(255, 255, 255, .09) 15%,
+    rgba(255, 255, 255, 0) 38%
+  );
+  mix-blend-mode: screen;
+  opacity: var(--lumina-glow-opacity, 0);
+  transition: opacity .2s ease-out;
+}
+
+#aside-content .lumina-profile-card .lumina-profile-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--lumina-glow-x, 50%) var(--lumina-glow-y, 50%),
+    #fff,
+    rgba(255, 255, 255, .62) 11%,
+    rgba(255, 255, 255, .1) 26%,
+    rgba(255, 255, 255, 0) 38%
+  );
+  opacity: var(--lumina-glow-opacity, 0);
+  transition: opacity .2s ease-out;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+@media (hover: none), (pointer: coarse) {
+  #aside-content .card-widget.card-info.lumina-profile-card > .lumina-profile-glow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #aside-content .card-widget.card-info.lumina-profile-card > .lumina-profile-glow {
+    display: none;
+  }
+}
+
+
+/* ==========================================================================
+   4.27 暗色顶栏配色适配（2026-12-19）
+   --------------------------------------------------------------------------
+   1. 首页正常暗色：三颗导航胶囊直接复用轻语速览条的「氛围色暗玻璃」配方，
+      和速览条一起随当前轮播封面换色，不再另用一层中性石板底把颜色冲淡；
+   2. 首页线稿暗色：和速览条、正文卡片统一为 10% 黑玻璃；
+   3. 文章页：刚进入时保留透明顶栏；滚动后才把三颗胶囊、文章标题胶囊和
+      回到顶部进度钮统一为中性深色磨砂玻璃，让正文背景透出来。
+
+   仅作用于暗色模式，亮色模式的顶栏规则完全保持原样。
+   ========================================================================== */
+
+/* ---------- 4.27.1 首页正常暗色：顶栏 = 轻语速览条同款暗玻璃 ---------- */
+
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #page-header:is(.not-top-img, .nav-fixed) #nav #blog-info,
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #page-header:is(.not-top-img, .nav-fixed) #nav #menus > .menus_items,
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #page-header:is(.not-top-img, .nav-fixed) #nav #nav-right {
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--lumina-ambient-accent, var(--btf-theme)) 16%, rgba(24, 23, 29, .8)) 0%,
+    color-mix(in srgb, var(--lumina-ambient-secondary, var(--btf-theme)) 12%, rgba(27, 28, 32, .88)) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.16);
+  backdrop-filter: blur(22px) saturate(1.16);
+}
+
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #page-header:is(.not-top-img, .nav-fixed) #nav #blog-info,
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #page-header:is(.not-top-img, .nav-fixed) #nav #menus > .menus_items {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--lumina-ambient-accent, var(--btf-theme)) 20%, rgba(255, 255, 255, .09)),
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    0 12px 30px -14px rgba(0, 0, 0, .6) !important;
+}
+
+html[data-theme='dark']:not(.has-dark-bg-pattern) body.btf-home #page-header:is(.not-top-img, .nav-fixed) #nav #nav-right {
+  border-color: color-mix(in srgb, var(--lumina-ambient-accent, var(--btf-theme)) 20%, rgba(255, 255, 255, .09)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    0 12px 30px -14px rgba(0, 0, 0, .6) !important;
+}
+
+/* ---------- 4.27.2 首页线稿暗色：三颗胶囊同样退回 10% 黑玻璃 ---------- */
+
+html[data-theme='dark'].has-dark-bg-pattern body.btf-home #page-header:is(.not-top-img, .nav-fixed) #nav #blog-info,
+html[data-theme='dark'].has-dark-bg-pattern body.btf-home #page-header:is(.not-top-img, .nav-fixed) #nav #menus > .menus_items,
+html[data-theme='dark'].has-dark-bg-pattern body.btf-home #page-header:is(.not-top-img, .nav-fixed) #nav #nav-right {
+  background: rgba(0, 0, 0, var(--btf-surface-alpha, .1)) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-theme='dark'].has-dark-bg-pattern body.btf-home #page-header:is(.not-top-img, .nav-fixed) #nav #blog-info,
+html[data-theme='dark'].has-dark-bg-pattern body.btf-home #page-header:is(.not-top-img, .nav-fixed) #nav #menus > .menus_items {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10) !important;
+}
+
+html[data-theme='dark'].has-dark-bg-pattern body.btf-home #page-header:is(.not-top-img, .nav-fixed) #nav #nav-right {
+  border-color: rgba(255, 255, 255, .10) !important;
+  box-shadow: none !important;
+}
+
+/* ---------- 4.27.3 文章页暗色：顶部透明，滚动后切换中性深色磨砂胶囊 ---------- */
+
+/* 刚进入文章页（尚未滚动产生 nav-fixed）：沿用主题的透明顶栏，
+   品牌 / 菜单 / 图标直接以白色压题头图上，不额外加胶囊底或阴影。 */
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img):not(.nav-fixed) #nav #blog-info,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img):not(.nav-fixed) #nav #menus > .menus_items,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img):not(.nav-fixed) #nav #nav-right {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* 滚动后（nav-fixed）：三颗胶囊与文章标题胶囊统一为中性深色磨砂玻璃，
+   让代码、正文或封面背景透上来，不再跟随资料卡铺实色渐变。 */
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #blog-info,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #menus > .menus_items,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav > .nav-page-title {
+  background: rgba(32, 33, 37, .58) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  backdrop-filter: blur(18px) saturate(1.12);
+  transition:
+    background-color .3s,
+    border-color .3s,
+    box-shadow .3s;
+}
+
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #blog-info,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #menus > .menus_items,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav > .nav-page-title {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    0 8px 24px -14px rgba(0, 0, 0, .55) !important;
+}
+
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right {
+  border-color: rgba(255, 255, 255, .10) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    0 8px 24px -14px rgba(0, 0, 0, .55) !important;
+}
+
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #blog-info .site-name,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #blog-info .nav-site-title > i.fas,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #menus > .menus_items > .menus_item > .site-page,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #menus > .menus_items > .menus_item > .site-page > span,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right .nav-button > .site-page,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right #toggle-menu > .site-page,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav > .nav-page-title > .site-name {
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #blog-info .nav-site-title:hover,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #menus > .menus_items > .menus_item > .site-page:hover,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right .nav-button > .site-page:hover,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right #toggle-menu > .site-page:hover {
+  background: var(--btf-header-theme, var(--btf-theme)) !important;
+  box-shadow: 0 8px 12px -3px var(--btf-header-theme-op, var(--btf-theme-op)) !important;
+  color: var(--btf-nav-hover-text, #ffffff) !important;
+}
+
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #blog-info .nav-site-title:hover > i.fas,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #menus > .menus_items > .menus_item > .site-page:hover > span {
+  color: var(--btf-nav-hover-text, #ffffff) !important;
+}
+
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav > .nav-page-title:hover {
+  box-shadow: 0 8px 12px -3px var(--btf-header-theme-op, var(--btf-theme-op)) !important;
+}
+
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav > .nav-page-title:hover > .site-name {
+  color: var(--btf-nav-hover-text, #ffffff) !important;
+}
+
+/* 回到顶部进度：常态深色圆片，悬停同样改取题头图主色。 */
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right #nav-totop .totopbtn {
+  background: rgba(11, 12, 15, .34);
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right #nav-totop:hover .totopbtn {
+  background: var(--btf-header-theme, var(--btf-theme));
+  color: var(--btf-nav-hover-text, #ffffff);
+}
+
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right #nav-totop .totopbtn > i,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right #nav-totop #percent,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right #nav-totop.long #percent {
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right #nav-totop:hover .totopbtn > i,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right #nav-totop:hover #percent,
+html[data-theme='dark'] .post #page-header.post-bg:not(.not-top-img).nav-fixed #nav #nav-right #nav-totop.long:hover #percent {
+  color: var(--btf-nav-hover-text, #ffffff);
 }

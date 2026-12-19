@@ -1,0 +1,316 @@
+/* ==========================================================================
+   站内轻提示 · 原生 Toast（2026-12-19）
+   --------------------------------------------------------------------------
+   完全本地的轻量实现：不引 Vue / Element UI / 任何 CDN，逻辑在 /js/site-toast.js。
+   一套底座，两种形态：
+     1. 卡片（.btf-toast：复制成功 / 失败等）
+        左侧圆形状态图标 + 粗体标题 + 小字说明，底部一条自动收起的细进度线；
+        视觉沿用站内玻璃卡片语言：圆角、细描边、柔和投影、深 / 浅双模式。
+     2. 模式切换胶囊（.btf-toast--mode）
+        切换深 / 浅色时在右下角弹出「你已切换为深色模式」，
+        胶囊底色里有一层类似进度条的填充（从左向右随时间退去），
+        深色是近黑胶囊 + 白字，浅色是白胶囊 + 深字。
+   位置：顶部居中，悬在常驻导航栏（60px）正下方 16px 处 —— 弹窗出现时
+   既不会压住正文，也不会挡住右下角的日/夜、中控台悬浮按钮；卡片与模式胶囊
+   都沿这条中轴线从上往下依次堆叠。移动端同样居中，间距收窄到 12px。
+   ========================================================================== */
+
+.btf-toast-layer {
+  position: fixed;
+  top: calc(60px + 16px + env(safe-area-inset-top, 0px));
+  right: 0;
+  bottom: auto;
+  left: 0;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.btf-toast-layer *,
+.btf-toast-layer *::before,
+.btf-toast-layer *::after {
+  box-sizing: border-box;
+}
+
+.btf-toast {
+  --toast-accent: var(--btf-theme);
+  --toast-duration: 3200ms;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  min-width: 250px;
+  max-width: min(380px, calc(100vw - 32px));
+  padding: 13px 18px 15px 14px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--btf-font-color) 8%, var(--btf-card-border));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--btf-card-bg) 94%, transparent);
+  box-shadow:
+    0 14px 34px rgba(31, 36, 48, .13),
+    0 2px 8px rgba(31, 36, 48, .05),
+    inset 0 1px 0 rgba(255, 255, 255, .7);
+  color: var(--btf-font-color);
+  text-align: left;
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0;
+  /* 从导航栏下方轻轻落下来，和顶部居中的位置对得上 */
+  transform: translate3d(0, -14px, 0) scale(.94);
+  transition:
+    opacity .28s ease,
+    transform .38s cubic-bezier(.22, 1, .36, 1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  will-change: opacity, transform;
+}
+
+.btf-toast.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.btf-toast.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0) scale(.96);
+  pointer-events: none;
+}
+
+/* ---------- 状态色 ---------- */
+
+.btf-toast--success {
+  --toast-accent: #2fb872;
+}
+
+.btf-toast--error {
+  --toast-accent: #ef5b5b;
+}
+
+.btf-toast--info {
+  --toast-accent: var(--btf-theme);
+}
+
+/* ---------- 左侧圆形图标 ---------- */
+
+.btf-toast__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--toast-accent) 84%, #fff) 0%,
+    var(--toast-accent) 100%
+  );
+  color: #fff;
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--toast-accent) 30%, transparent);
+}
+
+.btf-toast__icon svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- 标题与说明 ---------- */
+
+.btf-toast__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.btf-toast__title {
+  color: var(--btf-font-color);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .01em;
+}
+
+.btf-toast__message {
+  color: var(--btf-second-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+
+/* 没有说明文字的通用提示：标题垂直居中即可 */
+
+.btf-toast--simple {
+  align-items: center;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.btf-toast--simple .btf-toast__content {
+  gap: 0;
+}
+
+/* ---------- 底部细进度线（卡片形态） ---------- */
+
+.btf-toast__progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--toast-accent) 88%, transparent) 0%,
+    color-mix(in srgb, var(--toast-accent) 30%, transparent) 100%
+  );
+  opacity: .75;
+  transform-origin: left center;
+  animation: btf-toast-drain var(--toast-duration) linear forwards;
+}
+
+/* ==========================================================================
+   浅色 / 深色
+   ========================================================================== */
+
+[data-theme='dark'] .btf-toast:not(.btf-toast--mode) {
+  border-color: rgba(255, 255, 255, .09);
+  background: color-mix(in srgb, #23242a 92%, transparent);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, .36),
+    0 2px 8px rgba(0, 0, 0, .2),
+    inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+html.has-dark-bg-pattern[data-theme='dark'] .btf-toast:not(.btf-toast--mode) {
+  background: rgba(28, 28, 31, .9);
+}
+
+[data-theme='dark'] .btf-toast--success {
+  --toast-accent: #34c77b;
+}
+
+[data-theme='dark'] .btf-toast--error {
+  --toast-accent: #ff6b64;
+}
+
+/* ==========================================================================
+   模式切换胶囊：深色 / 浅色（带进度条填充）
+   ========================================================================== */
+
+.btf-toast.btf-toast--mode {
+  --toast-duration: 2400ms;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: auto;
+  min-width: 0;
+  max-width: calc(100vw - 32px);
+  padding: 11px 26px 12px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  background: #101116;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, .34),
+    0 2px 8px rgba(0, 0, 0, .18),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+  color: #fff;
+  cursor: default;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-theme='light'] .btf-toast.btf-toast--mode {
+  border-color: rgba(31, 36, 48, .08);
+  background: rgba(255, 255, 255, .97);
+  box-shadow:
+    0 14px 32px rgba(31, 36, 48, .15),
+    0 2px 6px rgba(31, 36, 48, .06),
+    inset 0 1px 0 rgba(255, 255, 255, .8);
+  color: #1b1c20;
+}
+
+/* 胶囊里的「进度条」：一层从左侧开始、随时间退去的浅色填充 */
+
+.btf-toast.btf-toast--mode::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .17) 0%, rgba(255, 255, 255, .075) 100%);
+  transform-origin: left center;
+  animation: btf-toast-drain var(--toast-duration) linear forwards;
+  pointer-events: none;
+}
+
+[data-theme='light'] .btf-toast.btf-toast--mode::before {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--btf-theme) 17%, transparent) 0%,
+    color-mix(in srgb, var(--btf-theme) 6%, transparent) 100%
+  );
+}
+
+.btf-toast.btf-toast--mode .btf-toast__label {
+  position: relative;
+  z-index: 1;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+@keyframes btf-toast-drain {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* ==========================================================================
+   移动端 / 减少动态效果
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .btf-toast-layer {
+    top: calc(60px + 12px + env(safe-area-inset-top, 0px));
+    gap: 8px;
+  }
+
+  .btf-toast {
+    min-width: 0;
+    max-width: calc(100vw - 32px);
+  }
+
+  .btf-toast.btf-toast--mode {
+    padding: 10px 20px 11px;
+  }
+
+  .btf-toast.btf-toast--mode .btf-toast__label {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btf-toast {
+    transition: none !important;
+  }
+
+  .btf-toast.btf-toast--mode::before,
+  .btf-toast__progress {
+    animation: none !important;
+  }
+}
