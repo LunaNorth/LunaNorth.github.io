@@ -1,6 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
+    <title>2026-11-11博客更新日志</title>
+    <url>/posts/5e7b.html</url>
+    <content><![CDATA[<p>博客的大致方向基本是差不多了现在就还剩一些小问题需要给优化下 ，今天是准备将对象的一些细节方面的给优化下</p>
+<div class='checkbox green checked'><input type="checkbox" checked="checked"/><p>标签页样式</p></div>
+
+<div class='checkbox green checked'><input type="checkbox" checked="checked"/><p>侧边栏标签样式</p></div>
+
+<hr>
+<p>我在使用任务相关的外挂标签的时候发现最新版的<mark class="hl-label green">butterfly</mark>主题已经将其给移除了 ，通过AI辅助没有直接引入全部的外挂标签只是引入对应的checkbox相关的，如图</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261111091033976-600008992.png" alt="image"></p>
+<p>接下来就开始实现标签页样式了</p>
+<p>标签页样式差不多了 ，后续的分类页样式直接可以复用标签样式的来 ，追求简洁美观</p>
+<p>后面就是侧边栏的网站信息那里了 ，需要移除​<code>本站访客数</code>​ 和 ​<code>本站总浏览量</code>这个我目前并不需要 ，也可以隐藏下 ，到这里侧边栏主要就优化的差不多了</p>
+<p>标签和分类页也整的差不多了 ，为了保持统一 ，标签页和分类页采用一致的结构和页面</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261111101102512-1361320060.png" alt="image"></p>
+<p>发现还有个小细节需要优化下就是鼠标移动上去时 ，如图数量是应该需要优化下的</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261111101103075-148487789.png" alt="image"></p>
+<p>如图 ，修复完毕 ，今日份修改完工</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261111101103407-977952637.png" alt="image"></p>
+<p>最后优化了下首页 banner , 现在访问速度更高了</p>
+<hr>
+<p>优化了下其他页面 ，目前用起来就很舒服了 ，接下来就是打通思源笔记样式同步到博客中的样式了 ，现在用起来很满意</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261111204350213-597126552.png" alt="image"></p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261111204353313-1153274322.png" alt="image"></p>
+]]></content>
+      <categories>
+        <category>博客日志</category>
+      </categories>
+      <tags>
+        <tag>随记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>2026-11-12博客更新日志</title>
+    <url>/posts/1a3f.html</url>
+    <content><![CDATA[<p>今天突发奇想 ，想要去进行美化下文章中其他的样式</p>
+<p>比如下划线 ，在做了美化之后的效果如图所示 ，并适配了下其主题色 ，看着效果还蛮不错的</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261112074115487-862151061.png" alt="image"></p>
+<hr>
+<p>今天是想着看看能否打通 <mark>思源笔记样式同步到Hexo</mark>上面 ，这样子的话就很舒服了整个流程 ，目前还是在探索阶段</p>
+<ol>
+<li>我发现hexo 是没有适配​<code>标记</code>的 ，等下需要去进行适配下</li>
+</ol>
+<p>现在已经是打通了思源笔记样式同步到hexo上去 ，目前用起来很舒服了</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261112103808168-270665343.png" alt="2353170d9b743f18e5debe3ee58605f6"></p>
+<p><mark>标记</mark>样式也已经生效了 ，就是​<code>==标记==</code>这种语法</p>
+<p>接下来就是Hexo加粗样式的美化了</p>
+<p>加粗样式也好了 ，后续的一个更新的话等使用过程中再慢慢发现吧</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261112103808799-738874319.png" alt="image"></p>
+<p>总觉的不太好看，于是给改成了如图这个颜色 ，看着还是比较满意的</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261112123410741-623172728.png" alt="image"></p>
+<hr>
+<p>看到大佬的<a href="https://blog.june-pj.cn/posts/8a0c5a62/#%E6%95%88%E6%9E%9C">Butterfly美化总结</a>的教程 ，<span data-type="text" class="sy-bg-12">准备继续再做一下站点title</span></p>
+<p>新增了404界面 ，太炫酷了 ，感谢<a href="https://blog.june-pj.cn/">June大佬</a>的教程</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261112112706656-392935644.png" alt="image"></p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261112112708121-540663805.png" alt="image"></p>
+]]></content>
+      <categories>
+        <category>博客日志</category>
+      </categories>
+      <tags>
+        <tag>随记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>2026-11-15博客更新日志</title>
+    <url>/posts/6e8a.html</url>
+    <content><![CDATA[<p>刚好今天没什么事情 ，昨天是重新做了个新的页面 ，但是总觉得不太好 ，甚至还有一点鸡肋的 ，就决定给移除掉了 ，更应该是关注博客自身的</p>
+<p>今天几个优化目标：</p>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> 任务框样式的美化</li>
+<li><input disabled="" type="checkbox"> 轻舟插件新增视图 | 以及轻语视图处理图片粘贴和位置的一个调整</li>
+<li><input checked="" disabled="" type="checkbox"> 优化思源 -&gt; hexo 格式的一个优化</li>
+</ul>
+<p>今天主要是针对插件处理的 ，准备先做下看看效果如何</p>
+]]></content>
+      <categories>
+        <category>博客日志</category>
+      </categories>
+      <tags>
+        <tag>日志</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>使用100%缩放比例重新启动Visual Studio 界面模糊的解决方案</title>
     <url>/posts/dcdb.html</url>
     <content><![CDATA[<h3 id="问题描述"><a href="#问题描述" class="headerlink" title="问题描述"></a><span data-type="text" style="color: var(--b3-font-color8);">问题描述</span></h3><p>建议：如果是刚开始写WinForm项目 ，建议刚开始就去进行一个替换 ，要不然后面会很麻烦的 ，不仅要计算size 还要去 计算 location 的值</p>
@@ -79,71 +163,6 @@
       </tags>
   </entry>
   <entry>
-    <title>轻舟-后续更新内容时第一次上传的图片是否还需要再继续上传疑惑</title>
-    <url>/posts/200b.html</url>
-    <content><![CDATA[<p><strong>结论：不需要重传。</strong>  <span data-type="text" class="sy-bg-4">第二次发布（更新）时，插件会按「资源路径」查缓存，已经传过的图直接复用原来的图床地址，一个网络请求都不发；只有这一次新增的图片才真正交给 PicGo。</span></p>
-<h2 id="代码里的依据"><a href="#代码里的依据" class="headerlink" title="代码里的依据"></a>代码里的依据</h2><p>Hexo 发布链路在 ​<code>index.js</code>​ 的 ​<code>uploadDocImagesToPicGo()</code>（2235 行）：</p>
-<figure class="highlight js"><table><tr><td class="code"><pre><code class="hljs js"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> url <span class="hljs-keyword">of</span> pending) &#123;<br>  <span class="hljs-keyword">const</span> assetPath = <span class="hljs-title function_">toAssetPath</span>(url);<br>  <span class="hljs-keyword">if</span> (cache[assetPath]) &#123;          <span class="hljs-comment">// ← 命中缓存</span><br>    cached++;<br>    urlMap.<span class="hljs-title function_">set</span>(url, cache[assetPath]);<br>    <span class="hljs-keyword">continue</span>;                      <span class="hljs-comment">// ← 直接跳过，不发请求</span><br>  &#125;<br>  ...stageAssetToTemp → <span class="hljs-title class_">PicGo</span> 上传 → cache[assetPath] = remote<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>有三个关键点：</p>
-<ul>
-<li><strong>缓存键是归一化后的资源路径</strong>，比如 ​<code>/assets/image-20250101120000-abc.png</code>​，不是文档 ID，也不是 URL 原文。​<code>toAssetPath()</code>​ 会把 ​<code>assets/x.png</code>​、​<code>/assets/x.png</code>​、​<code>http://127.0.0.1:6806/assets/x.png</code> 这三种写法都归一成同一个 key，所以就算你在思源里换了一种引用写法，也能命中同一条缓存。</li>
-<li><strong>缓存持久化在磁盘上</strong>：​<code>&lt;工作空间&gt;/data/storage/petal/QingZhou/settings</code>​ 的 ​<code>picgoCache</code> 字段。插件重载、思源重启、换设备登录同一个工作空间，缓存都还在。</li>
-<li><strong>重新发布其实只是覆盖同一个 .md 文件</strong>：​<code>hexoMappings</code>​ 记着 file 路径，​<code>mine === true</code>​ 时不弹确认直接 ​<code>writeTextFileSync</code> 覆盖。文章里旧图的链接还是上次那批图床 URL。</li>
-</ul>
-<h2 id="怎么自己确认"><a href="#怎么自己确认" class="headerlink" title="怎么自己确认"></a>怎么自己确认</h2><p>每次发布，弹窗底部的日志都会打一行：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">图片处理完成:新上传 0,复用缓存 7,失败 0<br></code></pre></td></tr></table></figure>
-
-<p>「新上传 0」就是你要的结果。第一次发布是「新上传 7，复用缓存 0」，之后只要不改图，就一直是前者。</p>
-<h2 id="四种模式的差异，顺便理一下"><a href="#四种模式的差异，顺便理一下" class="headerlink" title="四种模式的差异，顺便理一下"></a>四种模式的差异，顺便理一下</h2><table>
-<thead>
-<tr>
-<th>图片处理方式</th>
-<th>第一次</th>
-<th>重新发布</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>上传到图床（PicGo）</td>
-<td>上传</td>
-<td>查 ​<code>picgoCache</code>，命中即跳过</td>
-</tr>
-<tr>
-<td>复制到博客仓库</td>
-<td>写进仓库</td>
-<td><code>fs.existsSync</code>​ 有就直接跳过（​<code>copyDocImagesToRepo</code>，2146 行）</td>
-</tr>
-<tr>
-<td>上传到博客园图床</td>
-<td>上传</td>
-<td>查 ​<code>assetCache</code>，命中即跳过</td>
-</tr>
-<tr>
-<td>保持原样</td>
-<td>不动</td>
-<td>不动</td>
-</tr>
-</tbody></table>
-<p><span class="sy-block sy-block-error">三种带上传的模式都有缓存，只是缓存表不同：PicGo 用 ​<code>picgoCache</code>​，博客园用 ​<code>assetCache</code>。</span></p>
-<h2 id="三个会让你「以为要重传」的例外"><a href="#三个会让你「以为要重传」的例外" class="headerlink" title="三个会让你「以为要重传」的例外"></a>三个会让你「以为要重传」的例外</h2><ol>
-<li><strong>手动点了「清空图片缓存」</strong> ：<span data-type="text" class="sy-bg-12">缓存清空后，下次发布就会被当作从未上传过，图床（博客园）</span>里会多出一份重复图片，<span data-type="text" class="sy-bg-9">已发布文章里的链接不受影响。弹窗里那句确认文案说的就是这个。</span></li>
-<li><strong>在思源里给图片换了名</strong>（重命名或换了一张同位置的新图，路径变了）：<mark>换名等于换 key，会重新上传，旧图留在图床成为孤儿</mark>。这是「路径当 key」的代价；换内容不换名反而更隐蔽，会继续用旧地址，博客上显示的还是旧图。</li>
-<li><strong>换图床</strong>（PicGo 里从 SM.MS 换成阿里云或 GitHub）：<span data-type="text" class="sy-bg-13">缓存里存的是旧图床 URL，不会自动迁移，得清缓存才会重传到新图床。</span></li>
-</ol>
-<h2 id="顺手发现一个不一致，要不要修"><a href="#顺手发现一个不一致，要不要修" class="headerlink" title="顺手发现一个不一致，要不要修"></a>顺手发现一个不一致，要不要修</h2><p>设置里的「清空图片缓存」按钮（​<code>_wirePaneData</code>​，7402 行）只清 ​<code>assetCache</code>：</p>
-<figure class="highlight js"><table><tr><td class="code"><pre><code class="hljs js"><span class="hljs-variable language_">this</span>.<span class="hljs-property">data</span>.<span class="hljs-property">assetCache</span> = &#123;&#125;;<br></code></pre></td></tr></table></figure>
-
-<p><code>picgoCache</code>​ 没有任何清理入口，只能手动去改 ​<code>settings</code> 这个 JSON 文件。也就是说，走 Hexo 加 PicGo 的用户，遇到上面第 2、3 种情况时，在界面上根本清不掉缓存。README 里那句「清空图片缓存」写得像通用开关，实际只对博客园生效。</p>
-<p>建议的改法很小：按钮里两行都清，确认文案按当前 ​<code>hexoImageMode</code>​ 说对应的话；或者在「数据管理」里拆成两个条目（博客园图床缓存和 PicGo 图床缓存），各自显示条数。你倾向哪种？定了我就改 ​<code>index.js</code>​，​<code>index.css</code> 不用动。</p>
-]]></content>
-      <categories>
-        <category>思源笔记</category>
-      </categories>
-      <tags>
-        <tag>插件</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>2026-11-12-碎碎念</title>
     <url>/posts/2eec.html</url>
     <content><![CDATA[<p>今天是本周上班的最后一天 ，然后最近做什么事情都提不起很大的兴趣 ，算了 ，想到什么就说什么吧</p>
@@ -165,21 +184,6 @@
 <p>还有最最最重要的就是以后没什么事情的话晚上就基本不吃饭或者吃一点点了 ，可能是因为健身的缘故 ，晚上吃饱或者稍微有一点饱的话就会令我很不舒服 ，我也说不清楚这是为什么</p>
 <p>最后就是想要对自己说的话：<span data-type="text" class="sy-bg-7">念旧的人 ，总是活得像个拾荒者</span></p>
 <p>‍</p>
-]]></content>
-      <categories>
-        <category>闲聊杂谈</category>
-      </categories>
-      <tags>
-        <tag>轻语</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>近况叙事01</title>
-    <url>/posts/7d8a.html</url>
-    <content><![CDATA[<blockquote>
-<p>先开个题 ，等周末有时间了再去写</p>
-</blockquote>
-<p>突然发现引述块好像也是需要改下样式的</p>
 ]]></content>
       <categories>
         <category>闲聊杂谈</category>
@@ -212,6 +216,21 @@
 
 <div class="note green icon-padding modern"><i class="note-icon fab fa-internet-explorer"></i><p>前端最讨厌的浏览器</p>
 </div>
+]]></content>
+      <categories>
+        <category>闲聊杂谈</category>
+      </categories>
+      <tags>
+        <tag>轻语</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>近况叙事01</title>
+    <url>/posts/7d8a.html</url>
+    <content><![CDATA[<blockquote>
+<p>先开个题 ，等周末有时间了再去写</p>
+</blockquote>
+<p>突然发现引述块好像也是需要改下样式的</p>
 ]]></content>
       <categories>
         <category>闲聊杂谈</category>
@@ -378,107 +397,6 @@
       </tags>
   </entry>
   <entry>
-    <title>2026-11-11博客更新日志</title>
-    <url>/posts/5e7b.html</url>
-    <content><![CDATA[<p>博客的大致方向基本是差不多了现在就还剩一些小问题需要给优化下 ，今天是准备将对象的一些细节方面的给优化下</p>
-<div class='checkbox green checked'><input type="checkbox" checked="checked"/><p>标签页样式</p></div>
-
-<div class='checkbox green checked'><input type="checkbox" checked="checked"/><p>侧边栏标签样式</p></div>
-
-<hr>
-<p>我在使用任务相关的外挂标签的时候发现最新版的<mark class="hl-label green">butterfly</mark>主题已经将其给移除了 ，通过AI辅助没有直接引入全部的外挂标签只是引入对应的checkbox相关的，如图</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261111091033976-600008992.png" alt="image"></p>
-<p>接下来就开始实现标签页样式了</p>
-<p>标签页样式差不多了 ，后续的分类页样式直接可以复用标签样式的来 ，追求简洁美观</p>
-<p>后面就是侧边栏的网站信息那里了 ，需要移除​<code>本站访客数</code>​ 和 ​<code>本站总浏览量</code>这个我目前并不需要 ，也可以隐藏下 ，到这里侧边栏主要就优化的差不多了</p>
-<p>标签和分类页也整的差不多了 ，为了保持统一 ，标签页和分类页采用一致的结构和页面</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261111101102512-1361320060.png" alt="image"></p>
-<p>发现还有个小细节需要优化下就是鼠标移动上去时 ，如图数量是应该需要优化下的</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261111101103075-148487789.png" alt="image"></p>
-<p>如图 ，修复完毕 ，今日份修改完工</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261111101103407-977952637.png" alt="image"></p>
-<p>最后优化了下首页 banner , 现在访问速度更高了</p>
-<hr>
-<p>优化了下其他页面 ，目前用起来就很舒服了 ，接下来就是打通思源笔记样式同步到博客中的样式了 ，现在用起来很满意</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261111204350213-597126552.png" alt="image"></p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261111204353313-1153274322.png" alt="image"></p>
-]]></content>
-      <categories>
-        <category>博客日志</category>
-      </categories>
-      <tags>
-        <tag>随记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>2026-11-12博客更新日志</title>
-    <url>/posts/1a3f.html</url>
-    <content><![CDATA[<p>今天突发奇想 ，想要去进行美化下文章中其他的样式</p>
-<p>比如下划线 ，在做了美化之后的效果如图所示 ，并适配了下其主题色 ，看着效果还蛮不错的</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261112074115487-862151061.png" alt="image"></p>
-<hr>
-<p>今天是想着看看能否打通 <mark>思源笔记样式同步到Hexo</mark>上面 ，这样子的话就很舒服了整个流程 ，目前还是在探索阶段</p>
-<ol>
-<li>我发现hexo 是没有适配​<code>标记</code>的 ，等下需要去进行适配下</li>
-</ol>
-<p>现在已经是打通了思源笔记样式同步到hexo上去 ，目前用起来很舒服了</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261112103808168-270665343.png" alt="2353170d9b743f18e5debe3ee58605f6"></p>
-<p><mark>标记</mark>样式也已经生效了 ，就是​<code>==标记==</code>这种语法</p>
-<p>接下来就是Hexo加粗样式的美化了</p>
-<p>加粗样式也好了 ，后续的一个更新的话等使用过程中再慢慢发现吧</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261112103808799-738874319.png" alt="image"></p>
-<p>总觉的不太好看，于是给改成了如图这个颜色 ，看着还是比较满意的</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261112123410741-623172728.png" alt="image"></p>
-<hr>
-<p>看到大佬的<a href="https://blog.june-pj.cn/posts/8a0c5a62/#%E6%95%88%E6%9E%9C">Butterfly美化总结</a>的教程 ，<span data-type="text" class="sy-bg-12">准备继续再做一下站点title</span></p>
-<p>新增了404界面 ，太炫酷了 ，感谢<a href="https://blog.june-pj.cn/">June大佬</a>的教程</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261112112706656-392935644.png" alt="image"></p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261112112708121-540663805.png" alt="image"></p>
-]]></content>
-      <categories>
-        <category>博客日志</category>
-      </categories>
-      <tags>
-        <tag>随记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>2026-11-15博客更新日志</title>
-    <url>/posts/6e8a.html</url>
-    <content><![CDATA[<p>刚好今天没什么事情 ，昨天是重新做了个新的页面 ，但是总觉得不太好 ，甚至还有一点鸡肋的 ，就决定给移除掉了 ，更应该是关注博客自身的</p>
-<p>今天几个优化目标：</p>
-<ul>
-<li><input checked="" disabled="" type="checkbox"> 任务框样式的美化</li>
-<li><input disabled="" type="checkbox"> 轻舟插件新增视图 | 以及轻语视图处理图片粘贴和位置的一个调整</li>
-<li><input checked="" disabled="" type="checkbox"> 优化思源 -&gt; hexo 格式的一个优化</li>
-</ul>
-<p>今天主要是针对插件处理的 ，准备先做下看看效果如何</p>
-]]></content>
-      <categories>
-        <category>博客日志</category>
-      </categories>
-      <tags>
-        <tag>日志</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>敬我 , 敬人生 , 敬短暂而炽热的夏天</title>
-    <url>/posts/c433.html</url>
-    <content><![CDATA[<p>世界越来越美了</p>
-<p>我独自一人 ，却很自在</p>
-<p>我别无所求 ，只想被阳光晒透</p>
-<p>我渴望程序 ，准备好死去 ，准备好重生</p>
-<p>赫尔曼·黑塞《克林索尔的最后夏天》</p>
-<p>‍</p>
-]]></content>
-      <categories>
-        <category>月影墨书</category>
-      </categories>
-      <tags>
-        <tag>摘抄</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Lumina日志</title>
     <url>/posts/286c.html</url>
     <content><![CDATA[<div class="timeline orange"><div class='timeline-item headline'>
@@ -580,6 +498,88 @@
       </tags>
   </entry>
   <entry>
+    <title>敬我 , 敬人生 , 敬短暂而炽热的夏天</title>
+    <url>/posts/c433.html</url>
+    <content><![CDATA[<p>世界越来越美了</p>
+<p>我独自一人 ，却很自在</p>
+<p>我别无所求 ，只想被阳光晒透</p>
+<p>我渴望程序 ，准备好死去 ，准备好重生</p>
+<p>赫尔曼·黑塞《克林索尔的最后夏天》</p>
+<p>‍</p>
+]]></content>
+      <categories>
+        <category>月影墨书</category>
+      </categories>
+      <tags>
+        <tag>摘抄</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>轻舟-后续更新内容时第一次上传的图片是否还需要再继续上传疑惑</title>
+    <url>/posts/200b.html</url>
+    <content><![CDATA[<p><strong>结论：不需要重传。</strong>  <span data-type="text" class="sy-bg-4">第二次发布（更新）时，插件会按「资源路径」查缓存，已经传过的图直接复用原来的图床地址，一个网络请求都不发；只有这一次新增的图片才真正交给 PicGo。</span></p>
+<h2 id="代码里的依据"><a href="#代码里的依据" class="headerlink" title="代码里的依据"></a>代码里的依据</h2><p>Hexo 发布链路在 ​<code>index.js</code>​ 的 ​<code>uploadDocImagesToPicGo()</code>（2235 行）：</p>
+<figure class="highlight js"><table><tr><td class="code"><pre><code class="hljs js"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> url <span class="hljs-keyword">of</span> pending) &#123;<br>  <span class="hljs-keyword">const</span> assetPath = <span class="hljs-title function_">toAssetPath</span>(url);<br>  <span class="hljs-keyword">if</span> (cache[assetPath]) &#123;          <span class="hljs-comment">// ← 命中缓存</span><br>    cached++;<br>    urlMap.<span class="hljs-title function_">set</span>(url, cache[assetPath]);<br>    <span class="hljs-keyword">continue</span>;                      <span class="hljs-comment">// ← 直接跳过，不发请求</span><br>  &#125;<br>  ...stageAssetToTemp → <span class="hljs-title class_">PicGo</span> 上传 → cache[assetPath] = remote<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>有三个关键点：</p>
+<ul>
+<li><strong>缓存键是归一化后的资源路径</strong>，比如 ​<code>/assets/image-20250101120000-abc.png</code>​，不是文档 ID，也不是 URL 原文。​<code>toAssetPath()</code>​ 会把 ​<code>assets/x.png</code>​、​<code>/assets/x.png</code>​、​<code>http://127.0.0.1:6806/assets/x.png</code> 这三种写法都归一成同一个 key，所以就算你在思源里换了一种引用写法，也能命中同一条缓存。</li>
+<li><strong>缓存持久化在磁盘上</strong>：​<code>&lt;工作空间&gt;/data/storage/petal/QingZhou/settings</code>​ 的 ​<code>picgoCache</code> 字段。插件重载、思源重启、换设备登录同一个工作空间，缓存都还在。</li>
+<li><strong>重新发布其实只是覆盖同一个 .md 文件</strong>：​<code>hexoMappings</code>​ 记着 file 路径，​<code>mine === true</code>​ 时不弹确认直接 ​<code>writeTextFileSync</code> 覆盖。文章里旧图的链接还是上次那批图床 URL。</li>
+</ul>
+<h2 id="怎么自己确认"><a href="#怎么自己确认" class="headerlink" title="怎么自己确认"></a>怎么自己确认</h2><p>每次发布，弹窗底部的日志都会打一行：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">图片处理完成:新上传 0,复用缓存 7,失败 0<br></code></pre></td></tr></table></figure>
+
+<p>「新上传 0」就是你要的结果。第一次发布是「新上传 7，复用缓存 0」，之后只要不改图，就一直是前者。</p>
+<h2 id="四种模式的差异，顺便理一下"><a href="#四种模式的差异，顺便理一下" class="headerlink" title="四种模式的差异，顺便理一下"></a>四种模式的差异，顺便理一下</h2><table>
+<thead>
+<tr>
+<th>图片处理方式</th>
+<th>第一次</th>
+<th>重新发布</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上传到图床（PicGo）</td>
+<td>上传</td>
+<td>查 ​<code>picgoCache</code>，命中即跳过</td>
+</tr>
+<tr>
+<td>复制到博客仓库</td>
+<td>写进仓库</td>
+<td><code>fs.existsSync</code>​ 有就直接跳过（​<code>copyDocImagesToRepo</code>，2146 行）</td>
+</tr>
+<tr>
+<td>上传到博客园图床</td>
+<td>上传</td>
+<td>查 ​<code>assetCache</code>，命中即跳过</td>
+</tr>
+<tr>
+<td>保持原样</td>
+<td>不动</td>
+<td>不动</td>
+</tr>
+</tbody></table>
+<p><span class="sy-block sy-block-error">三种带上传的模式都有缓存，只是缓存表不同：PicGo 用 ​<code>picgoCache</code>​，博客园用 ​<code>assetCache</code>。</span></p>
+<h2 id="三个会让你「以为要重传」的例外"><a href="#三个会让你「以为要重传」的例外" class="headerlink" title="三个会让你「以为要重传」的例外"></a>三个会让你「以为要重传」的例外</h2><ol>
+<li><strong>手动点了「清空图片缓存」</strong> ：<span data-type="text" class="sy-bg-12">缓存清空后，下次发布就会被当作从未上传过，图床（博客园）</span>里会多出一份重复图片，<span data-type="text" class="sy-bg-9">已发布文章里的链接不受影响。弹窗里那句确认文案说的就是这个。</span></li>
+<li><strong>在思源里给图片换了名</strong>（重命名或换了一张同位置的新图，路径变了）：<mark>换名等于换 key，会重新上传，旧图留在图床成为孤儿</mark>。这是「路径当 key」的代价；换内容不换名反而更隐蔽，会继续用旧地址，博客上显示的还是旧图。</li>
+<li><strong>换图床</strong>（PicGo 里从 SM.MS 换成阿里云或 GitHub）：<span data-type="text" class="sy-bg-13">缓存里存的是旧图床 URL，不会自动迁移，得清缓存才会重传到新图床。</span></li>
+</ol>
+<h2 id="顺手发现一个不一致，要不要修"><a href="#顺手发现一个不一致，要不要修" class="headerlink" title="顺手发现一个不一致，要不要修"></a>顺手发现一个不一致，要不要修</h2><p>设置里的「清空图片缓存」按钮（​<code>_wirePaneData</code>​，7402 行）只清 ​<code>assetCache</code>：</p>
+<figure class="highlight js"><table><tr><td class="code"><pre><code class="hljs js"><span class="hljs-variable language_">this</span>.<span class="hljs-property">data</span>.<span class="hljs-property">assetCache</span> = &#123;&#125;;<br></code></pre></td></tr></table></figure>
+
+<p><code>picgoCache</code>​ 没有任何清理入口，只能手动去改 ​<code>settings</code> 这个 JSON 文件。也就是说，走 Hexo 加 PicGo 的用户，遇到上面第 2、3 种情况时，在界面上根本清不掉缓存。README 里那句「清空图片缓存」写得像通用开关，实际只对博客园生效。</p>
+<p>建议的改法很小：按钮里两行都清，确认文案按当前 ​<code>hexoImageMode</code>​ 说对应的话；或者在「数据管理」里拆成两个条目（博客园图床缓存和 PicGo 图床缓存），各自显示条数。你倾向哪种？定了我就改 ​<code>index.js</code>​，​<code>index.css</code> 不用动。</p>
+]]></content>
+      <categories>
+        <category>思源笔记</category>
+      </categories>
+      <tags>
+        <tag>插件</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>博客重构随记</title>
     <url>/posts/56b9.html</url>
     <content><![CDATA[<p>博客之初当时是因为兴趣 ，看到别人的博客非常的好看 ，于是自己也加入到了魔改博客的队伍中去 ，一点点的跟着教程慢慢去搭建的 ，到后面自己接触AI之后开始让AI慢慢的去进行修改自己的博客 ，同时也构造出了好多有意思的页面</p>
@@ -610,28 +610,6 @@
 <p>这极大的违背了我的一个初衷 ，当然我不会删掉这篇笔记 ，也是用来警示我自己吧 ，希望我以后发文的话是我自己看过并修改的 ，而不是看都不看就往上面发了</p>
 <p>后面就是继续学习了 ，刚好也到了周末了 ，准备复习下本周的学习记录</p>
 <p>还有就是我准备重建一个看板相关的外挂标签 ，看看今天有没有时间给做出来吧</p>
-]]></content>
-      <categories>
-        <category>闲聊杂谈</category>
-      </categories>
-      <tags>
-        <tag>随记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>更换文章字体记录</title>
-    <url>/posts/210a.html</url>
-    <content><![CDATA[<p>今天在逛魔改文章的时候 ，偶然发现 <a href="https://blog.june-pj.cn/">june佬的博客</a> 中有提到可以更换博客字体 ，文章：<a href="https://blog.june-pj.cn/posts/8a0c5a62/">Butterfly美化总结</a> ，然后来了兴趣更换下自己的博客字体看看样式 ，下面这些都是测试得来的 ，准备更换成动态的 ，不同的字体显示的效果不同 ，同时将字体进行一个压缩即可</p>
-<p>通过测试最后决定当切换字体后 ，字体大小改为：16.5px , 描边为：0.15</p>
-<p>也就是：</p>
-<figure class="highlight js"><table><tr><td class="code"><pre><code class="hljs js"><span class="hljs-attr">size</span>: <span class="hljs-string">&#x27;16.5px&#x27;</span>,<br><span class="hljs-attr">stroke</span>: <span class="hljs-string">&#x27;0.15px&#x27;</span>,<br></code></pre></td></tr></table></figure>
-
-<hr>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104408633-373689217.png" alt="image"></p>
-<hr>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104409397-1846506855.png" alt="image"></p>
-<hr>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104410018-1196326389.png" alt="image"></p>
 ]]></content>
       <categories>
         <category>闲聊杂谈</category>
@@ -775,6 +753,28 @@
 ]]></content>
       <categories>
         <category>博客日志</category>
+      </categories>
+      <tags>
+        <tag>随记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>更换文章字体记录</title>
+    <url>/posts/210a.html</url>
+    <content><![CDATA[<p>今天在逛魔改文章的时候 ，偶然发现 <a href="https://blog.june-pj.cn/">june佬的博客</a> 中有提到可以更换博客字体 ，文章：<a href="https://blog.june-pj.cn/posts/8a0c5a62/">Butterfly美化总结</a> ，然后来了兴趣更换下自己的博客字体看看样式 ，下面这些都是测试得来的 ，准备更换成动态的 ，不同的字体显示的效果不同 ，同时将字体进行一个压缩即可</p>
+<p>通过测试最后决定当切换字体后 ，字体大小改为：16.5px , 描边为：0.15</p>
+<p>也就是：</p>
+<figure class="highlight js"><table><tr><td class="code"><pre><code class="hljs js"><span class="hljs-attr">size</span>: <span class="hljs-string">&#x27;16.5px&#x27;</span>,<br><span class="hljs-attr">stroke</span>: <span class="hljs-string">&#x27;0.15px&#x27;</span>,<br></code></pre></td></tr></table></figure>
+
+<hr>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104408633-373689217.png" alt="image"></p>
+<hr>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104409397-1846506855.png" alt="image"></p>
+<hr>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104410018-1196326389.png" alt="image"></p>
+]]></content>
+      <categories>
+        <category>闲聊杂谈</category>
       </categories>
       <tags>
         <tag>随记</tag>
@@ -3158,6 +3158,229 @@
       </tags>
   </entry>
   <entry>
+    <title>MainViewModel 像一个抽屉柜：WPF 多页签如何组织各自的 ViewModel</title>
+    <url>/posts/3415.html</url>
+    <content><![CDATA[<p>这个写法可以理解成一句话：</p>
+<blockquote>
+<p><code>MainWindow</code> 只负责拿一个“总数据源”，这个总数据源就是 <code>MainViewModel</code>；<code>MainViewModel</code> 里面再装着各个页面的小 ViewModel。</p>
+</blockquote>
+<p><strong>1. <code>this.DataContext = new MainViewModel();</code> 做了什么</strong></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainWindow</span>()</span><br>&#123;<br>    InitializeComponent();<br>    <span class="hljs-keyword">this</span>.DataContext = <span class="hljs-keyword">new</span> MainViewModel();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>可以拆成两步看：</p>
+<ol>
+<li><code>new MainViewModel()</code>：创建 <code>MainViewModel</code> 对象，并立刻执行它的构造函数。</li>
+<li><code>this.DataContext = ...</code>：把这个对象交给当前窗口，作为窗口的绑定起点。</li>
+</ol>
+<p><code>DataContext</code> 可以理解成“界面去哪里找属性”。</p>
+<p>设置以后，窗口里的：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml">Text=&quot;&#123;Binding Preparation&#125;&quot;<br></code></pre></td></tr></table></figure>
+
+<p>就会去 <code>MainViewModel</code> 里找 <code>Preparation</code> 属性。</p>
+<p><code>this</code> 就是当前这个 <code>MainWindow</code>，写不写都一样。</p>
+<p><strong>2. <code>MainViewModel</code> 像一个抽屉柜</strong></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MainViewModel</span> : <span class="hljs-title">ViewModelBase</span><br>&#123;<br>    <span class="hljs-keyword">public</span> PreparationViewModel Preparation &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br>    <span class="hljs-keyword">public</span> BaseClassesViewModel BaseClasses &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br>    <span class="hljs-keyword">public</span> CommandViewModel CommandDemo &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br>    <span class="hljs-keyword">public</span> MessengerPageViewModel Messenger &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainViewModel</span>()</span><br>    &#123;<br>        Preparation = <span class="hljs-keyword">new</span> PreparationViewModel();<br>        BaseClasses = <span class="hljs-keyword">new</span> BaseClassesViewModel();<br>        CommandDemo = <span class="hljs-keyword">new</span> CommandViewModel();<br>        Messenger = <span class="hljs-keyword">new</span> MessengerPageViewModel();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>可以这样理解：</p>
+<ul>
+<li><code>MainViewModel</code> 是柜子。</li>
+<li><code>Preparation</code>、<code>BaseClasses</code>、<code>CommandDemo</code>、<code>Messenger</code> 是四个抽屉。</li>
+<li>每个抽屉里放一个页面自己的 ViewModel。</li>
+<li>窗口只认柜子，具体页签再打开对应的抽屉。</li>
+</ul>
+<p>程序启动时，<code>new MainViewModel()</code> 会执行构造函数，四个页面 ViewModel 就都创建好了。</p>
+<p><strong>3. 页签是怎么拿到自己的 ViewModel 的</strong></p>
+<p>比如第 1 个页签：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">TabItem</span> <span class="hljs-attr">Header</span>=<span class="hljs-string">&quot;1 框架准备&quot;</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">Grid</span> <span class="hljs-attr">DataContext</span>=<span class="hljs-string">&quot;&#123;Binding Preparation&#125;&quot;</span>&gt;</span><br>        ...<br>    <span class="hljs-tag">&lt;/<span class="hljs-name">Grid</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">TabItem</span>&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>执行顺序是：</p>
+<ol>
+<li>窗口的 <code>DataContext</code> 是 <code>MainViewModel</code>。</li>
+<li><code>&#123;Binding Preparation&#125;</code> 找到 <code>MainViewModel.Preparation</code>。</li>
+<li>这个 <code>Grid</code> 的 <code>DataContext</code> 就变成了 <code>PreparationViewModel</code>。</li>
+<li><code>Grid</code> 里面再写 <code>&#123;Binding 某个属性&#125;</code>，找的就是 <code>PreparationViewModel</code> 里的属性。</li>
+</ol>
+<p>所以每个页签都可以有自己的小世界，但它们都挂在同一个 <code>MainViewModel</code> 下面。</p>
+<p><strong>4. 为什么属性写 <code>&#123; get; private set; &#125;</code></strong> </p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> PreparationViewModel Preparation &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li><code>get</code>：XAML 可以读取这个属性。</li>
+<li><code>private set</code>：只有 <code>MainViewModel</code> 自己能在构造函数里赋值，外面不能随便替换。</li>
+<li>这些属性只在构造函数里赋值一次，之后不再变化，所以不需要 <code>Set(...)</code> 通知。</li>
+</ul>
+<p>如果以后你要在运行过程中替换某个页面 ViewModel，才需要给它加属性通知。</p>
+<p><strong>5. 为什么不直接 <code>new PreparationViewModel()</code></strong> </p>
+<p>如果窗口只有一个页面，直接写：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">DataContext = <span class="hljs-keyword">new</span> PreparationViewModel();<br></code></pre></td></tr></table></figure>
+
+<p>也能用。</p>
+<p>但窗口有多个页签时，写一个 <code>MainViewModel</code> 来组合它们更清楚。否则窗口只能认一个页面，其他页签就没有统一入口了。</p>
+<p><strong>6. 一个小提醒</strong></p>
+<p>你贴的代码里：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> BaseClassesViewMode BaseClasses &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
+
+<p>这里 <code>BaseClassesViewMode</code> 少了一个 <code>l</code>。如果类名是 <code>BaseClassesViewModel</code>，这里要写成一样的名字，否则会报“找不到类型”。</p>
+<p>这部分已经补进笔记第 2 章的 <code>6.1</code> 到 <code>6.3</code>：</p>
+<p><code>C:\Users\North\Desktop\WPFStudy\MvvmLight入门学习笔记.md:295</code></p>
+<p>笔记已重新生成，示例项目仍然是 0 个错误、0 个警告，自测 9 项全部通过。</p>
+]]></content>
+      <categories>
+        <category>WPF</category>
+      </categories>
+      <tags>
+        <tag>MVVM</tag>
+        <tag>MVVMLight</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>ViewModel 属性设计：为什么字段要藏起来，setter 要私有化</title>
+    <url>/posts/c4b5.html</url>
+    <content><![CDATA[<p>起因：今天在学习<code>MVVMLigth</code>的时候碰到一个自己不懂的知识点就是这个这个代码</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">   <span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">PreparationViewModel</span> : <span class="hljs-title">ViewModelBase</span><br>   &#123;<br>	<span class="hljs-keyword">private</span> <span class="hljs-built_in">string</span> _environmentStatus = <span class="hljs-string">&quot;等待检查&quot;</span>;<br><br>	<span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> EnvironmentStatus<br>       &#123;<br>		<span class="hljs-keyword">get</span> &#123; <span class="hljs-keyword">return</span> _environmentStatus; &#125;<br>		<span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span> &#123;<br>               Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-keyword">nameof</span>(EnvironmentStatus));<br>           &#125;<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>中的 <code>set</code>为什么要这样子写</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span> &#123;<br>	Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-keyword">nameof</span>(EnvironmentStatus));<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>我还挺疑惑的</p>
+<p>还有这个如图 ，这个是属性变化通知的 ，因为这个是<code>ObservableObject</code>类型的</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261115221118713-1782990007.png" alt="image"></p>
+<hr>
+<p>通过查阅发现 ，这段代码的核心目的只有一句话：</p>
+<blockquote>
+<p><strong>把“真正存值的字段”藏起来，只允许 ViewModel 自己修改；一旦修改，就通过 <code>Set(...)</code> 通知界面刷新。</strong></p>
+</blockquote>
+<p>先记住这个分工：</p>
+<table>
+<thead>
+<tr>
+<th>代码</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_environmentStatus</code></td>
+<td>真正存字符串的字段</td>
+</tr>
+<tr>
+<td><code>EnvironmentStatus</code></td>
+<td>给界面绑定的公开属性</td>
+</tr>
+<tr>
+<td><code>get</code></td>
+<td>界面读取属性时执行</td>
+</tr>
+<tr>
+<td><code>private set</code></td>
+<td>只允许<code>PreparationViewModel</code>内部修改</td>
+</tr>
+<tr>
+<td><code>Set(...)</code></td>
+<td>比较新旧值、赋值、发出属性变化通知</td>
+</tr>
+<tr>
+<td><code>ref</code></td>
+<td>让<code>Set</code>能直接修改<code>_environmentStatus</code>字段</td>
+</tr>
+<tr>
+<td><code>nameof(EnvironmentStatus)</code></td>
+<td>告诉界面“变化的是 EnvironmentStatus 这个属性”</td>
+</tr>
+</tbody></table>
+<h2 id="1-为什么不直接写自动属性"><a href="#1-为什么不直接写自动属性" class="headerlink" title="1. 为什么不直接写自动属性"></a>1. 为什么不直接写自动属性</h2><p>你可能会想，为什么不写成这样：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> EnvironmentStatus &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
+
+<p>这样写确实简单，但是有一个致命问题：</p>
+<p><strong>界面不知道这个属性变了。</strong></p>
+<p>WPF 的数据绑定不是一直盯着属性看。它第一次读取 <code>EnvironmentStatus</code> 后，就会等属性发出“我变了”的通知。<span data-type="text" class="sy-c-3">没有通知，界面就继续显示旧值。</span></p>
+<p>所以这里不能使用普通自动属性，必须自己写 setter，在 setter 里发出通知。</p>
+<h2 id="2-private-set-是什么意思"><a href="#2-private-set-是什么意思" class="headerlink" title="2. private set 是什么意思"></a>2. private set 是什么意思</h2><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> EnvironmentStatus<br>&#123;<br>    <span class="hljs-keyword">get</span> &#123; <span class="hljs-keyword">return</span> _environmentStatus; &#125;<br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span><br>    &#123;<br>        Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-keyword">nameof</span>(EnvironmentStatus));<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这里的 <code>public</code> 修饰的是整个属性，所以外部可以读：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">var</span> text = viewModel.EnvironmentStatus;<br></code></pre></td></tr></table></figure>
+
+<p>但是 <code>set</code> 前面加了 <code>private</code>，意思是：只能通过内部去进行一个修改了</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">viewModel.EnvironmentStatus = <span class="hljs-string">&quot;新值&quot;</span>;  <span class="hljs-comment">// 外部不能这样写</span><br></code></pre></td></tr></table></figure>
+
+<p>只有 <code>PreparationViewModel</code> 自己内部可以写：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">CheckEnvironment</span>()</span><br>&#123;<br>    EnvironmentStatus = <span class="hljs-string">&quot;环境检查完成&quot;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这样设计的原因是：</p>
+<ul>
+<li><mark>界面只负责显示状态。</mark></li>
+<li>状态应该由 ViewModel 根据业务逻辑修改。</li>
+<li><span data-type="text" class="sy-c-1">不让 View 随随便便改 ViewModel 的数据。</span></li>
+</ul>
+<p>这不是语法上的“必须”，而是一种责任划分。你这个属性目前只用于显示，所以 <code>private set</code> 很合适。</p>
+<h2 id="3-Set-…-到底做了什么"><a href="#3-Set-…-到底做了什么" class="headerlink" title="3. Set(…) 到底做了什么"></a>3. Set(…) 到底做了什么</h2><p><code>Set</code> 是 <code>ViewModelBase</code> 提供的辅助方法。你可以把它理解成下面这段代码的简写：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (_environmentStatus == <span class="hljs-keyword">value</span>) <span class="hljs-comment">// 旧的值和新的值是否相同 ，不相同就更新</span><br>    &#123;<br>        <span class="hljs-keyword">return</span>;<br>    &#125;<br><br>    _environmentStatus = <span class="hljs-keyword">value</span>;<br><br>    PropertyChanged?.Invoke(<br>        <span class="hljs-keyword">this</span>,<br>        <span class="hljs-keyword">new</span> PropertyChangedEventArgs(<span class="hljs-keyword">nameof</span>(EnvironmentStatus)));<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>它做了三件事：</p>
+<ol>
+<li>比较旧值和新值是否相同。</li>
+<li>如果不同，把新值保存到 <code>_environmentStatus</code>。</li>
+<li>发出 <code>PropertyChanged</code> 通知，告诉界面重新读取属性。</li>
+</ol>
+<p>所以：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-keyword">nameof</span>(EnvironmentStatus));<br></code></pre></td></tr></table></figure>
+
+<p>可以理解成：这样子理解的话就会感到非常透彻了</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">请把 <span class="hljs-keyword">value</span> 存进 _environmentStatus，<br>如果值真的变了，<br>就通知界面 EnvironmentStatus 这个属性变了。<br></code></pre></td></tr></table></figure>
+
+<h2 id="4-为什么参数里要写-ref"><a href="#4-为什么参数里要写-ref" class="headerlink" title="4. 为什么参数里要写 ref"></a>4. 为什么参数里要写 ref</h2><p><code>Set</code> 要修改的是<span data-type="text" class="sy-c-3">字段本身，所以必须把字段“按引用”传进去：</span></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-keyword">nameof</span>(EnvironmentStatus));<br></code></pre></td></tr></table></figure>
+
+<p>如果没有 <code>ref</code>，<code>Set</code> 拿到的只是字段值的一个副本。它改了副本，外面的 <code>_environmentStatus</code> 还是旧值。因为是修改自身所以需要使用<code>ref</code></p>
+<p>可以把它想成：</p>
+<ul>
+<li>不加 <code>ref</code>：把一张写着值的纸交给别人，别人改纸，你的原字段没变。</li>
+<li>加 <code>ref</code>：把存放字段的抽屉钥匙交给别人，别人可以直接改抽屉里的值。</li>
+</ul>
+<h2 id="5-为什么写-nameof-EnvironmentStatus"><a href="#5-为什么写-nameof-EnvironmentStatus" class="headerlink" title="5. 为什么写 nameof(EnvironmentStatus)"></a>5. 为什么写 nameof(EnvironmentStatus)</h2><p><u>界面需要知道“到底是哪一个属性变了”。这里传的是属性名：</u></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">nameof</span>(EnvironmentStatus)<br></code></pre></td></tr></table></figure>
+
+<p>它等价于字符串：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">&quot;EnvironmentStatus&quot;<br></code></pre></td></tr></table></figure>
+
+<p>但是 <code>nameof</code> 更好，因为：</p>
+<ul>
+<li>属性改名时，编译器会帮你一起改。</li>
+<li>不会因为手写字符串拼错，导致界面不刷新。</li>
+<li>比直接写 <code>&quot;EnvironmentStatus&quot;</code> 更安全。</li>
+</ul>
+<p>如果这里写成：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-string">&quot;EnvironmentStauts&quot;</span>);  <span class="hljs-comment">// 拼错了</span><br></code></pre></td></tr></table></figure>
+
+<p><span data-type="text" class="sy-c-1">字段其实已经改了，但界面收到的通知是另一个不存在的属性名，所以界面可能还是不刷新。</span></p>
+<h2 id="6-运行时完整流程"><a href="#6-运行时完整流程" class="headerlink" title="6. 运行时完整流程"></a>6. 运行时完整流程</h2><p>假设界面绑定了：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">TextBlock</span> <span class="hljs-attr">Text</span>=<span class="hljs-string">&quot;&#123;Binding EnvironmentStatus&#125;&quot;</span> /&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>点击按钮后，ViewModel 执行：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">EnvironmentStatus = &quot;环境检查完成&quot;;<br></code></pre></td></tr></table></figure>
+
+<p>整个过程是：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">界面第一次读取 get<br>    ↓<br>显示“等待检查”<br>    ↓<br>命令调用 CheckEnvironment<br>    ↓<br>EnvironmentStatus = &quot;环境检查完成&quot;<br>    ↓<br>进入 private set<br>    ↓<br>Set 比较新旧值<br>    ↓<br>更新 _environmentStatus<br>    ↓<br>发出 PropertyChanged 通知<br>    ↓<br>WPF 重新读取 get<br>    ↓<br>界面显示“环境检查完成”<br></code></pre></td></tr></table></figure>
+
+<h2 id="7-你可以这样记"><a href="#7-你可以这样记" class="headerlink" title="7. 你可以这样记"></a>7. 你可以这样记</h2><p>以后写这种 <strong>“会变化并且要显示到界面”</strong> 的属性，可以套这个固定思路：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">private string _字段;<br><br>public string 属性名<br>&#123;<br>    get &#123; return _字段; &#125;<br>    private set<br>    &#123;<br>        Set(ref _字段, value, nameof(属性名));<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>先问自己三个问题：</p>
+<ol>
+<li>这个值会不会变化？</li>
+<li>变化后界面要不要刷新？</li>
+<li>这个值应该由谁修改？</li>
+</ol>
+<p>如果“会变化、要刷新、只由 ViewModel 修改”，那这个写法就是合适的。</p>
+<p>所以这段代码不是故意写得复杂，而是在同时解决三件事：<strong>保存值、限制修改权限、通知界面刷新</strong>。</p>
+]]></content>
+      <categories>
+        <category>WPF</category>
+      </categories>
+      <tags>
+        <tag>MVVMLight</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>MvvmLight学习记录-001</title>
     <url>/posts/cfcd.html</url>
     <content><![CDATA[<p>这份笔记只做一件事：用最小的例子，把六个概念一个一个跑起来。</p>
@@ -4200,229 +4423,6 @@
       </categories>
       <tags>
         <tag>MVVM</tag>
-        <tag>MVVMLight</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MainViewModel 像一个抽屉柜：WPF 多页签如何组织各自的 ViewModel</title>
-    <url>/posts/3415.html</url>
-    <content><![CDATA[<p>这个写法可以理解成一句话：</p>
-<blockquote>
-<p><code>MainWindow</code> 只负责拿一个“总数据源”，这个总数据源就是 <code>MainViewModel</code>；<code>MainViewModel</code> 里面再装着各个页面的小 ViewModel。</p>
-</blockquote>
-<p><strong>1. <code>this.DataContext = new MainViewModel();</code> 做了什么</strong></p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainWindow</span>()</span><br>&#123;<br>    InitializeComponent();<br>    <span class="hljs-keyword">this</span>.DataContext = <span class="hljs-keyword">new</span> MainViewModel();<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>可以拆成两步看：</p>
-<ol>
-<li><code>new MainViewModel()</code>：创建 <code>MainViewModel</code> 对象，并立刻执行它的构造函数。</li>
-<li><code>this.DataContext = ...</code>：把这个对象交给当前窗口，作为窗口的绑定起点。</li>
-</ol>
-<p><code>DataContext</code> 可以理解成“界面去哪里找属性”。</p>
-<p>设置以后，窗口里的：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml">Text=&quot;&#123;Binding Preparation&#125;&quot;<br></code></pre></td></tr></table></figure>
-
-<p>就会去 <code>MainViewModel</code> 里找 <code>Preparation</code> 属性。</p>
-<p><code>this</code> 就是当前这个 <code>MainWindow</code>，写不写都一样。</p>
-<p><strong>2. <code>MainViewModel</code> 像一个抽屉柜</strong></p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MainViewModel</span> : <span class="hljs-title">ViewModelBase</span><br>&#123;<br>    <span class="hljs-keyword">public</span> PreparationViewModel Preparation &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br>    <span class="hljs-keyword">public</span> BaseClassesViewModel BaseClasses &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br>    <span class="hljs-keyword">public</span> CommandViewModel CommandDemo &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br>    <span class="hljs-keyword">public</span> MessengerPageViewModel Messenger &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainViewModel</span>()</span><br>    &#123;<br>        Preparation = <span class="hljs-keyword">new</span> PreparationViewModel();<br>        BaseClasses = <span class="hljs-keyword">new</span> BaseClassesViewModel();<br>        CommandDemo = <span class="hljs-keyword">new</span> CommandViewModel();<br>        Messenger = <span class="hljs-keyword">new</span> MessengerPageViewModel();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>可以这样理解：</p>
-<ul>
-<li><code>MainViewModel</code> 是柜子。</li>
-<li><code>Preparation</code>、<code>BaseClasses</code>、<code>CommandDemo</code>、<code>Messenger</code> 是四个抽屉。</li>
-<li>每个抽屉里放一个页面自己的 ViewModel。</li>
-<li>窗口只认柜子，具体页签再打开对应的抽屉。</li>
-</ul>
-<p>程序启动时，<code>new MainViewModel()</code> 会执行构造函数，四个页面 ViewModel 就都创建好了。</p>
-<p><strong>3. 页签是怎么拿到自己的 ViewModel 的</strong></p>
-<p>比如第 1 个页签：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">TabItem</span> <span class="hljs-attr">Header</span>=<span class="hljs-string">&quot;1 框架准备&quot;</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">Grid</span> <span class="hljs-attr">DataContext</span>=<span class="hljs-string">&quot;&#123;Binding Preparation&#125;&quot;</span>&gt;</span><br>        ...<br>    <span class="hljs-tag">&lt;/<span class="hljs-name">Grid</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">TabItem</span>&gt;</span><br></code></pre></td></tr></table></figure>
-
-<p>执行顺序是：</p>
-<ol>
-<li>窗口的 <code>DataContext</code> 是 <code>MainViewModel</code>。</li>
-<li><code>&#123;Binding Preparation&#125;</code> 找到 <code>MainViewModel.Preparation</code>。</li>
-<li>这个 <code>Grid</code> 的 <code>DataContext</code> 就变成了 <code>PreparationViewModel</code>。</li>
-<li><code>Grid</code> 里面再写 <code>&#123;Binding 某个属性&#125;</code>，找的就是 <code>PreparationViewModel</code> 里的属性。</li>
-</ol>
-<p>所以每个页签都可以有自己的小世界，但它们都挂在同一个 <code>MainViewModel</code> 下面。</p>
-<p><strong>4. 为什么属性写 <code>&#123; get; private set; &#125;</code></strong> </p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> PreparationViewModel Preparation &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
-
-<ul>
-<li><code>get</code>：XAML 可以读取这个属性。</li>
-<li><code>private set</code>：只有 <code>MainViewModel</code> 自己能在构造函数里赋值，外面不能随便替换。</li>
-<li>这些属性只在构造函数里赋值一次，之后不再变化，所以不需要 <code>Set(...)</code> 通知。</li>
-</ul>
-<p>如果以后你要在运行过程中替换某个页面 ViewModel，才需要给它加属性通知。</p>
-<p><strong>5. 为什么不直接 <code>new PreparationViewModel()</code></strong> </p>
-<p>如果窗口只有一个页面，直接写：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">DataContext = <span class="hljs-keyword">new</span> PreparationViewModel();<br></code></pre></td></tr></table></figure>
-
-<p>也能用。</p>
-<p>但窗口有多个页签时，写一个 <code>MainViewModel</code> 来组合它们更清楚。否则窗口只能认一个页面，其他页签就没有统一入口了。</p>
-<p><strong>6. 一个小提醒</strong></p>
-<p>你贴的代码里：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> BaseClassesViewMode BaseClasses &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
-
-<p>这里 <code>BaseClassesViewMode</code> 少了一个 <code>l</code>。如果类名是 <code>BaseClassesViewModel</code>，这里要写成一样的名字，否则会报“找不到类型”。</p>
-<p>这部分已经补进笔记第 2 章的 <code>6.1</code> 到 <code>6.3</code>：</p>
-<p><code>C:\Users\North\Desktop\WPFStudy\MvvmLight入门学习笔记.md:295</code></p>
-<p>笔记已重新生成，示例项目仍然是 0 个错误、0 个警告，自测 9 项全部通过。</p>
-]]></content>
-      <categories>
-        <category>WPF</category>
-      </categories>
-      <tags>
-        <tag>MVVM</tag>
-        <tag>MVVMLight</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>ViewModel 属性设计：为什么字段要藏起来，setter 要私有化</title>
-    <url>/posts/c4b5.html</url>
-    <content><![CDATA[<p>起因：今天在学习<code>MVVMLigth</code>的时候碰到一个自己不懂的知识点就是这个这个代码</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">   <span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">PreparationViewModel</span> : <span class="hljs-title">ViewModelBase</span><br>   &#123;<br>	<span class="hljs-keyword">private</span> <span class="hljs-built_in">string</span> _environmentStatus = <span class="hljs-string">&quot;等待检查&quot;</span>;<br><br>	<span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> EnvironmentStatus<br>       &#123;<br>		<span class="hljs-keyword">get</span> &#123; <span class="hljs-keyword">return</span> _environmentStatus; &#125;<br>		<span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span> &#123;<br>               Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-keyword">nameof</span>(EnvironmentStatus));<br>           &#125;<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>中的 <code>set</code>为什么要这样子写</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span> &#123;<br>	Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-keyword">nameof</span>(EnvironmentStatus));<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>我还挺疑惑的</p>
-<p>还有这个如图 ，这个是属性变化通知的 ，因为这个是<code>ObservableObject</code>类型的</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261115221118713-1782990007.png" alt="image"></p>
-<hr>
-<p>通过查阅发现 ，这段代码的核心目的只有一句话：</p>
-<blockquote>
-<p><strong>把“真正存值的字段”藏起来，只允许 ViewModel 自己修改；一旦修改，就通过 <code>Set(...)</code> 通知界面刷新。</strong></p>
-</blockquote>
-<p>先记住这个分工：</p>
-<table>
-<thead>
-<tr>
-<th>代码</th>
-<th>作用</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>_environmentStatus</code></td>
-<td>真正存字符串的字段</td>
-</tr>
-<tr>
-<td><code>EnvironmentStatus</code></td>
-<td>给界面绑定的公开属性</td>
-</tr>
-<tr>
-<td><code>get</code></td>
-<td>界面读取属性时执行</td>
-</tr>
-<tr>
-<td><code>private set</code></td>
-<td>只允许<code>PreparationViewModel</code>内部修改</td>
-</tr>
-<tr>
-<td><code>Set(...)</code></td>
-<td>比较新旧值、赋值、发出属性变化通知</td>
-</tr>
-<tr>
-<td><code>ref</code></td>
-<td>让<code>Set</code>能直接修改<code>_environmentStatus</code>字段</td>
-</tr>
-<tr>
-<td><code>nameof(EnvironmentStatus)</code></td>
-<td>告诉界面“变化的是 EnvironmentStatus 这个属性”</td>
-</tr>
-</tbody></table>
-<h2 id="1-为什么不直接写自动属性"><a href="#1-为什么不直接写自动属性" class="headerlink" title="1. 为什么不直接写自动属性"></a>1. 为什么不直接写自动属性</h2><p>你可能会想，为什么不写成这样：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> EnvironmentStatus &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
-
-<p>这样写确实简单，但是有一个致命问题：</p>
-<p><strong>界面不知道这个属性变了。</strong></p>
-<p>WPF 的数据绑定不是一直盯着属性看。它第一次读取 <code>EnvironmentStatus</code> 后，就会等属性发出“我变了”的通知。<span data-type="text" class="sy-c-3">没有通知，界面就继续显示旧值。</span></p>
-<p>所以这里不能使用普通自动属性，必须自己写 setter，在 setter 里发出通知。</p>
-<h2 id="2-private-set-是什么意思"><a href="#2-private-set-是什么意思" class="headerlink" title="2. private set 是什么意思"></a>2. private set 是什么意思</h2><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> EnvironmentStatus<br>&#123;<br>    <span class="hljs-keyword">get</span> &#123; <span class="hljs-keyword">return</span> _environmentStatus; &#125;<br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span><br>    &#123;<br>        Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-keyword">nameof</span>(EnvironmentStatus));<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>这里的 <code>public</code> 修饰的是整个属性，所以外部可以读：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">var</span> text = viewModel.EnvironmentStatus;<br></code></pre></td></tr></table></figure>
-
-<p>但是 <code>set</code> 前面加了 <code>private</code>，意思是：只能通过内部去进行一个修改了</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">viewModel.EnvironmentStatus = <span class="hljs-string">&quot;新值&quot;</span>;  <span class="hljs-comment">// 外部不能这样写</span><br></code></pre></td></tr></table></figure>
-
-<p>只有 <code>PreparationViewModel</code> 自己内部可以写：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">CheckEnvironment</span>()</span><br>&#123;<br>    EnvironmentStatus = <span class="hljs-string">&quot;环境检查完成&quot;</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>这样设计的原因是：</p>
-<ul>
-<li><mark>界面只负责显示状态。</mark></li>
-<li>状态应该由 ViewModel 根据业务逻辑修改。</li>
-<li><span data-type="text" class="sy-c-1">不让 View 随随便便改 ViewModel 的数据。</span></li>
-</ul>
-<p>这不是语法上的“必须”，而是一种责任划分。你这个属性目前只用于显示，所以 <code>private set</code> 很合适。</p>
-<h2 id="3-Set-…-到底做了什么"><a href="#3-Set-…-到底做了什么" class="headerlink" title="3. Set(…) 到底做了什么"></a>3. Set(…) 到底做了什么</h2><p><code>Set</code> 是 <code>ViewModelBase</code> 提供的辅助方法。你可以把它理解成下面这段代码的简写：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (_environmentStatus == <span class="hljs-keyword">value</span>) <span class="hljs-comment">// 旧的值和新的值是否相同 ，不相同就更新</span><br>    &#123;<br>        <span class="hljs-keyword">return</span>;<br>    &#125;<br><br>    _environmentStatus = <span class="hljs-keyword">value</span>;<br><br>    PropertyChanged?.Invoke(<br>        <span class="hljs-keyword">this</span>,<br>        <span class="hljs-keyword">new</span> PropertyChangedEventArgs(<span class="hljs-keyword">nameof</span>(EnvironmentStatus)));<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>它做了三件事：</p>
-<ol>
-<li>比较旧值和新值是否相同。</li>
-<li>如果不同，把新值保存到 <code>_environmentStatus</code>。</li>
-<li>发出 <code>PropertyChanged</code> 通知，告诉界面重新读取属性。</li>
-</ol>
-<p>所以：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-keyword">nameof</span>(EnvironmentStatus));<br></code></pre></td></tr></table></figure>
-
-<p>可以理解成：这样子理解的话就会感到非常透彻了</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">请把 <span class="hljs-keyword">value</span> 存进 _environmentStatus，<br>如果值真的变了，<br>就通知界面 EnvironmentStatus 这个属性变了。<br></code></pre></td></tr></table></figure>
-
-<h2 id="4-为什么参数里要写-ref"><a href="#4-为什么参数里要写-ref" class="headerlink" title="4. 为什么参数里要写 ref"></a>4. 为什么参数里要写 ref</h2><p><code>Set</code> 要修改的是<span data-type="text" class="sy-c-3">字段本身，所以必须把字段“按引用”传进去：</span></p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-keyword">nameof</span>(EnvironmentStatus));<br></code></pre></td></tr></table></figure>
-
-<p>如果没有 <code>ref</code>，<code>Set</code> 拿到的只是字段值的一个副本。它改了副本，外面的 <code>_environmentStatus</code> 还是旧值。因为是修改自身所以需要使用<code>ref</code></p>
-<p>可以把它想成：</p>
-<ul>
-<li>不加 <code>ref</code>：把一张写着值的纸交给别人，别人改纸，你的原字段没变。</li>
-<li>加 <code>ref</code>：把存放字段的抽屉钥匙交给别人，别人可以直接改抽屉里的值。</li>
-</ul>
-<h2 id="5-为什么写-nameof-EnvironmentStatus"><a href="#5-为什么写-nameof-EnvironmentStatus" class="headerlink" title="5. 为什么写 nameof(EnvironmentStatus)"></a>5. 为什么写 nameof(EnvironmentStatus)</h2><p><u>界面需要知道“到底是哪一个属性变了”。这里传的是属性名：</u></p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">nameof</span>(EnvironmentStatus)<br></code></pre></td></tr></table></figure>
-
-<p>它等价于字符串：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">&quot;EnvironmentStatus&quot;<br></code></pre></td></tr></table></figure>
-
-<p>但是 <code>nameof</code> 更好，因为：</p>
-<ul>
-<li>属性改名时，编译器会帮你一起改。</li>
-<li>不会因为手写字符串拼错，导致界面不刷新。</li>
-<li>比直接写 <code>&quot;EnvironmentStatus&quot;</code> 更安全。</li>
-</ul>
-<p>如果这里写成：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">Set(<span class="hljs-keyword">ref</span> _environmentStatus, <span class="hljs-keyword">value</span>, <span class="hljs-string">&quot;EnvironmentStauts&quot;</span>);  <span class="hljs-comment">// 拼错了</span><br></code></pre></td></tr></table></figure>
-
-<p><span data-type="text" class="sy-c-1">字段其实已经改了，但界面收到的通知是另一个不存在的属性名，所以界面可能还是不刷新。</span></p>
-<h2 id="6-运行时完整流程"><a href="#6-运行时完整流程" class="headerlink" title="6. 运行时完整流程"></a>6. 运行时完整流程</h2><p>假设界面绑定了：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">TextBlock</span> <span class="hljs-attr">Text</span>=<span class="hljs-string">&quot;&#123;Binding EnvironmentStatus&#125;&quot;</span> /&gt;</span><br></code></pre></td></tr></table></figure>
-
-<p>点击按钮后，ViewModel 执行：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">EnvironmentStatus = &quot;环境检查完成&quot;;<br></code></pre></td></tr></table></figure>
-
-<p>整个过程是：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">界面第一次读取 get<br>    ↓<br>显示“等待检查”<br>    ↓<br>命令调用 CheckEnvironment<br>    ↓<br>EnvironmentStatus = &quot;环境检查完成&quot;<br>    ↓<br>进入 private set<br>    ↓<br>Set 比较新旧值<br>    ↓<br>更新 _environmentStatus<br>    ↓<br>发出 PropertyChanged 通知<br>    ↓<br>WPF 重新读取 get<br>    ↓<br>界面显示“环境检查完成”<br></code></pre></td></tr></table></figure>
-
-<h2 id="7-你可以这样记"><a href="#7-你可以这样记" class="headerlink" title="7. 你可以这样记"></a>7. 你可以这样记</h2><p>以后写这种 <strong>“会变化并且要显示到界面”</strong> 的属性，可以套这个固定思路：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">private string _字段;<br><br>public string 属性名<br>&#123;<br>    get &#123; return _字段; &#125;<br>    private set<br>    &#123;<br>        Set(ref _字段, value, nameof(属性名));<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>先问自己三个问题：</p>
-<ol>
-<li>这个值会不会变化？</li>
-<li>变化后界面要不要刷新？</li>
-<li>这个值应该由谁修改？</li>
-</ol>
-<p>如果“会变化、要刷新、只由 ViewModel 修改”，那这个写法就是合适的。</p>
-<p>所以这段代码不是故意写得复杂，而是在同时解决三件事：<strong>保存值、限制修改权限、通知界面刷新</strong>。</p>
-]]></content>
-      <categories>
-        <category>WPF</category>
-      </categories>
-      <tags>
         <tag>MVVMLight</tag>
       </tags>
   </entry>
@@ -5527,6 +5527,244 @@
       </tags>
   </entry>
   <entry>
+    <title>Prism事件转命令与区域导航</title>
+    <url>/posts/9f6e.html</url>
+    <content><![CDATA[<blockquote>
+<p>一句话总结：<strong>按钮的 <code>Click</code> 不写后台代码，而是绑一个 <code>ICommand</code>；命令执行完，ViewModel 通过 <code>IRegionManager</code> 告诉”区域”把显示内容换成另一个视图。</strong></p>
+</blockquote>
+<p>本文以 LuminaOps 的真实代码为例：登录页 <code>LoginView</code> 与主界面 <code>MainView</code> 共用 <code>Shell</code> 里的同一个区域 <code>MainRegion</code>，靠 <code>RequestNavigate</code> 来回切换。</p>
+<hr>
+<h2 id="0-全景图"><a href="#0-全景图" class="headerlink" title="0. 全景图"></a>0. 全景图</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">用户点按钮<br>   ↓<br>Button.Command.Execute()          ← 事件转命令，UI 不碰业务<br>   ↓<br>ViewModel 的方法执行              ← 校验、调接口、改状态<br>   ↓<br>RequestNavigate(区域名, 视图名)   ← 只描述&quot;要显示什么&quot;<br>   ↓<br>Region 把旧视图摘掉、把新视图装进去<br>   ↓<br>新视图的 ViewModel 被创建、OnNavigatedTo 被调用<br></code></pre></td></tr></table></figure>
+
+<p>三个角色分工：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>负责</th>
+<th>不负责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>View</code>（XAML）</td>
+<td>画界面、绑命令</td>
+<td>业务逻辑、跳转逻辑</td>
+</tr>
+<tr>
+<td><code>ViewModel</code></td>
+<td>命令、状态、决定跳去哪</td>
+<td>不引用任何控件、不 <code>new</code> 窗口</td>
+</tr>
+<tr>
+<td><code>IRegionManager</code></td>
+<td>按名字找到区域、按名字加载视图</td>
+<td>不管视图长什么样</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="1-事件转命令（Event-→-Command）"><a href="#1-事件转命令（Event-→-Command）" class="headerlink" title="1. 事件转命令（Event → Command）"></a>1. 事件转命令（Event → Command）</h2><h3 id="1-1-传统写法为什么不行"><a href="#1-1-传统写法为什么不行" class="headerlink" title="1.1 传统写法为什么不行"></a>1.1 传统写法为什么不行</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 老写法：逻辑全在后台代码里</span><br><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">BtnLogout_Click</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> sender, RoutedEventArgs e</span>)</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (!LogoutUser()) <span class="hljs-keyword">return</span>;<br>    <span class="hljs-keyword">var</span> window = <span class="hljs-keyword">new</span> LoginWindow();<br>    window.Show();<br>    <span class="hljs-keyword">this</span>.Close();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>问题：</p>
+<ol>
+<li>业务逻辑和界面绑死，<strong>没法单元测试</strong>（要 new 一个 Window 才能测）；</li>
+<li>想复用这段逻辑，只能复制粘贴；</li>
+<li>界面一改（按钮换位置），代码要跟着动。</li>
+</ol>
+<p>MVVM 的解法是把「被点击」这件事抽象成一个<strong>命令对象</strong>：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;退出&quot;</span> <span class="hljs-attr">Command</span>=<span class="hljs-string">&quot;&#123;Binding LogoutCommand&#125;&quot;</span> /&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>View 只声明”我有个命令”，完全不知道它会干什么。</p>
+<h3 id="1-2-ICommand-只有三个成员"><a href="#1-2-ICommand-只有三个成员" class="headerlink" title="1.2 ICommand 只有三个成员"></a>1.2 <code>ICommand</code> 只有三个成员</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">ICommand</span><br>&#123;<br>    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">CanExecute</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> parameter</span>)</span>;   <span class="hljs-comment">// 现在能不能执行？</span><br>    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Execute</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> parameter</span>)</span>;      <span class="hljs-comment">// 执行</span><br>    <span class="hljs-keyword">event</span> EventHandler CanExecuteChanged; <span class="hljs-comment">// 什么时候重新问 CanExecute</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>WPF 的按钮内部逻辑很简单：</p>
+<ul>
+<li>加载时问一次 <code>CanExecute</code>，<code>false</code> 就把自己变灰（<code>IsEnabled = false</code>）；</li>
+<li>点击时调 <code>Execute</code>；</li>
+<li><code>CanExecuteChanged</code> 一触发，重新问一次 <code>CanExecute</code>。</li>
+</ul>
+<blockquote>
+<p>📌 注意：<code>CanExecute</code> 返回 <code>false</code> 时按钮是<strong>变灰不可点</strong>，不是”点了没反应”。如果按钮看着正常但点不动，那是 <code>CanExecute</code> 恒为 <code>false</code>，不是绑定失败。</p>
+</blockquote>
+<h3 id="1-3-完整链路"><a href="#1-3-完整链路" class="headerlink" title="1.3 完整链路"></a>1.3 完整链路</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">鼠标点下<br>  → ButtonBase.OnClick()<br>  → Button.Command.CanExecute() 为 true<br>  → Button.Command.Execute(CommandParameter)<br>  → DelegateCommand / ReactiveCommand 内部 OnNext<br>  → 你写的 OnLogoutCommand()<br></code></pre></td></tr></table></figure>
+
+<p><code>CommandParameter</code> 可以传参，比如列表项里 <code>CommandParameter=&quot;&#123;Binding&#125;&quot;</code>，<code>Execute(object parameter)</code> 里强转回来。</p>
+<h3 id="1-4-Prism-的-DelegateCommand-vs-ReactiveUI-的-ReactiveCommand"><a href="#1-4-Prism-的-DelegateCommand-vs-ReactiveUI-的-ReactiveCommand" class="headerlink" title="1.4 Prism 的 DelegateCommand vs ReactiveUI 的 ReactiveCommand"></a>1.4 Prism 的 DelegateCommand vs ReactiveUI 的 ReactiveCommand</h3><p>你项目里两种都用了（<code>ShellViewModel</code> 用 <code>DelegateCommand</code>，<code>MainViewModel</code> 用 <code>ReactiveCommand</code>），它们是同一个 <code>ICommand</code> 的两套实现：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>DelegateCommand</code>（Prism）</th>
+<th><code>ReactiveCommand</code>（ReactiveUI）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>命名空间</td>
+<td><code>Prism.Commands</code></td>
+<td><code>ReactiveUI</code></td>
+</tr>
+<tr>
+<td>基础用法</td>
+<td><code>new DelegateCommand(OnSave)</code></td>
+<td><code>ReactiveCommand.Create(OnSave)</code></td>
+</tr>
+<tr>
+<td>可执行条件</td>
+<td><code>ObservesCanExecute(() =&gt; IsValid)</code></td>
+<td>由 <code>IObservable&lt;bool&gt;</code> 流控制</td>
+</tr>
+<tr>
+<td>执行中禁用</td>
+<td>要自己加标志位</td>
+<td><code>IsExecuting</code> 天然可用，自动防重复点击</td>
+</tr>
+<tr>
+<td>异步</td>
+<td>Prism 8 用 <code>FromAsyncHandler</code></td>
+<td>天然支持 <code>async</code></td>
+</tr>
+<tr>
+<td>适合</td>
+<td>简单同步命令</td>
+<td>异步、需要节流&#x2F;组合的场景</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>📌 注意：两者别在同一个 ViewModel 里混着用太深。<code>ReactiveCommand</code> 依赖 ReactiveUI 的调度器（<code>RxApp.MainThreadScheduler</code>），如果你发现命令执行了但界面不刷新，先怀疑线程&#x2F;调度器，而不是 Prism。</p>
+</blockquote>
+<hr>
+<h2 id="2-构造函数注入-IRegionManager"><a href="#2-构造函数注入-IRegionManager" class="headerlink" title="2. 构造函数注入 IRegionManager"></a>2. 构造函数注入 <code>IRegionManager</code></h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MainViewModel</span><br>&#123;<br>    <span class="hljs-keyword">public</span> IRegionManager RegionManager &#123; <span class="hljs-keyword">get</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainViewModel</span>(<span class="hljs-params">IRegionManager regionManager</span>)</span><br>    &#123;<br>        <span class="hljs-keyword">this</span>.RegionManager = regionManager;<br>        LogoutCommand = ReactiveCommand.Create(OnLogoutCommand);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h3 id="这段为什么能拿到实例？"><a href="#这段为什么能拿到实例？" class="headerlink" title="这段为什么能拿到实例？"></a>这段为什么能拿到实例？</h3><p>Prism 启动时做了两件事：</p>
+<ol>
+<li>在 <code>RegisterTypes</code> 之前，把 <code>IRegionManager</code> 以<strong>单例</strong>注册进容器；</li>
+<li><code>prism:ViewModelLocator.AutoWireViewModel=&quot;True&quot;</code> 时，ViewModel 也是<strong>由容器创建</strong>的（不是 <code>new</code>），所以构造函数的参数会被容器自动填好。</li>
+</ol>
+<p>这就是”依赖注入”在 WPF 里的样子：<strong>你不 new 对象，容器 new，并且顺手把它需要的东西递进去。</strong></p>
+<h3 id="一个可读性问题"><a href="#一个可读性问题" class="headerlink" title="一个可读性问题"></a>一个可读性问题</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> IRegionManager RegionManager &#123; <span class="hljs-keyword">get</span>; &#125;   <span class="hljs-comment">// ← 属性名和类型名一模一样</span><br>...<br>RegionManager.RequestNavigate(...)             <span class="hljs-comment">// 这里调的是属性，不是类型</span><br></code></pre></td></tr></table></figure>
+
+<p>能编译、能跑（C# 里成员优先于类型名），但有两个隐患：</p>
+<ul>
+<li>读代码的人一眼看不出这是”实例调用”还是”静态调用”；</li>
+<li>万一哪天属性没赋值（为 <code>null</code>），就是 <code>NullReferenceException</code>，而且报错信息很难看出原因。</li>
+</ul>
+<p><strong>建议改成私有字段</strong>：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br></code></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="3-RequestNavigate-到底做了什么"><a href="#3-RequestNavigate-到底做了什么" class="headerlink" title="3. RequestNavigate 到底做了什么"></a>3. <code>RequestNavigate</code> 到底做了什么</h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">RegionManager.RequestNavigate(RegionNames.MainRegion, ViewNames.LoginView);<br><span class="hljs-comment">//                              &quot;MainRegion&quot;              &quot;LoginView&quot;</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="3-1-两个参数的含义"><a href="#3-1-两个参数的含义" class="headerlink" title="3.1 两个参数的含义"></a>3.1 两个参数的含义</h3><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1 个：区域名</td>
+<td>往哪个”坑位”里放东西</td>
+<td><code>Shell.xaml</code> 里 <code>prism:RegionManager.RegionName=&quot;&#123;x:Static share:RegionNames.MainRegion&#125;&quot;</code></td>
+</tr>
+<tr>
+<td>第 2 个：视图名</td>
+<td>放哪个视图</td>
+<td><code>RegisterForNavigation&lt;LoginView&gt;()</code> 注册时登记的名字，默认就是类型名 <code>&quot;LoginView&quot;</code></td>
+</tr>
+</tbody></table>
+<p><strong>这两个名字必须和”注册”时完全一致</strong>，差一个字母就导航失败。</p>
+<h3 id="3-2-内部七步"><a href="#3-2-内部七步" class="headerlink" title="3.2 内部七步"></a>3.2 内部七步</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">① 在 RegionManager 的 Regions 集合里找 &quot;MainRegion&quot;<br>      找不到 → 导航失败（异常写进 NavigationResult）<br><br>② 向该区域发起导航请求<br>      Region.RequestNavigate(uri, callback)<br><br>③ 用 &quot;LoginView&quot; 去视图注册表里查类型<br>      查不到 → 失败（这就是必须先 RegisterForNavigation 的原因）<br><br>④ 问区域里现有的视图：&quot;你还能不能代表这次导航？&quot;<br>      视图实现 INavigationAware.IsNavigationTarget()，返回 true 就复用旧实例<br><br>⑤ 不能复用 → 让容器创建新实例<br>      （容器创建时会顺带触发 ViewModelLocator 生成 LoginViewModel）<br><br>⑥ 把旧视图（MainView）从区域里移除，把新视图加进去<br>      ContentControl.Content 被替换 → 界面刷新<br><br>⑦ 触发导航生命周期<br>      OnNavigatedFrom（旧视图）→ OnNavigatedTo（新视图）<br>      最后执行你传的导航回调<br></code></pre></td></tr></table></figure>
+
+<h3 id="3-3-为什么”必须先注册”"><a href="#3-3-为什么”必须先注册”" class="headerlink" title="3.3 为什么”必须先注册”"></a>3.3 为什么”必须先注册”</h3><p><code>RequestNavigate</code> 只知道一个<strong>字符串</strong> <code>&quot;LoginView&quot;</code>，它不认识 <code>LoginView</code> 这个类。它要靠注册表把「名字 → 类型」对上：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">RegisterTypes</span>(<span class="hljs-params">IContainerRegistry containerRegistry</span>)</span><br>&#123;<br>    containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br>    containerRegistry.RegisterForNavigation&lt;MainView&gt;();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><code>RegisterForNavigation&lt;T&gt;()</code> 做了两件事：</p>
+<ol>
+<li>把 <code>T</code> 注册进容器（<code>Register(typeof(object), typeof(T), name)</code>）；</li>
+<li>记下”这个名字对应这个类型”，供导航时查。</li>
+</ol>
+<p>也可以自定义名字：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">containerRegistry.RegisterForNavigation&lt;LoginView&gt;(<span class="hljs-string">&quot;登录页&quot;</span>);<br><span class="hljs-comment">// 那导航就必须写 RequestNavigate(&quot;MainRegion&quot;, &quot;登录页&quot;)</span><br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>📌 注意：<strong>忘了注册，编译期完全没事，运行时也常常不报错</strong>——只是页面不动。这是 Prism 项目里最高频的”灵异事件”。</p>
+</blockquote>
+<h3 id="3-4-导航-≠-打开窗口"><a href="#3-4-导航-≠-打开窗口" class="headerlink" title="3.4 导航 ≠ 打开窗口"></a>3.4 导航 ≠ 打开窗口</h3><p>这一点最容易误解。</p>
+<p><code>RequestNavigate</code> 的结果是：<strong><code>MainRegion</code> 这个区域内显示的东西变了</strong>。它没有新建窗口、没有关闭窗口、没有销毁 <code>Shell</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">Shell（窗口，从头到尾就这一个）<br>└── Grid<br>    └── ContentControl  RegionName=&quot;MainRegion&quot;<br>            ├─ 登录时：装 LoginView<br>            └─ 注销时：装 MainView  （同一个坑位，换内容）<br></code></pre></td></tr></table></figure>
+
+<p>所以你的注销逻辑根本不需要 <code>new LoginWindow()</code>，也不需要 <code>Close()</code>——<strong>窗口一直是 Shell，只是里面换了一页。</strong></p>
+<hr>
+<h2 id="4-你这个注销流程的完整时序"><a href="#4-你这个注销流程的完整时序" class="headerlink" title="4. 你这个注销流程的完整时序"></a>4. 你这个注销流程的完整时序</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">头像 MouseUp<br>   ↓  i:Interaction.Triggers + InvokeCommandAction<br>LogoutCommand.Execute()<br>   ↓  ReactiveCommand.Create(OnLogoutCommand)<br>OnLogoutCommand()<br>   ↓  ① 清 token / 清缓存（你现在留空）<br>   ↓  ② RequestNavigate(&quot;MainRegion&quot;, &quot;LoginView&quot;)<br>Region 内部：移除 MainView → 容器创建 LoginView + LoginViewModel → 装载<br>   ↓<br>OnNavigatedFrom（MainView 的 VM，如果你实现了 INavigationAware）<br>   ↓<br>OnNavigatedTo（LoginViewModel）<br>   ↓<br>界面回到登录页<br></code></pre></td></tr></table></figure>
+
+<p>注意最后两步的顺序：<strong>先 <code>From</code> 后 <code>To</code></strong>，且都是在新视图装配完成之后触发。</p>
+<hr>
+<h2 id="5-五个坑（按踩到概率排序）"><a href="#5-五个坑（按踩到概率排序）" class="headerlink" title="5. 五个坑（按踩到概率排序）"></a>5. 五个坑（按踩到概率排序）</h2><table>
+<thead>
+<tr>
+<th>##</th>
+<th>现象</th>
+<th>原因</th>
+<th>排查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>点按钮完全没反应</td>
+<td><code>Command</code> 绑定失败（VM 里没这个属性 &#x2F; DataContext 为空）</td>
+<td>看输出窗口的 <code>System.Windows.Data Error</code>；或在 setter 打断点</td>
+</tr>
+<tr>
+<td>2</td>
+<td>命令执行了但页面不跳</td>
+<td><code>MainView</code>&#x2F;<code>LoginView</code> 没 <code>RegisterForNavigation</code></td>
+<td>给导航加回调打印 <code>result.Exception</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>跳转后一片空白</td>
+<td>视图根节点是 <code>Window</code>，不是 <code>UserControl</code></td>
+<td>改成 <code>UserControl</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>跳过去看不到内容 &#x2F; 塌成一小块</td>
+<td><code>ContentControl</code> 没设 <code>HorizontalContentAlignment=&quot;Stretch&quot;</code></td>
+<td>补上 <code>Stretch</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>登出再登录，输入框里还是上次的内容</td>
+<td>视图实例被复用了（<code>IsNavigationTarget</code> 默认行为）</td>
+<td>实现 <code>INavigationAware.IsNavigationTarget</code> 返回 <code>false</code>，或导航前清状态</td>
+</tr>
+</tbody></table>
+<h3 id="调试用导航回调和-MessageBox"><a href="#调试用导航回调和-MessageBox" class="headerlink" title="调试用导航回调和 MessageBox"></a>调试用导航回调和 <code>MessageBox</code></h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">_regionManager.RequestNavigate(<br>    RegionNames.MainRegion,<br>    ViewNames.LoginView,<br>    result =&gt;<br>    &#123;<br>        <span class="hljs-keyword">if</span> (result.Exception != <span class="hljs-literal">null</span>)<br>            MessageBox.Show(result.Exception.ToString());<br>    &#125;);<br></code></pre></td></tr></table></figure>
+
+<p>正式项目里换成日志，但开发阶段这个最能省时间。</p>
+<hr>
+<h2 id="6-面试题"><a href="#6-面试题" class="headerlink" title="6. 面试题"></a>6. 面试题</h2><h3 id="Q1：ICommand-和普通事件有什么区别？CanExecute-什么时候会被调用？"><a href="#Q1：ICommand-和普通事件有什么区别？CanExecute-什么时候会被调用？" class="headerlink" title="Q1：ICommand 和普通事件有什么区别？CanExecute 什么时候会被调用？"></a>Q1：<code>ICommand</code> 和普通事件有什么区别？<code>CanExecute</code> 什么时候会被调用？</h3><blockquote>
+<p><code>ICommand</code> 把”触发”和”处理”解耦：View 只知道有个命令，不知道谁处理。<code>CanExecute</code> 在三种时机被问：命令绑定时、<code>CanExecuteChanged</code> 触发时、<code>CommandManager.RequerySuggested</code> 触发的 UI 活动（如键盘&#x2F;鼠标事件）之后。<code>DelegateCommand</code> 通过 <code>ObservesCanExecute</code> 主动触发 <code>RaiseCanExecuteChanged</code>，比依赖 <code>CommandManager</code> 的轮询更可控。</p>
+</blockquote>
+<h3 id="Q2：RequestNavigate-内部发生了什么？为什么必须先-RegisterForNavigation？"><a href="#Q2：RequestNavigate-内部发生了什么？为什么必须先-RegisterForNavigation？" class="headerlink" title="Q2：RequestNavigate 内部发生了什么？为什么必须先 RegisterForNavigation？"></a>Q2：<code>RequestNavigate</code> 内部发生了什么？为什么必须先 <code>RegisterForNavigation</code>？</h3><blockquote>
+<p>它先按区域名找到 <code>IRegion</code>，再用视图名去视图注册表里查类型（这一步依赖 <code>RegisterForNavigation</code> 的登记），然后询问区域里现有视图能否复用（<code>IsNavigationTarget</code>），不能则让容器创建实例，最后替换区域内容并触发 <code>OnNavigatedFrom</code>&#x2F;<code>OnNavigatedTo</code>。没注册就查不到类型，导航失败但通常不抛异常，只写进 <code>NavigationResult</code>。</p>
+</blockquote>
+<h3 id="Q3：怎么阻止用户在有未保存内容时离开当前页面？"><a href="#Q3：怎么阻止用户在有未保存内容时离开当前页面？" class="headerlink" title="Q3：怎么阻止用户在有未保存内容时离开当前页面？"></a>Q3：怎么阻止用户在有未保存内容时离开当前页面？</h3><blockquote>
+<p>让对应 ViewModel 实现 <code>IConfirmNavigationRequest</code>，在 <code>ConfirmNavigationRequest</code> 里弹确认框，通过 <code>continuationCallback(true/false)</code> 决定是否放行。注意这个回调是异步的，不要直接 <code>return</code>。</p>
+</blockquote>
+<hr>
+<h2 id="7-速查"><a href="#7-速查" class="headerlink" title="7. 速查"></a>7. 速查</h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 1. 注册（App.RegisterTypes）</span><br>containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br>containerRegistry.RegisterForNavigation&lt;MainView&gt;();<br><br><span class="hljs-comment">// 2. 区域（Shell.xaml）</span><br>&lt;ContentControl prism:RegionManager.RegionName=<span class="hljs-string">&quot;&#123;x:Static share:RegionNames.MainRegion&#125;&quot;</span><br>                HorizontalContentAlignment=<span class="hljs-string">&quot;Stretch&quot;</span><br>                VerticalContentAlignment=<span class="hljs-string">&quot;Stretch&quot;</span> /&gt;<br><br><span class="hljs-comment">// 3. 注入</span><br><span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br><br><span class="hljs-comment">// 4. 导航</span><br>_regionManager.RequestNavigate(RegionNames.MainRegion, ViewNames.LoginView);<br><br><span class="hljs-comment">// 5. 命令（XAML）</span><br>&lt;Button Command=<span class="hljs-string">&quot;&#123;Binding LogoutCommand&#125;&quot;</span> /&gt;<br></code></pre></td></tr></table></figure>
+
+<p><strong>记住一句话</strong>：域区是”坑位”，注册是”上户口”，导航是”请谁上台”。</p>
+]]></content>
+      <categories>
+        <category>WPF</category>
+      </categories>
+      <tags>
+        <tag>Prism</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>WPF 命令绑定三件事：找命令、建命令、执行方法</title>
     <url>/posts/a34.html</url>
     <content><![CDATA[<p>我今天在看代码的时候 ，对WPF中命令的认知也是一知半解 ，所以就想要去进行搞懂这个WPF绑定的一个过程通过命令</p>
@@ -5748,31 +5986,6 @@
       <tags>
         <tag>MVVM</tag>
         <tag>MVVMLight</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>资源作用域笔记</title>
-    <url>/posts/4bce.html</url>
-    <content><![CDATA[<p>最近在学习项目的时候 ，发现一个很有意思的点就是 <code>App.xaml</code>里面的资源是全局的 ，那就意味着我可以将资源都放在 <code>App.xaml</code>中 ，但是这样子其实并不太好 ，如果都放在这个中的话就会显得很冗余 ，不利于后期的一个维护和管理</p>
-<p>如图：</p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261121101511164-520656140.png" alt="image"></p>
-<p>这些都是App.xaml 中的 ，然后集中管理 ，如果是空间的话 ，比如对于Button ，TextBlock 等等这样子控件多的话就可以统一再放到一个资源字典中 ，像这种：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;</span></span><br><span class="hljs-tag">                    <span class="hljs-attr">xmlns:x</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;/style/Buttons.xaml&quot;</span>/&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;/style/TextBox.xaml&quot;</span>/&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary</span>&gt;</span><br></code></pre></td></tr></table></figure>
-
-<p>在管理的时候会更加的清晰了</p>
-<p>这个时候再将统一控件管理的资源字典放入到其他的，比如这种：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;</span> </span><br><span class="hljs-tag">                    <span class="hljs-attr">xmlns:x</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;LightColor.xaml&quot;</span> /&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;/style/Generice.xaml&quot;</span>/&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary</span>&gt;</span><br></code></pre></td></tr></table></figure>
-
-<p>那么我的全局资源中就放这些就可以了 ，管理方便 ，结构清晰 </p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">prism:PrismApplication</span></span><br><span class="hljs-tag">    <span class="hljs-attr">x:Class</span>=<span class="hljs-string">&quot;LuminaOps.App&quot;</span></span><br><span class="hljs-tag">    <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;</span></span><br><span class="hljs-tag">    <span class="hljs-attr">xmlns:x</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;</span></span><br><span class="hljs-tag">    <span class="hljs-attr">xmlns:local</span>=<span class="hljs-string">&quot;clr-namespace:LuminaOps&quot;</span></span><br><span class="hljs-tag">    <span class="hljs-attr">xmlns:prism</span>=<span class="hljs-string">&quot;http://prismlibrary.com/&quot;</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">Application.Resources</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span><br>                <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;/style/Light.xaml&quot;</span>/&gt;</span><br>                <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;/style/Dark.xaml&quot;</span> /&gt;</span><br>            <span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">Application.Resources</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">prism:PrismApplication</span>&gt;</span><br><br></code></pre></td></tr></table></figure>
-
-<p><span class="sy-block sy-block-info">我觉得这个方法还是蛮不错的 ，记录一下 ，以后我也这样子做 ，就是不知道公司后续会不会有新项目给我做 ，先准备着吧 ，不断学习不断进步</span></p>
-]]></content>
-      <categories>
-        <category>WPF</category>
-      </categories>
-      <tags>
-        <tag>项目笔记</tag>
       </tags>
   </entry>
   <entry>
@@ -6208,8 +6421,8 @@
         <category>WPF</category>
       </categories>
       <tags>
-        <tag>项目笔记</tag>
         <tag>Prism</tag>
+        <tag>项目笔记</tag>
       </tags>
   </entry>
   <entry>
@@ -6744,260 +6957,63 @@
       </tags>
   </entry>
   <entry>
-    <title>软件设置开机自启</title>
-    <url>/posts/7e40.html</url>
-    <content><![CDATA[<ol>
-<li>按下 <code>Win + R</code>，输入 <code>shell:startup</code> 并回车，打开当前用户的启动文件夹。</li>
-<li>将你的 C# 程序的<strong>快捷方式</strong>拖入该文件夹即可。</li>
-<li>如果你希望<strong>所有用户</strong>登录时都启动，可以按 <code>Win + R</code> 输入 <code>shell:common startup</code>，将快捷方式放入公共启动文件夹。</li>
-</ol>
-<blockquote>
-<p><strong>注意</strong>：通过此方式启动的程序，如果包含可见窗口，开机后窗口会直接弹出，无法在后台静默运行</p>
-</blockquote>
+    <title>资源作用域笔记</title>
+    <url>/posts/4bce.html</url>
+    <content><![CDATA[<p>最近在学习项目的时候 ，发现一个很有意思的点就是 <code>App.xaml</code>里面的资源是全局的 ，那就意味着我可以将资源都放在 <code>App.xaml</code>中 ，但是这样子其实并不太好 ，如果都放在这个中的话就会显得很冗余 ，不利于后期的一个维护和管理</p>
+<p>如图：</p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261121101511164-520656140.png" alt="image"></p>
+<p>这些都是App.xaml 中的 ，然后集中管理 ，如果是空间的话 ，比如对于Button ，TextBlock 等等这样子控件多的话就可以统一再放到一个资源字典中 ，像这种：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;</span></span><br><span class="hljs-tag">                    <span class="hljs-attr">xmlns:x</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;/style/Buttons.xaml&quot;</span>/&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;/style/TextBox.xaml&quot;</span>/&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary</span>&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>在管理的时候会更加的清晰了</p>
+<p>这个时候再将统一控件管理的资源字典放入到其他的，比如这种：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;</span> </span><br><span class="hljs-tag">                    <span class="hljs-attr">xmlns:x</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;LightColor.xaml&quot;</span> /&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;/style/Generice.xaml&quot;</span>/&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary</span>&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>那么我的全局资源中就放这些就可以了 ，管理方便 ，结构清晰 </p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">prism:PrismApplication</span></span><br><span class="hljs-tag">    <span class="hljs-attr">x:Class</span>=<span class="hljs-string">&quot;LuminaOps.App&quot;</span></span><br><span class="hljs-tag">    <span class="hljs-attr">xmlns</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;</span></span><br><span class="hljs-tag">    <span class="hljs-attr">xmlns:x</span>=<span class="hljs-string">&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;</span></span><br><span class="hljs-tag">    <span class="hljs-attr">xmlns:local</span>=<span class="hljs-string">&quot;clr-namespace:LuminaOps&quot;</span></span><br><span class="hljs-tag">    <span class="hljs-attr">xmlns:prism</span>=<span class="hljs-string">&quot;http://prismlibrary.com/&quot;</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">Application.Resources</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span>&gt;</span><br>            <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span><br>                <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;/style/Light.xaml&quot;</span>/&gt;</span><br>                <span class="hljs-tag">&lt;<span class="hljs-name">ResourceDictionary</span> <span class="hljs-attr">Source</span>=<span class="hljs-string">&quot;/style/Dark.xaml&quot;</span> /&gt;</span><br>            <span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary.MergedDictionaries</span>&gt;</span><br>        <span class="hljs-tag">&lt;/<span class="hljs-name">ResourceDictionary</span>&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">Application.Resources</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">prism:PrismApplication</span>&gt;</span><br><br></code></pre></td></tr></table></figure>
+
+<p><span class="sy-block sy-block-info">我觉得这个方法还是蛮不错的 ，记录一下 ，以后我也这样子做 ，就是不知道公司后续会不会有新项目给我做 ，先准备着吧 ，不断学习不断进步</span></p>
 ]]></content>
       <categories>
-        <category>经验分享</category>
+        <category>WPF</category>
       </categories>
       <tags>
         <tag>项目笔记</tag>
       </tags>
   </entry>
   <entry>
-    <title>Prism事件转命令与区域导航</title>
-    <url>/posts/9f6e.html</url>
-    <content><![CDATA[<blockquote>
-<p>一句话总结：<strong>按钮的 <code>Click</code> 不写后台代码，而是绑一个 <code>ICommand</code>；命令执行完，ViewModel 通过 <code>IRegionManager</code> 告诉”区域”把显示内容换成另一个视图。</strong></p>
-</blockquote>
-<p>本文以 LuminaOps 的真实代码为例：登录页 <code>LoginView</code> 与主界面 <code>MainView</code> 共用 <code>Shell</code> 里的同一个区域 <code>MainRegion</code>，靠 <code>RequestNavigate</code> 来回切换。</p>
-<hr>
-<h2 id="0-全景图"><a href="#0-全景图" class="headerlink" title="0. 全景图"></a>0. 全景图</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">用户点按钮<br>   ↓<br>Button.Command.Execute()          ← 事件转命令，UI 不碰业务<br>   ↓<br>ViewModel 的方法执行              ← 校验、调接口、改状态<br>   ↓<br>RequestNavigate(区域名, 视图名)   ← 只描述&quot;要显示什么&quot;<br>   ↓<br>Region 把旧视图摘掉、把新视图装进去<br>   ↓<br>新视图的 ViewModel 被创建、OnNavigatedTo 被调用<br></code></pre></td></tr></table></figure>
-
-<p>三个角色分工：</p>
-<table>
-<thead>
-<tr>
-<th>角色</th>
-<th>负责</th>
-<th>不负责</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>View</code>（XAML）</td>
-<td>画界面、绑命令</td>
-<td>业务逻辑、跳转逻辑</td>
-</tr>
-<tr>
-<td><code>ViewModel</code></td>
-<td>命令、状态、决定跳去哪</td>
-<td>不引用任何控件、不 <code>new</code> 窗口</td>
-</tr>
-<tr>
-<td><code>IRegionManager</code></td>
-<td>按名字找到区域、按名字加载视图</td>
-<td>不管视图长什么样</td>
-</tr>
-</tbody></table>
-<hr>
-<h2 id="1-事件转命令（Event-→-Command）"><a href="#1-事件转命令（Event-→-Command）" class="headerlink" title="1. 事件转命令（Event → Command）"></a>1. 事件转命令（Event → Command）</h2><h3 id="1-1-传统写法为什么不行"><a href="#1-1-传统写法为什么不行" class="headerlink" title="1.1 传统写法为什么不行"></a>1.1 传统写法为什么不行</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 老写法：逻辑全在后台代码里</span><br><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">BtnLogout_Click</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> sender, RoutedEventArgs e</span>)</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (!LogoutUser()) <span class="hljs-keyword">return</span>;<br>    <span class="hljs-keyword">var</span> window = <span class="hljs-keyword">new</span> LoginWindow();<br>    window.Show();<br>    <span class="hljs-keyword">this</span>.Close();<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>问题：</p>
-<ol>
-<li>业务逻辑和界面绑死，<strong>没法单元测试</strong>（要 new 一个 Window 才能测）；</li>
-<li>想复用这段逻辑，只能复制粘贴；</li>
-<li>界面一改（按钮换位置），代码要跟着动。</li>
-</ol>
-<p>MVVM 的解法是把「被点击」这件事抽象成一个<strong>命令对象</strong>：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;退出&quot;</span> <span class="hljs-attr">Command</span>=<span class="hljs-string">&quot;&#123;Binding LogoutCommand&#125;&quot;</span> /&gt;</span><br></code></pre></td></tr></table></figure>
-
-<p>View 只声明”我有个命令”，完全不知道它会干什么。</p>
-<h3 id="1-2-ICommand-只有三个成员"><a href="#1-2-ICommand-只有三个成员" class="headerlink" title="1.2 ICommand 只有三个成员"></a>1.2 <code>ICommand</code> 只有三个成员</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">ICommand</span><br>&#123;<br>    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">CanExecute</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> parameter</span>)</span>;   <span class="hljs-comment">// 现在能不能执行？</span><br>    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">Execute</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> parameter</span>)</span>;      <span class="hljs-comment">// 执行</span><br>    <span class="hljs-keyword">event</span> EventHandler CanExecuteChanged; <span class="hljs-comment">// 什么时候重新问 CanExecute</span><br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>WPF 的按钮内部逻辑很简单：</p>
-<ul>
-<li>加载时问一次 <code>CanExecute</code>，<code>false</code> 就把自己变灰（<code>IsEnabled = false</code>）；</li>
-<li>点击时调 <code>Execute</code>；</li>
-<li><code>CanExecuteChanged</code> 一触发，重新问一次 <code>CanExecute</code>。</li>
-</ul>
-<blockquote>
-<p>📌 注意：<code>CanExecute</code> 返回 <code>false</code> 时按钮是<strong>变灰不可点</strong>，不是”点了没反应”。如果按钮看着正常但点不动，那是 <code>CanExecute</code> 恒为 <code>false</code>，不是绑定失败。</p>
-</blockquote>
-<h3 id="1-3-完整链路"><a href="#1-3-完整链路" class="headerlink" title="1.3 完整链路"></a>1.3 完整链路</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">鼠标点下<br>  → ButtonBase.OnClick()<br>  → Button.Command.CanExecute() 为 true<br>  → Button.Command.Execute(CommandParameter)<br>  → DelegateCommand / ReactiveCommand 内部 OnNext<br>  → 你写的 OnLogoutCommand()<br></code></pre></td></tr></table></figure>
-
-<p><code>CommandParameter</code> 可以传参，比如列表项里 <code>CommandParameter=&quot;&#123;Binding&#125;&quot;</code>，<code>Execute(object parameter)</code> 里强转回来。</p>
-<h3 id="1-4-Prism-的-DelegateCommand-vs-ReactiveUI-的-ReactiveCommand"><a href="#1-4-Prism-的-DelegateCommand-vs-ReactiveUI-的-ReactiveCommand" class="headerlink" title="1.4 Prism 的 DelegateCommand vs ReactiveUI 的 ReactiveCommand"></a>1.4 Prism 的 DelegateCommand vs ReactiveUI 的 ReactiveCommand</h3><p>你项目里两种都用了（<code>ShellViewModel</code> 用 <code>DelegateCommand</code>，<code>MainViewModel</code> 用 <code>ReactiveCommand</code>），它们是同一个 <code>ICommand</code> 的两套实现：</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th><code>DelegateCommand</code>（Prism）</th>
-<th><code>ReactiveCommand</code>（ReactiveUI）</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>命名空间</td>
-<td><code>Prism.Commands</code></td>
-<td><code>ReactiveUI</code></td>
-</tr>
-<tr>
-<td>基础用法</td>
-<td><code>new DelegateCommand(OnSave)</code></td>
-<td><code>ReactiveCommand.Create(OnSave)</code></td>
-</tr>
-<tr>
-<td>可执行条件</td>
-<td><code>ObservesCanExecute(() =&gt; IsValid)</code></td>
-<td>由 <code>IObservable&lt;bool&gt;</code> 流控制</td>
-</tr>
-<tr>
-<td>执行中禁用</td>
-<td>要自己加标志位</td>
-<td><code>IsExecuting</code> 天然可用，自动防重复点击</td>
-</tr>
-<tr>
-<td>异步</td>
-<td>Prism 8 用 <code>FromAsyncHandler</code></td>
-<td>天然支持 <code>async</code></td>
-</tr>
-<tr>
-<td>适合</td>
-<td>简单同步命令</td>
-<td>异步、需要节流&#x2F;组合的场景</td>
-</tr>
-</tbody></table>
-<blockquote>
-<p>📌 注意：两者别在同一个 ViewModel 里混着用太深。<code>ReactiveCommand</code> 依赖 ReactiveUI 的调度器（<code>RxApp.MainThreadScheduler</code>），如果你发现命令执行了但界面不刷新，先怀疑线程&#x2F;调度器，而不是 Prism。</p>
-</blockquote>
-<hr>
-<h2 id="2-构造函数注入-IRegionManager"><a href="#2-构造函数注入-IRegionManager" class="headerlink" title="2. 构造函数注入 IRegionManager"></a>2. 构造函数注入 <code>IRegionManager</code></h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MainViewModel</span><br>&#123;<br>    <span class="hljs-keyword">public</span> IRegionManager RegionManager &#123; <span class="hljs-keyword">get</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainViewModel</span>(<span class="hljs-params">IRegionManager regionManager</span>)</span><br>    &#123;<br>        <span class="hljs-keyword">this</span>.RegionManager = regionManager;<br>        LogoutCommand = ReactiveCommand.Create(OnLogoutCommand);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<h3 id="这段为什么能拿到实例？"><a href="#这段为什么能拿到实例？" class="headerlink" title="这段为什么能拿到实例？"></a>这段为什么能拿到实例？</h3><p>Prism 启动时做了两件事：</p>
-<ol>
-<li>在 <code>RegisterTypes</code> 之前，把 <code>IRegionManager</code> 以<strong>单例</strong>注册进容器；</li>
-<li><code>prism:ViewModelLocator.AutoWireViewModel=&quot;True&quot;</code> 时，ViewModel 也是<strong>由容器创建</strong>的（不是 <code>new</code>），所以构造函数的参数会被容器自动填好。</li>
-</ol>
-<p>这就是”依赖注入”在 WPF 里的样子：<strong>你不 new 对象，容器 new，并且顺手把它需要的东西递进去。</strong></p>
-<h3 id="一个可读性问题"><a href="#一个可读性问题" class="headerlink" title="一个可读性问题"></a>一个可读性问题</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> IRegionManager RegionManager &#123; <span class="hljs-keyword">get</span>; &#125;   <span class="hljs-comment">// ← 属性名和类型名一模一样</span><br>...<br>RegionManager.RequestNavigate(...)             <span class="hljs-comment">// 这里调的是属性，不是类型</span><br></code></pre></td></tr></table></figure>
-
-<p>能编译、能跑（C# 里成员优先于类型名），但有两个隐患：</p>
-<ul>
-<li>读代码的人一眼看不出这是”实例调用”还是”静态调用”；</li>
-<li>万一哪天属性没赋值（为 <code>null</code>），就是 <code>NullReferenceException</code>，而且报错信息很难看出原因。</li>
-</ul>
-<p><strong>建议改成私有字段</strong>：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br></code></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="3-RequestNavigate-到底做了什么"><a href="#3-RequestNavigate-到底做了什么" class="headerlink" title="3. RequestNavigate 到底做了什么"></a>3. <code>RequestNavigate</code> 到底做了什么</h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">RegionManager.RequestNavigate(RegionNames.MainRegion, ViewNames.LoginView);<br><span class="hljs-comment">//                              &quot;MainRegion&quot;              &quot;LoginView&quot;</span><br></code></pre></td></tr></table></figure>
-
-<h3 id="3-1-两个参数的含义"><a href="#3-1-两个参数的含义" class="headerlink" title="3.1 两个参数的含义"></a>3.1 两个参数的含义</h3><table>
-<thead>
-<tr>
-<th>参数</th>
-<th>含义</th>
-<th>来源</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>第 1 个：区域名</td>
-<td>往哪个”坑位”里放东西</td>
-<td><code>Shell.xaml</code> 里 <code>prism:RegionManager.RegionName=&quot;&#123;x:Static share:RegionNames.MainRegion&#125;&quot;</code></td>
-</tr>
-<tr>
-<td>第 2 个：视图名</td>
-<td>放哪个视图</td>
-<td><code>RegisterForNavigation&lt;LoginView&gt;()</code> 注册时登记的名字，默认就是类型名 <code>&quot;LoginView&quot;</code></td>
-</tr>
-</tbody></table>
-<p><strong>这两个名字必须和”注册”时完全一致</strong>，差一个字母就导航失败。</p>
-<h3 id="3-2-内部七步"><a href="#3-2-内部七步" class="headerlink" title="3.2 内部七步"></a>3.2 内部七步</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">① 在 RegionManager 的 Regions 集合里找 &quot;MainRegion&quot;<br>      找不到 → 导航失败（异常写进 NavigationResult）<br><br>② 向该区域发起导航请求<br>      Region.RequestNavigate(uri, callback)<br><br>③ 用 &quot;LoginView&quot; 去视图注册表里查类型<br>      查不到 → 失败（这就是必须先 RegisterForNavigation 的原因）<br><br>④ 问区域里现有的视图：&quot;你还能不能代表这次导航？&quot;<br>      视图实现 INavigationAware.IsNavigationTarget()，返回 true 就复用旧实例<br><br>⑤ 不能复用 → 让容器创建新实例<br>      （容器创建时会顺带触发 ViewModelLocator 生成 LoginViewModel）<br><br>⑥ 把旧视图（MainView）从区域里移除，把新视图加进去<br>      ContentControl.Content 被替换 → 界面刷新<br><br>⑦ 触发导航生命周期<br>      OnNavigatedFrom（旧视图）→ OnNavigatedTo（新视图）<br>      最后执行你传的导航回调<br></code></pre></td></tr></table></figure>
-
-<h3 id="3-3-为什么”必须先注册”"><a href="#3-3-为什么”必须先注册”" class="headerlink" title="3.3 为什么”必须先注册”"></a>3.3 为什么”必须先注册”</h3><p><code>RequestNavigate</code> 只知道一个<strong>字符串</strong> <code>&quot;LoginView&quot;</code>，它不认识 <code>LoginView</code> 这个类。它要靠注册表把「名字 → 类型」对上：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">RegisterTypes</span>(<span class="hljs-params">IContainerRegistry containerRegistry</span>)</span><br>&#123;<br>    containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br>    containerRegistry.RegisterForNavigation&lt;MainView&gt;();<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p><code>RegisterForNavigation&lt;T&gt;()</code> 做了两件事：</p>
-<ol>
-<li>把 <code>T</code> 注册进容器（<code>Register(typeof(object), typeof(T), name)</code>）；</li>
-<li>记下”这个名字对应这个类型”，供导航时查。</li>
-</ol>
-<p>也可以自定义名字：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">containerRegistry.RegisterForNavigation&lt;LoginView&gt;(<span class="hljs-string">&quot;登录页&quot;</span>);<br><span class="hljs-comment">// 那导航就必须写 RequestNavigate(&quot;MainRegion&quot;, &quot;登录页&quot;)</span><br></code></pre></td></tr></table></figure>
-
-<blockquote>
-<p>📌 注意：<strong>忘了注册，编译期完全没事，运行时也常常不报错</strong>——只是页面不动。这是 Prism 项目里最高频的”灵异事件”。</p>
-</blockquote>
-<h3 id="3-4-导航-≠-打开窗口"><a href="#3-4-导航-≠-打开窗口" class="headerlink" title="3.4 导航 ≠ 打开窗口"></a>3.4 导航 ≠ 打开窗口</h3><p>这一点最容易误解。</p>
-<p><code>RequestNavigate</code> 的结果是：<strong><code>MainRegion</code> 这个区域内显示的东西变了</strong>。它没有新建窗口、没有关闭窗口、没有销毁 <code>Shell</code>。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">Shell（窗口，从头到尾就这一个）<br>└── Grid<br>    └── ContentControl  RegionName=&quot;MainRegion&quot;<br>            ├─ 登录时：装 LoginView<br>            └─ 注销时：装 MainView  （同一个坑位，换内容）<br></code></pre></td></tr></table></figure>
-
-<p>所以你的注销逻辑根本不需要 <code>new LoginWindow()</code>，也不需要 <code>Close()</code>——<strong>窗口一直是 Shell，只是里面换了一页。</strong></p>
-<hr>
-<h2 id="4-你这个注销流程的完整时序"><a href="#4-你这个注销流程的完整时序" class="headerlink" title="4. 你这个注销流程的完整时序"></a>4. 你这个注销流程的完整时序</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">头像 MouseUp<br>   ↓  i:Interaction.Triggers + InvokeCommandAction<br>LogoutCommand.Execute()<br>   ↓  ReactiveCommand.Create(OnLogoutCommand)<br>OnLogoutCommand()<br>   ↓  ① 清 token / 清缓存（你现在留空）<br>   ↓  ② RequestNavigate(&quot;MainRegion&quot;, &quot;LoginView&quot;)<br>Region 内部：移除 MainView → 容器创建 LoginView + LoginViewModel → 装载<br>   ↓<br>OnNavigatedFrom（MainView 的 VM，如果你实现了 INavigationAware）<br>   ↓<br>OnNavigatedTo（LoginViewModel）<br>   ↓<br>界面回到登录页<br></code></pre></td></tr></table></figure>
-
-<p>注意最后两步的顺序：<strong>先 <code>From</code> 后 <code>To</code></strong>，且都是在新视图装配完成之后触发。</p>
-<hr>
-<h2 id="5-五个坑（按踩到概率排序）"><a href="#5-五个坑（按踩到概率排序）" class="headerlink" title="5. 五个坑（按踩到概率排序）"></a>5. 五个坑（按踩到概率排序）</h2><table>
-<thead>
-<tr>
-<th>##</th>
-<th>现象</th>
-<th>原因</th>
-<th>排查</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>1</td>
-<td>点按钮完全没反应</td>
-<td><code>Command</code> 绑定失败（VM 里没这个属性 &#x2F; DataContext 为空）</td>
-<td>看输出窗口的 <code>System.Windows.Data Error</code>；或在 setter 打断点</td>
-</tr>
-<tr>
-<td>2</td>
-<td>命令执行了但页面不跳</td>
-<td><code>MainView</code>&#x2F;<code>LoginView</code> 没 <code>RegisterForNavigation</code></td>
-<td>给导航加回调打印 <code>result.Exception</code></td>
-</tr>
-<tr>
-<td>3</td>
-<td>跳转后一片空白</td>
-<td>视图根节点是 <code>Window</code>，不是 <code>UserControl</code></td>
-<td>改成 <code>UserControl</code></td>
-</tr>
-<tr>
-<td>4</td>
-<td>跳过去看不到内容 &#x2F; 塌成一小块</td>
-<td><code>ContentControl</code> 没设 <code>HorizontalContentAlignment=&quot;Stretch&quot;</code></td>
-<td>补上 <code>Stretch</code></td>
-</tr>
-<tr>
-<td>5</td>
-<td>登出再登录，输入框里还是上次的内容</td>
-<td>视图实例被复用了（<code>IsNavigationTarget</code> 默认行为）</td>
-<td>实现 <code>INavigationAware.IsNavigationTarget</code> 返回 <code>false</code>，或导航前清状态</td>
-</tr>
-</tbody></table>
-<h3 id="调试用导航回调和-MessageBox"><a href="#调试用导航回调和-MessageBox" class="headerlink" title="调试用导航回调和 MessageBox"></a>调试用导航回调和 <code>MessageBox</code></h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">_regionManager.RequestNavigate(<br>    RegionNames.MainRegion,<br>    ViewNames.LoginView,<br>    result =&gt;<br>    &#123;<br>        <span class="hljs-keyword">if</span> (result.Exception != <span class="hljs-literal">null</span>)<br>            MessageBox.Show(result.Exception.ToString());<br>    &#125;);<br></code></pre></td></tr></table></figure>
-
-<p>正式项目里换成日志，但开发阶段这个最能省时间。</p>
-<hr>
-<h2 id="6-面试题"><a href="#6-面试题" class="headerlink" title="6. 面试题"></a>6. 面试题</h2><h3 id="Q1：ICommand-和普通事件有什么区别？CanExecute-什么时候会被调用？"><a href="#Q1：ICommand-和普通事件有什么区别？CanExecute-什么时候会被调用？" class="headerlink" title="Q1：ICommand 和普通事件有什么区别？CanExecute 什么时候会被调用？"></a>Q1：<code>ICommand</code> 和普通事件有什么区别？<code>CanExecute</code> 什么时候会被调用？</h3><blockquote>
-<p><code>ICommand</code> 把”触发”和”处理”解耦：View 只知道有个命令，不知道谁处理。<code>CanExecute</code> 在三种时机被问：命令绑定时、<code>CanExecuteChanged</code> 触发时、<code>CommandManager.RequerySuggested</code> 触发的 UI 活动（如键盘&#x2F;鼠标事件）之后。<code>DelegateCommand</code> 通过 <code>ObservesCanExecute</code> 主动触发 <code>RaiseCanExecuteChanged</code>，比依赖 <code>CommandManager</code> 的轮询更可控。</p>
-</blockquote>
-<h3 id="Q2：RequestNavigate-内部发生了什么？为什么必须先-RegisterForNavigation？"><a href="#Q2：RequestNavigate-内部发生了什么？为什么必须先-RegisterForNavigation？" class="headerlink" title="Q2：RequestNavigate 内部发生了什么？为什么必须先 RegisterForNavigation？"></a>Q2：<code>RequestNavigate</code> 内部发生了什么？为什么必须先 <code>RegisterForNavigation</code>？</h3><blockquote>
-<p>它先按区域名找到 <code>IRegion</code>，再用视图名去视图注册表里查类型（这一步依赖 <code>RegisterForNavigation</code> 的登记），然后询问区域里现有视图能否复用（<code>IsNavigationTarget</code>），不能则让容器创建实例，最后替换区域内容并触发 <code>OnNavigatedFrom</code>&#x2F;<code>OnNavigatedTo</code>。没注册就查不到类型，导航失败但通常不抛异常，只写进 <code>NavigationResult</code>。</p>
-</blockquote>
-<h3 id="Q3：怎么阻止用户在有未保存内容时离开当前页面？"><a href="#Q3：怎么阻止用户在有未保存内容时离开当前页面？" class="headerlink" title="Q3：怎么阻止用户在有未保存内容时离开当前页面？"></a>Q3：怎么阻止用户在有未保存内容时离开当前页面？</h3><blockquote>
-<p>让对应 ViewModel 实现 <code>IConfirmNavigationRequest</code>，在 <code>ConfirmNavigationRequest</code> 里弹确认框，通过 <code>continuationCallback(true/false)</code> 决定是否放行。注意这个回调是异步的，不要直接 <code>return</code>。</p>
-</blockquote>
-<hr>
-<h2 id="7-速查"><a href="#7-速查" class="headerlink" title="7. 速查"></a>7. 速查</h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 1. 注册（App.RegisterTypes）</span><br>containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br>containerRegistry.RegisterForNavigation&lt;MainView&gt;();<br><br><span class="hljs-comment">// 2. 区域（Shell.xaml）</span><br>&lt;ContentControl prism:RegionManager.RegionName=<span class="hljs-string">&quot;&#123;x:Static share:RegionNames.MainRegion&#125;&quot;</span><br>                HorizontalContentAlignment=<span class="hljs-string">&quot;Stretch&quot;</span><br>                VerticalContentAlignment=<span class="hljs-string">&quot;Stretch&quot;</span> /&gt;<br><br><span class="hljs-comment">// 3. 注入</span><br><span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br><br><span class="hljs-comment">// 4. 导航</span><br>_regionManager.RequestNavigate(RegionNames.MainRegion, ViewNames.LoginView);<br><br><span class="hljs-comment">// 5. 命令（XAML）</span><br>&lt;Button Command=<span class="hljs-string">&quot;&#123;Binding LogoutCommand&#125;&quot;</span> /&gt;<br></code></pre></td></tr></table></figure>
-
-<p><strong>记住一句话</strong>：域区是”坑位”，注册是”上户口”，导航是”请谁上台”。</p>
-]]></content>
+    <title>送给自己的礼物</title>
+    <url>/posts/3bdf.html</url>
+    <content><![CDATA[<div class="hbe hbe-container" id="hexo-blog-encrypt"
+     data-hbe-format="4"
+     data-wpm="抱歉, 这个密码看着不太对, 请再试试."
+     data-whm="抱歉, 这个密码看着不太对, 请再试试."
+     data-salt="1ac27de5131f8565aab0138464ec4263b7715bf3046315de0f2767b2f3c2359c"
+     data-nonce="82bc2650db93dff430c76ce0"
+     data-kdf-iterations="600000"
+     data-auto-save="true">
+  <script id="hbeData" type="hbeData">
+    1f901a78e1507b1a93519c316b3eb3e910adf43fa3641dd6e1b2dcfb421b1769e3623adb3cada51bc5981ad56d5b2163af2f7c9526ccfc2abbcc5ddf9964663667293818507fed3ebaac484ceb83ac7d8fc17d5ae6632f37ec680d42021da5155f2235a85c80c4407e7da20d96d15f6e9bf4a6ee7a4890b15b506f7500d3246feec619b6c96a395a02d375a8fb63d7e6e4888a73f55c461f63af9b908dc7fe486c419f32c742fc7a12d088994695400dd3d136c03fec82e584c15080fef66642373e8d9cceabe8a1c40ba1f81056860681db6866568c798bfd119b651b56e1dcc0017caeab41052e1fbf4907dd957744a478598532df2451706742b6ae4990c14bc763a9af28320b382aa2bbce93a4c65719130d17f60861182f462547fd1ec97b92398e3aae74dcdb800ba45a49b5ddefde3762bd330197f0e110d8133103bf66696eb07635f22b7914d9420f17a11c9262389d2321880b391e5a4697fdb39543124bee79de6bb05e0164a7f0e4dabcc49d5d21e76d5192b8af0bd084a7bc7d9911399026d237d1d4a2da2fcc0dc0e8c74ac5a63d341bbe11a65bd3efb57a726c158450a775d6a86dc30bece557680dab6c6150ef044594a2c7b0617c79ea0e94653e689bd63a072026b59fdc26ff9894560925f2d6f865c59fc824865d19e892a801850973704fac75559b254401e1a74ce8e4630a8afe4005ba2352a39e006b7f684db043db77d0c5f91f9ed0dcfa6669b935ef7498c63471eb09e8505d2329bb18eccda5ab201d7cf678371a045dda2944c975b8451b3291
+  </script>
+  <div class="hbe hbe-content">
+    <form id="hbeForm" class="hbe hbe-form">
+      <div class="hbe hbe-input hbe-input-default">
+      <input class="hbe hbe-input-field hbe-input-field-default" type="password" id="hbePass">
+      <label class="hbe hbe-input-label hbe-input-label-default" for="hbePass">
+        <span class="hbe hbe-input-label-content hbe-input-label-content-default">请输入密码</span>
+      </label>
+    </div>
+      <button class="hbe hbe-button" type="submit">解密</button>
+      <div class="hbe hbe-error" role="alert" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script data-pjax src="/lib/hbe.a3b9f59caa.js"></script><link href="/css/hbe.style.css" rel="stylesheet" type="text/css">]]></content>
       <categories>
-        <category>WPF</category>
+        <category>闲聊杂谈</category>
       </categories>
       <tags>
-        <tag>Prism</tag>
+        <tag>轻语</tag>
       </tags>
   </entry>
   <entry>
@@ -7024,43 +7040,72 @@
         <category>闲聊杂谈</category>
       </categories>
       <tags>
-        <tag>轻语</tag>
         <tag>随记</tag>
+        <tag>轻语</tag>
       </tags>
   </entry>
   <entry>
-    <title>送给自己的礼物</title>
-    <url>/posts/3bdf.html</url>
-    <content><![CDATA[<div class="hbe hbe-container" id="hexo-blog-encrypt"
-     data-hbe-format="4"
-     data-wpm="抱歉, 这个密码看着不太对, 请再试试."
-     data-whm="抱歉, 这个密码看着不太对, 请再试试."
-     data-salt="1ac27de5131f8565aab0138464ec4263b7715bf3046315de0f2767b2f3c2359c"
-     data-nonce="34d9dc94e3e00135aea13b6d"
-     data-kdf-iterations="600000"
-     data-auto-save="true">
-  <script id="hbeData" type="hbeData">
-    1f4fe7adf2a301ef8e7a121bd53a46b33dd09e810c8beb373c469254d349c53c82210e8d1422e920021f6414082abcf803e7e1223f0368b3a6aab09c0f2c64f5a5525ff9649b86e24e28f018577a065aa2471f2682500a9c02b78b6d7fdeea3a99f6d95273516527f09f6dc5ba9a066578534dadadac3167e8b0b08ec10c9b27f3bbbc78c5bba2c429d50538b1c61a7d2d88eb96339c772b2e9cc0dd0d259c0c9582983d3020a29867dc170fd5bdabe283df00b8d704f0913983fb3f73a32780c0604945152c1a34d9bd8bba3df44e10f1b1eebda5b32d017146ebd95f231439949195193a193c95aaee73a698711c26dab58579c23932802931053c0fbb054f66c60e9944c0bf8eb02a956feed5b885ed95b4716859ed34dd5d35bc57c3585dfa3c8e9f7e11c201b349469e436194f0f8fba9e232650aef6f0d2c2e324326ea40e6bf2b8650a4ee303b6890eecc4cc4dc8110b1809bb9ad591c8b4f38aba75fb9b997ffbc6e4509a01ab33f1b609acbdd3437f7646b4d819b5cccaf6cca38ad38226e410ec0e1af8a27203232dd9824505fb6a2ef8680d2e754cbe0df7b1e02f9fcfd9cc2a01c3fe51956debe785264425c11a169ab9f53898dfbde0969303715cab9ef29bd31f9385055c6ac9852bd0bcd967eb85204a6fface0c34cfc0476124b52f40c6678f3ccdc751493b89e2e7127efc0c98ef02822c64ed512e9eb2acd2b0ce55430107fd7edaf5569cd3b7da4729d47ebb674cf58a5ec1877222ad8a8c2956f4a0ab4cf655270ab233601536bd2743c38434e365089
-  </script>
-  <div class="hbe hbe-content">
-    <form id="hbeForm" class="hbe hbe-form">
-      <div class="hbe hbe-input hbe-input-default">
-      <input class="hbe hbe-input-field hbe-input-field-default" type="password" id="hbePass">
-      <label class="hbe hbe-input-label hbe-input-label-default" for="hbePass">
-        <span class="hbe hbe-input-label-content hbe-input-label-content-default">请输入密码</span>
-      </label>
-    </div>
-      <button class="hbe hbe-button" type="submit">解密</button>
-      <div class="hbe hbe-error" role="alert" aria-live="polite"></div>
-    </form>
-  </div>
-</div>
-<script data-pjax src="/lib/hbe.a3b9f59caa.js"></script><link href="/css/hbe.style.css" rel="stylesheet" type="text/css">]]></content>
+    <title>软件设置开机自启</title>
+    <url>/posts/7e40.html</url>
+    <content><![CDATA[<ol>
+<li>按下 <code>Win + R</code>，输入 <code>shell:startup</code> 并回车，打开当前用户的启动文件夹。</li>
+<li>将你的 C# 程序的<strong>快捷方式</strong>拖入该文件夹即可。</li>
+<li>如果你希望<strong>所有用户</strong>登录时都启动，可以按 <code>Win + R</code> 输入 <code>shell:common startup</code>，将快捷方式放入公共启动文件夹。</li>
+</ol>
+<blockquote>
+<p><strong>注意</strong>：通过此方式启动的程序，如果包含可见窗口，开机后窗口会直接弹出，无法在后台静默运行</p>
+</blockquote>
+]]></content>
       <categories>
-        <category>闲聊杂谈</category>
+        <category>经验分享</category>
       </categories>
       <tags>
-        <tag>轻语</tag>
+        <tag>项目笔记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>周末小记2</title>
+    <url>/posts/b569.html</url>
+    <content><![CDATA[<p><span class="sy-block sy-block-error">时间：2026年11月23日 - 2026年11月29日</span></p>
+<p>这周是双休 ，这周总结的话差不多就是：<span data-type="text" class="sy-c-13">心情难受</span> | <span data-type="text" class="sy-c-3">疲惫</span> | <span data-type="text" class="sy-c-1">向上</span> | <span data-type="text" class="sy-c-8">委屈</span></p>
+<p>这周的话从周一到周四可以说我的作息是非常不规律的 ，熬夜刷手机 ，然后再就是自制力很差</p>
+<p>庆幸的是自己开始在生活上慢慢的做规划 ，决心找回自己 ，并开始准备进行<a href="https://lunanorth.netlify.app/habit/">打卡</a>了</p>
+<p>还有就是工作上 ，由于自己不规律的作息导致自己在工作上迷迷糊糊的 ，再到后面周四那会吧 ，我觉得序号列那里不符合原生控件就为了还原控件就准备修改下 ，结果确实好心办了坏事 ，我记得我明明拉了下最新的代码的 ，结果确是</p>
+<div class="wechat" style="--wechat-self-bg:#95EC69;--wechat-max:100%"><div class="wechat-time"><span>2026-11-28 11:55</span></div><div class="wechat-row wechat-row-other"><div class="wechat-avatar"><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261129112514350-1418324842.jpg" alt=""></div><div class="wechat-bubble">改的很好，下次别改了</div></div><div class="wechat-row wechat-row-other"><div class="wechat-avatar"><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261129112514350-1418324842.jpg" alt=""></div><div class="wechat-bubble">以后就不要再修改外观样式了</div></div><div class="wechat-row wechat-row-self"><div class="wechat-avatar"><img src="/images/avatar.jpg" alt=""></div><div class="wechat-bubble wechat-bubble-self">好的</div></div></div>
+
+<p>当时听着心里挺难受的吧 ，于是在周五的时候自己就准备独自外出去惠山古镇放松下心情 ，走走看看 ，确实心境也发生了不小的变化 ，也逐渐做到了理解对方 ，理解自己 ，换位思考下 ，自己好不容易改的结果一同步却发现样式什么的都乱了 ，自己也挺不好受的</p>
+<p>不过我自己心里也总归是有些不太好受的吧 ，ε&#x3D;(´ο｀*)))唉 ，以后处理工作的时候就不去改代码了吧 ，在工作之余多去学习下自己手头上的东西 ，另外就是更多的就是专注自己吧 ，好像话题扯远了 ，分享下我在惠山古镇所拍摄的吧</p>
+<div class="imggrid imggrid-cols-2" style="--imggrid-gap:6px;--imggrid-radius:8px"><figure class="imggrid-item"><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261129115844844-415446803.jpg" alt="03b34581932f9335b7adefb994fe336b" loading="lazy"></figure><figure class="imggrid-item"><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261129115846595-804335864.jpg" alt="431b88aedbd98d97b26b6d83c978178c" loading="lazy"></figure><figure class="imggrid-item"><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261129115848347-659385517.jpg" alt="c56e761c4293c4b8310330ba6be14f19" loading="lazy"></figure><figure class="imggrid-item"><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261129115850063-1194187627.jpg" alt="c443d8cd369951a1390f9655ece64ccf" loading="lazy"></figure></div>
+
+<p>其实转了挺多地方的 ，确实心情不好的时候出去转一转带给我的反馈确实挺大的 ，我始终觉得我没怎么深度思考过 ，通过出门可以让我短暂的放空思绪 ，如果一直待在出租屋里面的话 ，会让我变得有些懒惰起来了 ，我不太喜欢这样子</p>
+<p>逛完之后自己就去吃了自助餐 ，吃着还行吧 ，但总归有些不太喜欢的 ，然后去休息了下 ，回来的之后不知道是感冒了还是怎么回事 ，总觉得不太舒服 ，也可能是因为感冒发烧了 ，当时头特别的晕 ，应该是吹凉风了</p>
+<p>到了周六就浑身没劲 ，饭也不想吃 ，什么都不想要去做 ，基本上算是荒废了一天的时间</p>
+<p>下周的话就准备好好打卡 ，将每天自己规划的内容给做了 ，少玩一些手机 ，腾出更多的时间去看书 ，学习 ，锻炼 ，差不多就是这样子 ，下周对我来说的话任务量挺大的 ，我准备下周就结束目前在做的一个<code>prism项目</code> , 然后在这个过程中顺便再过一下Prism 基础学习 ，对我来说本周确实发生了很多事情的吧 ，也让我对工作产生了新的认知和看法</p>
+<p>最后就是希望在以后不要将工作的情绪带到生活中 ，这样子不值当的</p>
+]]></content>
+      <categories>
+        <category>周末小记</category>
+      </categories>
+      <tags>
+        <tag>小记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>周末小记3</title>
+    <url>/posts/75a8.html</url>
+    <content><![CDATA[<p><span class="sy-block sy-block-error">时间：2026年12月07日 - 2026年12月13日</span></p>
+<p>最近确实是发生了挺多的事情 ，可能是由于精力的投入还是觉得这周过得挺快的 ，到现在不知不觉就已经周六了</p>
+<p>这段时间自己的学习积极性也没有之前的那么高昂了 ，这是是需要给注意下的 ，不要做状态洁癖 ，有时间就继续去进行学习吧</p>
+<p>还有博客园主题 ，这周我做了两款博客园主题 ，一个是仿照目前的 ，另一个是其他的 ，也有可能是动了想要转到博客园的念头了吧 ，还是因为自己就是想要去完整自己很久以前想做一款博客园主题仿照Hexo-butterfly主题的缘故 ，做完之后我会在想我是否继续在博客园中记录笔记呢</p>
+<p>现在的话我还是继续在我的个人博客中去进行一个记录吧 ，主要原因还是不太想要引起什么关注吧 ，自己想发什么就发什么比较自在</p>
+<p>在博客园中会让我觉得有点不太自在的一个感受</p>
+<p>后面不能够懈怠了 ，继续做学习记录</p>
+]]></content>
+      <categories>
+        <category>周末小记</category>
+      </categories>
+      <tags>
+        <tag>随记</tag>
       </tags>
   </entry>
   <entry>
@@ -7142,51 +7187,6 @@
       </categories>
       <tags>
         <tag>通信组件</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>周末小记2</title>
-    <url>/posts/b569.html</url>
-    <content><![CDATA[<p><span class="sy-block sy-block-error">时间：2026年11月23日 - 2026年11月29日</span></p>
-<p>这周是双休 ，这周总结的话差不多就是：<span data-type="text" class="sy-c-13">心情难受</span> | <span data-type="text" class="sy-c-3">疲惫</span> | <span data-type="text" class="sy-c-1">向上</span> | <span data-type="text" class="sy-c-8">委屈</span></p>
-<p>这周的话从周一到周四可以说我的作息是非常不规律的 ，熬夜刷手机 ，然后再就是自制力很差</p>
-<p>庆幸的是自己开始在生活上慢慢的做规划 ，决心找回自己 ，并开始准备进行<a href="https://lunanorth.netlify.app/habit/">打卡</a>了</p>
-<p>还有就是工作上 ，由于自己不规律的作息导致自己在工作上迷迷糊糊的 ，再到后面周四那会吧 ，我觉得序号列那里不符合原生控件就为了还原控件就准备修改下 ，结果确实好心办了坏事 ，我记得我明明拉了下最新的代码的 ，结果确是</p>
-<div class="wechat" style="--wechat-self-bg:#95EC69;--wechat-max:100%"><div class="wechat-time"><span>2026-11-28 11:55</span></div><div class="wechat-row wechat-row-other"><div class="wechat-avatar"><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261129112514350-1418324842.jpg" alt=""></div><div class="wechat-bubble">改的很好，下次别改了</div></div><div class="wechat-row wechat-row-other"><div class="wechat-avatar"><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261129112514350-1418324842.jpg" alt=""></div><div class="wechat-bubble">以后就不要再修改外观样式了</div></div><div class="wechat-row wechat-row-self"><div class="wechat-avatar"><img src="/images/avatar.jpg" alt=""></div><div class="wechat-bubble wechat-bubble-self">好的</div></div></div>
-
-<p>当时听着心里挺难受的吧 ，于是在周五的时候自己就准备独自外出去惠山古镇放松下心情 ，走走看看 ，确实心境也发生了不小的变化 ，也逐渐做到了理解对方 ，理解自己 ，换位思考下 ，自己好不容易改的结果一同步却发现样式什么的都乱了 ，自己也挺不好受的</p>
-<p>不过我自己心里也总归是有些不太好受的吧 ，ε&#x3D;(´ο｀*)))唉 ，以后处理工作的时候就不去改代码了吧 ，在工作之余多去学习下自己手头上的东西 ，另外就是更多的就是专注自己吧 ，好像话题扯远了 ，分享下我在惠山古镇所拍摄的吧</p>
-<div class="imggrid imggrid-cols-2" style="--imggrid-gap:6px;--imggrid-radius:8px"><figure class="imggrid-item"><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261129115844844-415446803.jpg" alt="03b34581932f9335b7adefb994fe336b" loading="lazy"></figure><figure class="imggrid-item"><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261129115846595-804335864.jpg" alt="431b88aedbd98d97b26b6d83c978178c" loading="lazy"></figure><figure class="imggrid-item"><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261129115848347-659385517.jpg" alt="c56e761c4293c4b8310330ba6be14f19" loading="lazy"></figure><figure class="imggrid-item"><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261129115850063-1194187627.jpg" alt="c443d8cd369951a1390f9655ece64ccf" loading="lazy"></figure></div>
-
-<p>其实转了挺多地方的 ，确实心情不好的时候出去转一转带给我的反馈确实挺大的 ，我始终觉得我没怎么深度思考过 ，通过出门可以让我短暂的放空思绪 ，如果一直待在出租屋里面的话 ，会让我变得有些懒惰起来了 ，我不太喜欢这样子</p>
-<p>逛完之后自己就去吃了自助餐 ，吃着还行吧 ，但总归有些不太喜欢的 ，然后去休息了下 ，回来的之后不知道是感冒了还是怎么回事 ，总觉得不太舒服 ，也可能是因为感冒发烧了 ，当时头特别的晕 ，应该是吹凉风了</p>
-<p>到了周六就浑身没劲 ，饭也不想吃 ，什么都不想要去做 ，基本上算是荒废了一天的时间</p>
-<p>下周的话就准备好好打卡 ，将每天自己规划的内容给做了 ，少玩一些手机 ，腾出更多的时间去看书 ，学习 ，锻炼 ，差不多就是这样子 ，下周对我来说的话任务量挺大的 ，我准备下周就结束目前在做的一个<code>prism项目</code> , 然后在这个过程中顺便再过一下Prism 基础学习 ，对我来说本周确实发生了很多事情的吧 ，也让我对工作产生了新的认知和看法</p>
-<p>最后就是希望在以后不要将工作的情绪带到生活中 ，这样子不值当的</p>
-]]></content>
-      <categories>
-        <category>周末小记</category>
-      </categories>
-      <tags>
-        <tag>小记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>周末小记3</title>
-    <url>/posts/75a8.html</url>
-    <content><![CDATA[<p><span class="sy-block sy-block-error">时间：2026年12月07日 - 2026年12月13日</span></p>
-<p>最近确实是发生了挺多的事情 ，可能是由于精力的投入还是觉得这周过得挺快的 ，到现在不知不觉就已经周六了</p>
-<p>这段时间自己的学习积极性也没有之前的那么高昂了 ，这是是需要给注意下的 ，不要做状态洁癖 ，有时间就继续去进行学习吧</p>
-<p>还有博客园主题 ，这周我做了两款博客园主题 ，一个是仿照目前的 ，另一个是其他的 ，也有可能是动了想要转到博客园的念头了吧 ，还是因为自己就是想要去完整自己很久以前想做一款博客园主题仿照Hexo-butterfly主题的缘故 ，做完之后我会在想我是否继续在博客园中记录笔记呢</p>
-<p>现在的话我还是继续在我的个人博客中去进行一个记录吧 ，主要原因还是不太想要引起什么关注吧 ，自己想发什么就发什么比较自在</p>
-<p>在博客园中会让我觉得有点不太自在的一个感受</p>
-<p>后面不能够懈怠了 ，继续做学习记录</p>
-]]></content>
-      <categories>
-        <category>周末小记</category>
-      </categories>
-      <tags>
-        <tag>随记</tag>
       </tags>
   </entry>
   <entry>
