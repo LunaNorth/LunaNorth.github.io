@@ -213,9 +213,9 @@
       var unitEl = document.getElementById('schedule-unit')
 
       if (diff === 0) {
-        // 今天就是节日：大数字换成"今天"，去掉后面的"天"
+        // 今天就是节日：大号主标题显示当天节日或节气名，并隐藏单位"天"
         setText('schedule-title', '今天是' + event.name)
-        setText('schedule-days', '今天')
+        setText('schedule-days', event.name)
         if (daysEl) daysEl.classList.add('is-today')
         if (unitEl) unitEl.classList.add('is-hidden')
       } else {
