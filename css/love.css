@@ -1,0 +1,125 @@
+/* ==========================================================================
+   公告位置「与你相伴」卡片（card_announcement.pug）
+   数据：source/_data/love.yml
+   计算：source/js/love.js
+   卡片底板沿用公告卡渐变、描边与圆角，配色走 --btf-* 令牌
+   ========================================================================== */
+
+#aside-content .card-widget.card-announcement.love-card {
+  padding: 15px 14px !important;
+}
+
+.love-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.love-note-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--btf-font-color);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.love-note-title i {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  color: var(--btf-theme);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.love-note-since {
+  flex: 0 0 auto;
+  color: var(--btf-second-text);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.love-note-since time {
+  color: inherit;
+}
+
+.love-note-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.love-note-story {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 3px;
+  color: var(--btf-second-text);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.love-note-days {
+  color: var(--btf-theme);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.love-note-next {
+  display: inline-flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 3px;
+  overflow: hidden;
+  color: var(--btf-second-text);
+  font-size: 11px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.love-note-next > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.love-note-dot {
+  flex: 0 0 auto;
+  color: var(--btf-second-text);
+  font-style: normal;
+  opacity: .55;
+}
+
+.love-note-remain {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.love-note-remain-days {
+  color: var(--btf-theme);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.love-note-remain.is-today .love-note-remain-days {
+  font-size: 11px;
+}
+
+@media screen and (max-width: 768px) {
+  .love-note-next {
+    font-size: 10px;
+  }
+}
