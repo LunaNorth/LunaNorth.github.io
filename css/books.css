@@ -4,7 +4,7 @@
 
    卡片形态：一张 3:4 封面铺满整格，书名 / 评分压在底部渐层上，
    左上角一个类型图标、右上角一个字（分类或状态）。
-   鼠标移上去封面轻微推近、整张压暗并模糊，浮出摘句与「查看详情」。
+   鼠标移上去封面柔和失焦，摘句跟着同拍淡入（只做一段过渡）。
 
    设计约定（跟站内其他自定义页一致）：
      - 颜色全走 --btf-* 令牌，只补状态色，深浅主题各自取值
@@ -21,6 +21,8 @@
   --bk-on-img: #ffffff;
   --bk-on-img-soft: rgba(255, 255, 255, .78);
   --bk-text-shadow: 0 1px 6px rgba(0, 0, 0, .5);
+  /* 封面失焦、压暗与文字淡入共用同一拍缓出，避免有的先到、有的后到 */
+  --bk-motion: .5s cubic-bezier(.22, .61, .36, 1);
   /* 文字封面的明度，深色主题再压暗一档 */
   --bk-l1: 45%;
   --bk-l2: 30%;
@@ -125,7 +127,6 @@ body:has(.books-page) #page {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .55s cubic-bezier(.2, .7, .3, 1);
 }
 
 /* 没有封面时的文字封面：一个大字压底，颜色由书名算出来 */
@@ -139,7 +140,6 @@ body:has(.books-page) #page {
   background: linear-gradient(158deg,
       hsl(var(--bk-h) 34% var(--bk-l1)),
       hsl(var(--bk-h) 40% var(--bk-l2)));
-  transition: transform .55s cubic-bezier(.2, .7, .3, 1);
 }
 
 .bk-mono {
@@ -148,12 +148,6 @@ body:has(.books-page) #page {
   font-weight: 600;
   line-height: 1;
   text-shadow: 0 2px 14px rgba(0, 0, 0, .22);
-}
-
-/* hover 时封面轻微推近：不上浮、不加阴影 */
-.bk-card:hover .bk-img,
-.bk-card:hover .bk-face {
-  transform: scale(1.06);
 }
 
 /* 右上角分类（不写就显示状态） */
@@ -166,7 +160,7 @@ body:has(.books-page) #page {
   letter-spacing: .02em;
   line-height: 1.4;
   text-shadow: var(--bk-text-shadow);
-  transition: opacity .25s ease;
+  transition: opacity var(--bk-motion);
 }
 
 /* 顶部压一层很浅的暗色：白字图标和分类压在浅色海报上也读得清 */
@@ -183,7 +177,7 @@ body:has(.books-page) #page {
       rgba(0, 0, 0, 0) 100%);
   content: "";
   pointer-events: none;
-  transition: opacity .22s ease;
+  transition: opacity var(--bk-motion);
 }
 
 /* 文字封面本身就是深底，不需要再压一层，平色块上加渐变反而看得出边 */
@@ -204,7 +198,7 @@ body:has(.books-page) #page {
       rgba(0, 0, 0, .18) 72%,
       rgba(0, 0, 0, 0) 100%);
   color: var(--bk-on-img);
-  transition: opacity .22s ease;
+  transition: opacity var(--bk-motion);
 }
 
 .bk-name {
@@ -297,21 +291,20 @@ body:has(.books-page) #page {
   align-items: center;
   justify-content: center;
   padding: 18px 14px;
-  /* 压暗和模糊合成同一个滤镜层。
-     原来这里是「半透明黑底 + backdrop-filter 模糊」两层画在同一张卡上，
-     Chromium 裁剪滤镜层和裁剪普通背景用的是不同的亚像素取整，
-     卡片右边那一列就会漏出 1px「没压暗的亮线」。
-     rgba(0,0,0,.58) 等价于把颜色乘 0.42，写成 brightness(.42) 就只剩一层，
-     边界不会再错开。 */
-  -webkit-backdrop-filter: blur(12px) saturate(1.1) brightness(.42);
-  backdrop-filter: blur(12px) saturate(1.1) brightness(.42);
+  /* 常驻滤镜层：静止时 blur(0)，悬停时只推失焦；压暗交给背景色单独过渡。
+     不把亮度、饱和度都塞进 backdrop-filter，每帧要重算的滤镜更轻。 */
+  background-color: rgba(8, 10, 16, 0);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
   /* 跟卡片同样的圆角，自己先裁一刀，模糊也不会溢出到圆角外面 */
   border-radius: inherit;
   overflow: hidden;
   color: var(--bk-on-img);
-  opacity: 0;
   pointer-events: none;
-  transition: opacity .3s cubic-bezier(.4, 0, .2, 1);
+  transition:
+    -webkit-backdrop-filter var(--bk-motion),
+    backdrop-filter var(--bk-motion),
+    background-color var(--bk-motion);
 }
 
 .bk-desc {
@@ -326,18 +319,11 @@ body:has(.books-page) #page {
   text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
   /* 两行时把字数摊匀，避免最后一行只剩一两个字 */
   text-wrap: balance;
-  /* 文字比背景晚一点落下，形成两段节奏，比一起淡入自然 */
+  /* 和遮罩同一拍淡入，不再错峰上浮 */
   opacity: 0;
-  transform: translateY(9px);
-  transition: transform .45s cubic-bezier(.22, .68, .32, 1), opacity .3s ease;
+  transition: opacity var(--bk-motion);
 }
 
-/* 浏览器不支持 backdrop-filter 时，退回半透明底色（观感略平，但不会露馅） */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .bk-hover {
-    background: rgba(14, 14, 18, .58);
-  }
-}
 /* 没写摘句时的兜底：书名一行、作者一行，别让书名被挤断 */
 .bk-desc.is-plain {
   display: block;
@@ -364,7 +350,9 @@ body:has(.books-page) #page {
 .bk-card:hover .bk-hover,
 .bk-card.is-open .bk-hover,
 .bk-card:focus-within .bk-hover {
-  opacity: 1;
+  background-color: rgba(8, 10, 16, .5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   pointer-events: auto;
 }
 
@@ -372,8 +360,6 @@ body:has(.books-page) #page {
 .bk-card.is-open .bk-desc,
 .bk-card:focus-within .bk-desc {
   opacity: 1;
-  transform: translateY(0);
-  transition-delay: .06s;
 }
 
 .bk-card:hover .bk-shade,
@@ -430,30 +416,13 @@ body:has(.books-page) #page {
   }
 }
 
-/* 触屏没有 hover，靠点一下展开；展开后不再需要 hover 那套推近 */
-@media (hover: none) {
-  .bk-card:hover .bk-img,
-  .bk-card:hover .bk-face {
-    transform: none;
-  }
-}
-
-/* 系统里开了「减弱动态效果」就只留淡入，不做推近和位移 */
+/* 系统里开了「减弱动态效果」就把淡入淡出也关掉，状态直接切换 */
 @media (prefers-reduced-motion: reduce) {
-  .bk-img,
-  .bk-face,
+  .bk-card::before,
+  .bk-tip,
   .bk-hover,
   .bk-desc,
   .bk-shade {
     transition: none;
-  }
-
-  .bk-card:hover .bk-img,
-  .bk-card:hover .bk-face {
-    transform: none;
-  }
-
-  .bk-desc {
-    transform: none;
   }
 }
