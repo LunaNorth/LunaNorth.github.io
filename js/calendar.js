@@ -72,9 +72,10 @@
   }
 
   // 找最近的节日 / 节气（今年 + 明年），纪念日不参与倒计时
-  function findNextEvent (today) {
+  // 返回按日期升序的列表；同一天只留一个，节日名更长时盖过节气（清明 → 清明节）
+  function upcomingEvents (today, limit) {
     var D = data()
-    if (!D) return null
+    if (!D) return []
 
     var year = today.getFullYear()
     var list = []
@@ -91,21 +92,21 @@
       })
     })
 
-    if (!list.length) return null
-
     list.sort(function (a, b) {
       return a.date - b.date
     })
 
-    // 同一天既有节日又有节气时，优先显示节日
-    var first = list[0]
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].date - first.date === 0 && list[i].name.length > first.name.length) {
-        first = list[i]
+    var result = []
+    list.forEach(function (item) {
+      var last = result[result.length - 1]
+      if (last && last.date - item.date === 0) {
+        if (item.name.length > last.name.length) result[result.length - 1] = item
+        return
       }
-    }
+      result.push(item)
+    })
 
-    return first
+    return limit ? result.slice(0, limit) : result
   }
 
   function setText (id, value) {
@@ -173,6 +174,22 @@
     if (rest) rest.textContent = max - value
   }
 
+  // 倒计时右侧的「接下来」：显示再下一个节日 / 节气
+  function renderNextEvent (nextEvent, today) {
+    var box = document.getElementById('schedule-next')
+    if (!box) return
+
+    if (!nextEvent) {
+      box.hidden = true
+      return
+    }
+
+    var diff = Math.round((nextEvent.date - today) / DAY)
+    setText('schedule-next-name', nextEvent.name)
+    setText('schedule-next-count', String(diff))
+    box.hidden = false
+  }
+
   function renderCalendar () {
     var today = getToday()
     var year = today.getFullYear()
@@ -206,7 +223,8 @@
 
     renderCalendarGrid(today)
 
-    var event = findNextEvent(today)
+    var upcoming = upcomingEvents(today, 2)
+    var event = upcoming[0]
     if (event) {
       var diff = Math.round((event.date - today) / DAY)
       var daysEl = document.getElementById('schedule-days')
@@ -227,6 +245,7 @@
 
       setText('schedule-date', formatYMD(event.date))
     }
+    renderNextEvent(upcoming[1], today)
 
     updateProgress('year', dayOfYear, yearDays)
     updateProgress('month', date, monthDays)
