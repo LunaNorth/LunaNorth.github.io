@@ -4737,8 +4737,11 @@ html.has-dark-bg-pattern .search-dialog #search-pagination .pagination-button.se
 
 /* 首页氛围背景：跟随当前轮播封面主色 / 辅色，整页铺一层柔和光晕。
    颜色过渡靠上面注册的 @property：切换轮播时 0.8s 平滑换色。
+   归档 / 分类 / 标签清单页（body.btf-archive）没有轮播，
+   直接复用同一套默认主色 / 辅色与渐变。
    深色模式只保留很淡的一层，底下仍是中性灰 + 线稿图案（不洗掉图案）。 */
-body.btf-home {
+body.btf-home,
+body.btf-archive {
   --lumina-ambient-accent: #77a65e;
   --lumina-ambient-secondary: #6db0ab;
   --lumina-ambient-bg:
@@ -4765,7 +4768,15 @@ body.btf-home {
   transition: --lumina-ambient-accent .8s ease, --lumina-ambient-secondary .8s ease;
 }
 
-html[data-theme='dark'] body.btf-home {
+/* 清单页没有轮播，取不到当前封面的动态取色，固定沿用首页首张封面提取出的
+   主色 / 辅色（橄榄绿 + 灰绿），背景与首页首屏保持同一观感。 */
+body.btf-archive {
+  --lumina-ambient-accent: rgb(141, 156, 99);
+  --lumina-ambient-secondary: rgb(130, 160, 106);
+}
+
+html[data-theme='dark'] body.btf-home,
+html[data-theme='dark'] body.btf-archive {
   --lumina-ambient-bg:
     radial-gradient(
       58% 46% at 8% 0%,
@@ -4787,7 +4798,8 @@ html[data-theme='dark'] body.btf-home {
 /* #web_bg 是全站最底层的固定底色（z-index: -999），custom.css 4.1 把它的
    ::before 关成了 display:none；首页把它重新打开，只叠渐变不改底色。
    #web_bg::after 是暗色线稿图案，按绘制顺序在 ::before 之上，所以图案不会被盖住。 */
-body.btf-home #web_bg::before {
+body.btf-home #web_bg::before,
+body.btf-archive #web_bg::before {
   display: block !important;
   position: absolute;
   inset: 0;
@@ -4797,7 +4809,8 @@ body.btf-home #web_bg::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.btf-home {
+  body.btf-home,
+  body.btf-archive {
     transition: none;
   }
 }

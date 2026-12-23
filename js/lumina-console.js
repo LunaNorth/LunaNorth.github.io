@@ -155,7 +155,7 @@
   const HEADING_OPTIONS = [
     { key: 'savor', label: 'Savor 配色', icon: ICONS.sparkles, title: '多彩标题：六级固定配色 + 点阵标识' },
     { key: 'accent', label: '强调色', icon: ICONS.type, title: 'h1–h6 统一使用站点强调色，跟随主题色自动变化' },
-    { key: 'ribbon', label: '色块标签', icon: ICONS.tag, title: 'h1–h3 圆角色块 + 折角底线，h4–h6 使用强调色文字' }
+    { key: 'ribbon', label: '色块标签', icon: ICONS.tag, title: 'h1–h3 圆角色块 + 通栏底线，h4–h6 使用强调色文字' }
   ]
 
   const appearanceHtml = APPEARANCES.map(item => `

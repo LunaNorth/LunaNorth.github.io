@@ -1,0 +1,478 @@
+/* ==========================================================================
+   清单页：归档（/archives/ 及年度 / 月度子归档）、分类详情（/categories/xxx/）、
+   标签详情（/tags/xxx/）
+   结构 themes/butterfly/layout/archive.pug / category.pug / tag.pug，
+   文章行复用 includes/mixins/archive-list.pug
+     - 面板：归档是年份胶囊，分类 / 标签是返回入口 + 标题 + 篇数
+     - 清单：每行左侧圆角缩略图，右侧粗体标题 + 分类 / 日期，最右箭头
+     - 分页：沿用主题原生分页（_config.yml 每页 10 篇），放在面板底部
+     - 滚动优化：行内容离屏跳过渲染，封面异步解码，避免大图拖慢滚动
+     - 颜色走 --btf-* 令牌，浅色 / 深色 / 线稿暗色自动适配
+   ========================================================================== */
+
+/* ---------- 主栏去掉外层白卡，内容直接落在页面底色上 ---------- */
+#body-wrap.archive #archive.archive-page,
+#body-wrap.category #category.archive-page,
+#body-wrap.tag #tag.archive-page {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none !important;
+}
+
+.archive-page {
+  --archive-soft-bg: var(--btf-card-btn-bg);
+  --archive-divider: var(--btf-card-border);
+}
+
+html.has-dark-bg-pattern .archive-page {
+  --archive-soft-bg: rgba(255, 255, 255, .075);
+  --archive-divider: rgba(255, 255, 255, .1);
+}
+
+.archive-page [hidden] {
+  display: none !important;
+}
+
+.archive-page:focus {
+  outline: none;
+}
+
+/* ---------- 主面板 ---------- */
+.archive-panel {
+  overflow: hidden;
+  border: var(--btf-border);
+  border-radius: var(--btf-radius);
+  background: var(--btf-card-bg);
+  transition: border-color var(--btf-transition), background-color var(--btf-transition);
+}
+
+/* 年份筛选行 */
+.archive-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: .95rem 1.35rem;
+  border-bottom: 1px solid var(--archive-divider);
+}
+
+.archive-years {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: -4px -3px;
+  padding: 4px 3px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.archive-years::-webkit-scrollbar {
+  display: none;
+}
+
+.archive-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: var(--btf-radius-pill);
+  background: var(--archive-soft-bg);
+  color: var(--btf-font-color);
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--btf-transition),
+    border-color var(--btf-transition),
+    color var(--btf-transition);
+}
+
+.archive-pill:hover {
+  border-color: var(--btf-theme);
+  color: var(--btf-theme);
+}
+
+.archive-pill:focus-visible {
+  outline: 2px solid var(--btf-theme);
+  outline-offset: 2px;
+}
+
+.archive-pill.is-active,
+.archive-pill.is-active:hover {
+  border-color: var(--btf-theme);
+  background: var(--btf-theme);
+  color: var(--btf-nav-hover-text);
+}
+
+/* 分类 / 标签详情的当前名称：单行显示，过长省略，避免挤掉右侧篇数 */
+.archive-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--btf-font-color);
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .005em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.archive-count {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--btf-second-text);
+  font-size: .82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- 年份 / 分页局部切换：加载态与新内容淡入 ---------- */
+.archive-results {
+  position: relative;
+}
+
+.archive-results.is-loading .archive-list,
+.archive-results.is-loading #pagination {
+  visibility: hidden;
+}
+
+/* 加载期间点击的胶囊立即落位，不经过半截的颜色过渡 */
+.archive-page.is-loading .archive-pill {
+  transition: none;
+}
+
+.archive-results.is-entering {
+  animation: archive-results-in .22s ease both;
+}
+
+.archive-loading {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 360px;
+  color: var(--btf-font-color);
+  font-size: .92rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  pointer-events: none;
+}
+
+.archive-loading-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid color-mix(in srgb, var(--btf-theme) 22%, transparent);
+  border-top-color: var(--btf-theme);
+  border-radius: 50%;
+  animation: archive-spin .7s linear infinite;
+}
+
+@keyframes archive-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes archive-results-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- 文章清单 ---------- */
+.archive-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.archive-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 22px;
+  color: inherit;
+  text-decoration: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 126px;
+  transition: background-color var(--btf-transition);
+}
+
+.archive-row + .archive-row {
+  border-top: 1px solid var(--archive-divider);
+}
+
+/* 筛选后第一条可见行前面不该再出现分隔线（JS 会给它挂 is-first） */
+.archive-row.is-first {
+  border-top: 0;
+}
+
+.archive-row:hover {
+  background: var(--btf-theme-op-light);
+}
+
+.archive-row:focus-visible {
+  outline: 2px solid var(--btf-theme);
+  outline-offset: -2px;
+}
+
+.archive-row-cover {
+  position: relative;
+  flex: 0 0 176px;
+  width: 176px;
+  height: 98px;
+  overflow: hidden;
+  border-radius: var(--btf-radius);
+  background: var(--btf-card-btn-bg);
+}
+
+.archive-row-cover img,
+.archive-row-cover-color {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.archive-row-cover-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--btf-gray);
+  font-size: 1.45rem;
+}
+
+.archive-row-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.archive-row-title {
+  display: -webkit-box;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  color: var(--btf-font-color);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .005em;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  transition: color var(--btf-transition);
+}
+
+.archive-row:hover .archive-row-title {
+  color: var(--btf-theme);
+}
+
+.archive-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  color: var(--btf-second-text);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.archive-row-cat {
+  color: var(--btf-second-text);
+  font-weight: 500;
+}
+
+.archive-row-sep {
+  color: var(--btf-gray);
+}
+
+.archive-row-date {
+  color: var(--btf-second-text);
+  font-variant-numeric: tabular-nums;
+  opacity: .76;
+  white-space: nowrap;
+}
+
+.archive-row-arrow {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--btf-gray);
+  font-size: 1.05rem;
+  transition: color var(--btf-transition);
+}
+
+.archive-row:hover .archive-row-arrow {
+  color: var(--btf-theme);
+}
+
+/* ---------- 面板底部分页：沿用主题 .pagination 结构与令牌 ---------- */
+.archive-page #pagination .pagination {
+  margin-top: 0;
+  padding: 1.05rem 1rem 1.3rem;
+  border-top: 1px solid var(--archive-divider);
+}
+
+.archive-page #pagination .pagination > *:not(.space) {
+  background: var(--archive-soft-bg);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.archive-page #pagination .pagination > *:not(.space):hover {
+  background: var(--archive-soft-bg);
+  border-color: var(--btf-theme);
+  color: var(--btf-theme);
+}
+
+.archive-page #pagination .pagination .page-number.current,
+.archive-page #pagination .pagination .page-number.current:hover {
+  background: var(--btf-theme);
+  border-color: var(--btf-theme);
+  color: var(--btf-nav-hover-text);
+}
+
+html.has-dark-bg-pattern .archive-page #pagination .pagination > *:not(.space):not(.current),
+html.has-dark-bg-pattern .archive-page #pagination .pagination > *:not(.space):not(.current):hover {
+  background: var(--archive-soft-bg) !important;
+}
+
+/* ---------- 深色线稿模式：面板只压一层薄黑，让线稿透出来 ---------- */
+html.has-dark-bg-pattern .archive-panel {
+  background: rgba(0, 0, 0, var(--btf-surface-alpha, 0.1));
+}
+
+/* ---------- 移动端 ---------- */
+@media screen and (max-width: 768px) {
+  .archive-toolbar {
+    gap: 8px;
+    padding: .8rem .9rem .75rem;
+  }
+
+  .archive-pill {
+    height: 32px;
+    padding: 0 13px;
+    font-size: .84rem;
+  }
+
+  .archive-heading {
+    font-size: 1.02rem;
+  }
+
+  .archive-count {
+    font-size: .76rem;
+  }
+
+  .archive-row {
+    gap: 12px;
+    padding: 11px 13px;
+  }
+
+  .archive-row-cover {
+    flex-basis: 120px;
+    width: 120px;
+    height: 74px;
+    border-radius: 10px;
+  }
+
+  .archive-row {
+    contain-intrinsic-size: auto 108px;
+  }
+
+  .archive-row-main {
+    gap: 5px;
+  }
+
+  .archive-row-title {
+    font-size: 1rem;
+    line-height: 1.45;
+    -webkit-line-clamp: 3;
+  }
+
+  .archive-row-meta {
+    gap: 1px 5px;
+    font-size: .74rem;
+  }
+
+  .archive-row-arrow {
+    width: 14px;
+    font-size: .92rem;
+  }
+
+  .archive-page #pagination .pagination {
+    padding: .85rem .5rem 1.05rem;
+  }
+
+  .archive-loading {
+    height: 260px;
+    font-size: .88rem;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .archive-row {
+    gap: 10px;
+    padding: 10px 11px;
+  }
+
+  .archive-row-cover {
+    flex-basis: 112px;
+    width: 112px;
+    height: 72px;
+  }
+
+  .archive-row-arrow {
+    width: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-row-arrow {
+    transition: none;
+  }
+
+  .archive-results.is-entering {
+    animation: none;
+  }
+
+  .archive-loading-spinner {
+    animation: none;
+  }
+}

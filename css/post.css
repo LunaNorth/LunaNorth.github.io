@@ -163,7 +163,7 @@
 
 /* ---------- 文章标题：色块标签模式（ribbon）----------
    对齐 Lumina 中控台的「色块标签」标题：
-     · h1–h3：强调色圆角色块包住标题文字，右侧接一枚淡色折角，整行下方一条通栏底线；
+     · h1–h3：强调色圆角色块包住标题文字，色块下方接一条通栏底线；
      · h4–h6：沿用强调色加粗文字，六级字号逐级减小。
    h1–h3 里的 .site-heading-label 由 scripts/lumina-console.js 在选中该模式时包上，
    切回其它模式会原样拆掉，所以不影响默认的 Savor / 强调色排版。
@@ -172,12 +172,10 @@
 
 :root {
   --site-heading-ribbon-color: var(--btf-theme);
-  --site-heading-fold-color: rgba(60, 60, 67, .1);
 }
 
 [data-theme='dark'] {
   --site-heading-ribbon-color: var(--btf-theme-muted);
-  --site-heading-fold-color: rgba(255, 255, 255, .14);
 }
 
 html[data-heading-style='ribbon'] :is(.post-content, .chk-page, .friend-page, .books-page) :is(h1, h2, h3) {
@@ -231,7 +229,7 @@ html[data-heading-style='ribbon'] :is(.post-content, .chk-page, .friend-page, .b
   position: relative;
   display: inline-block;
   box-sizing: border-box;
-  max-width: calc(100% - 1.15em);
+  max-width: 100%;
   min-width: 0;
   padding: .25em .5em;
   border-radius: 5px 5px 0 0;
@@ -246,7 +244,6 @@ html[data-heading-style='ribbon'] :is(.post-content, .chk-page, .friend-page, .b
 /* 暗色色块使用压暗后的主题色，文字固定白色并加一点柔和投影，
    和目录当前项保持同一观感；亮色的自动反色逻辑不受影响。 */
 html[data-theme='dark'][data-heading-style='ribbon'] :is(.post-content, .chk-page, .friend-page, .books-page) :is(h1, h2, h3) > .site-heading-label {
-  max-width: 100%;
   color: #ffffff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, .22);
 }
@@ -254,26 +251,6 @@ html[data-theme='dark'][data-heading-style='ribbon'] :is(.post-content, .chk-pag
 html[data-heading-style='ribbon'] :is(.post-content, .chk-page, .friend-page, .books-page) :is(h1, h2, h3) > .site-heading-label a {
   color: inherit;
   text-decoration: none;
-}
-
-/* 右侧折角：贴着标签底部向右上延展的淡色三角，给色块收尾 */
-html[data-heading-style='ribbon'] :is(.post-content, .chk-page, .friend-page, .books-page) :is(h1, h2, h3) > .site-heading-label::after {
-  position: absolute;
-  left: 100%;
-  bottom: 0;
-  width: 0;
-  height: 0;
-  margin-left: 2px;
-  border-right: 1em solid transparent;
-  border-bottom: 1.6em solid var(--site-heading-fold-color, rgba(60, 60, 67, .1));
-  content: "";
-  pointer-events: none;
-}
-
-/* 暗色只保留圆角色块本体，去掉右侧折角三角。 */
-html[data-theme='dark'][data-heading-style='ribbon'] :is(.post-content, .chk-page, .friend-page, .books-page) :is(h1, h2, h3) > .site-heading-label::after {
-  display: none !important;
-  content: none !important;
 }
 
 /* 标题后的点标识
