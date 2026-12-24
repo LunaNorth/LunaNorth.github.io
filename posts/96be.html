@@ -1,0 +1,1163 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>1.1 Modbus协议背景及发展历程 | 春煦景明</title><meta name="author" content="春煦景明"><meta name="copyright" content="春煦景明"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#18171d"><meta name="description" content="Modbus 是工业控制领域最常见的通信协议之一。它的价值在于：不同厂家、不同型号的 PLC、仪表和上位机，可以用同一套规则交换数据。 为什么会出现 Modbus？ 诞生背景：1969 年第一台 PLC 诞生后，工厂里的控制器越来越多，但各家协议互不相同，控制器之间很难直接通信。 诞生目的：1979 年，莫迪康（Modicon）推出 Modbus，用来解决 PLC 控制器之间的通信问题。 本质：">
+<meta property="og:type" content="article">
+<meta property="og:title" content="1.1 Modbus协议背景及发展历程">
+<meta property="og:url" content="https://lunanorth.github.io/posts/96be.html">
+<meta property="og:site_name" content="春煦景明">
+<meta property="og:description" content="Modbus 是工业控制领域最常见的通信协议之一。它的价值在于：不同厂家、不同型号的 PLC、仪表和上位机，可以用同一套规则交换数据。 为什么会出现 Modbus？ 诞生背景：1969 年第一台 PLC 诞生后，工厂里的控制器越来越多，但各家协议互不相同，控制器之间很难直接通信。 诞生目的：1979 年，莫迪康（Modicon）推出 Modbus，用来解决 PLC 控制器之间的通信问题。 本质：">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093946129-1211302769.webp">
+<meta property="article:published_time" content="2026-12-24T01:39:53.000Z">
+<meta property="article:modified_time" content="2026-12-24T01:39:53.569Z">
+<meta property="article:author" content="春煦景明">
+<meta property="article:tag" content="Modbus">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093946129-1211302769.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "1.1 Modbus协议背景及发展历程",
+  "url": "https://lunanorth.github.io/posts/96be.html",
+  "image": "https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093946129-1211302769.webp",
+  "datePublished": "2026-12-24T01:39:53.000Z",
+  "dateModified": "2026-12-24T01:39:53.569Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "春煦景明",
+      "url": "https://lunanorth.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/images/moon.png"><link rel="canonical" href="https://lunanorth.github.io/posts/96be.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.7.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="preload" as="image" href="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093946129-1211302769.webp"><!--   缩短「头部占位底色 → 封面主色」这段空窗期，避免闪出一整块饱和蓝--><link rel="preload" as="image" href="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093946129-1211302769.webp" fetchpriority="high"><link rel="stylesheet" href="/css/preloader.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#18171d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f7f9fe')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"找不到你查询的内容：${query}","hits_stats":"找到 ${hits} 条结果，用时 ${time} 毫秒"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":500,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: true
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: false,
+    rightside: true,
+  },
+  autoDarkmode: false,
+  darkBackground: {"enable":true,"style":"normal","path":"/images/background/","file":"pattern-{n}.min.svg","count":1,"random":false,"opacity":0.5,"color":"#242424","font_color":"#E6E6E6","surface_alpha":10,"dialog_alpha":15},
+  siyuanCode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '1.1 Modbus协议背景及发展历程',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/font.css?v=mwq62vpp.tct"><link rel="stylesheet" href="/css/custom.css?v=mxymnhho.om"><link rel="stylesheet" href="/css/post.css?v=mxynj1wc.3m"><link rel="stylesheet" href="/css/code-vs.css?v=mwhyutf0.a6"><link rel="stylesheet" href="/css/lumina-console.css"><link rel="stylesheet" href="/css/calendar.css?v=mxzprd7y.a7"><link rel="stylesheet" href="/css/love.css?v=mxydc94x.7yd"><link rel="stylesheet" href="/css/habit.css?v=mwacj5v7.ohu"><link rel="stylesheet" href="/css/study.css?v=mxmtcyxc.0tr"><link rel="stylesheet" href="/css/books.css?v=mxzujjay.fx"><link rel="stylesheet" href="/css/friend.css?v=mwampna9.myg"><link rel="stylesheet" href="/css/stats.css"><link rel="stylesheet" href="/css/luna-banner.css"><link rel="stylesheet" href="/css/archive.css?v=mxymlrxn.kwf"><link rel="stylesheet" href="/css/home_essay_bar.css?v=mxu5ixxt.dej"><link rel="stylesheet" href="/css/siyuan-color.css"><script>document.documentElement.classList.toggle('siyuan-code', !!GLOBAL_CONFIG.siyuanCode)</script><link rel="stylesheet" href="/css/code-siyuan.css"><link rel="stylesheet" href="/css/code-wrap.css?v=mxu04e6d.jk"><link rel="stylesheet" href="/css/site-toast.css?v=mxu4762y.2lc"><link rel="stylesheet" href="/css/right-menu.css?v=mxvszecn.d2t"><script src="/js/dark-background.js"></script><link rel="stylesheet" href="/css/post-encrypt.css"><link rel="stylesheet" href="/css/imggrid.css"><link rel="stylesheet" href="/css/wechat.css"><meta name="referrer" content="no-referrer"><!-- hexo injector head_end start --><script>document.documentElement.classList.add('sy-block-note','sy-block-note--noicon')</script><link rel="stylesheet" href="/css/siyuan-block-note.css?v=mxjtq2og.qno"><link rel="stylesheet" href="/css/swiper.min.css?v=mw7w6va3.mte"><link rel="stylesheet" href="/css/swiperstyle.css?v=mxtqyh9f.hwj"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="春煦景明" type="application/atom+xml">
+<link rel="preload" href="/fonts/HarmonyOS_Sans_SC/HarmonyOS_Sans_SC_Regular.woff2" as="font" type="font/woff2" crossorigin><style>:root{--site-font-family:'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Lato, Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;--site-title-font-family:'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Lato, Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;--site-font-size:16.5px;--site-text-stroke:0.1px}</style><script>
+(() => {
+  const KEY = "lumina-console"
+  const PRESETS = [{"key":"lumina","name":"Lumina","sub":"默认","light":"#425AEF","dark":"#FFC848"},{"key":"yuque","name":"语雀","sub":"Yuque","light":"#25B864","dark":"#25B864"},{"key":"wolai","name":"Wolai","sub":"我来","light":"#CF5659","dark":"#CF5659"},{"key":"notion","name":"Notion","sub":"Notion","light":"#0075DE","dark":"#62AEF0"},{"key":"flomo","name":"flomo","sub":"浮墨","light":"#30CF79","dark":"#30CF79"},{"key":"zhihu","name":"知乎","sub":"Zhihu","light":"#0084FF","dark":"#559FFF"},{"key":"github","name":"GitHub","sub":"GitHub","light":"#0969DA","dark":"#2F81F7"},{"key":"catppuccin","name":"Catppuccin","sub":"Latte / Mocha","light":"#8839EF","dark":"#CBA6F7"},{"key":"everforest","name":"Everforest","sub":"森野","light":"#8DA101","dark":"#A7C080"},{"key":"tokyonight","name":"Tokyo Night","sub":"Day / Night","light":"#2E7DE9","dark":"#7AA2F7"},{"key":"rosepine","name":"Rosé Pine","sub":"Dawn / Moon","light":"#907AA9","dark":"#C4A7E7"},{"key":"ayu","name":"Ayu","sub":"Ayu","light":"#F29718","dark":"#E6B450"},{"key":"solarized","name":"Solarized","sub":"Solarized","light":"#268BD2","dark":"#2AA198"},{"key":"qyl","name":"QYL 云雾","sub":"QYL","light":"#6175DE","dark":"#7C8CF0"},{"key":"qyl-coral","name":"QYL 珊瑚","sub":"QYL","light":"#E86155","dark":"#E86155"},{"key":"qyl-sunset","name":"QYL 落日","sub":"Sunset","light":"#F08C3A","dark":"#F08C3A"},{"key":"qyl-mint","name":"QYL 薄荷","sub":"Mint","light":"#3DC4A2","dark":"#3DC4A2"},{"key":"gotham","name":"Gotham","sub":"钢蓝 / 琥珀","light":"#599CAB","dark":"#EDB443"}]
+  const FONTS = {"default":{"label":"系统默认","stack":"-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Lato, Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif","size":"16px","stroke":"0.1px"},"harmonyos":{"label":"HarmonyOS","stack":"'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Lato, Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif","size":"16.5px","stroke":"0.1px"},"wenkai":{"label":"霞鹜文楷","stack":"'LXGW WenKai Screen', 'Kaiti SC', STKaiti, KaiTi, 'HarmonyOS Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Lato, Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif","size":"17px","stroke":"0.15px","strokeDark":"0px"}}
+  const HEADING_MODES = ['savor', 'accent', 'ribbon']
+  const DEFAULT_STATE = {"appearance":"light","accent":"qyl","accentName":"QYL 云雾","bodyFont":"harmonyos","bodyFontName":"HarmonyOS","titleFont":"follow","headingStyle":"accent","headingDefaultName":"强调色","savorColors":["#eb8383","#ae9acb","#7db5cd","#71a796","#dcbf61","#dda36a"],"darkPattern":false,"darkStyle":"normal","hasDarkPattern":true}
+  const root = document.documentElement
+  const isDark = () => root.dataset.theme === 'dark'
+
+  // 旧版本存过 theme（主题色），现在统一叫 accent（强调色）；
+  // 已下线的 gradient / text 会被忽略并回到配置默认值。
+  const normalizeHeading = value => {
+    const raw = String(value || '').trim().toLowerCase()
+    const mapped = raw === 'theme' ? 'accent' : raw
+    return HEADING_MODES.indexOf(mapped) > -1 ? mapped : ''
+  }
+
+  const readState = () => {
+    let saved = {}
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (e) { saved = {} }
+    const appearance = ['light', 'dark', 'system'].indexOf(saved.appearance) > -1
+      ? saved.appearance
+      : DEFAULT_STATE.appearance
+    const accent = PRESETS.some(p => p.key === saved.accent) ? saved.accent : DEFAULT_STATE.accent
+    const bodyFont = FONTS[saved.bodyFont] ? saved.bodyFont : DEFAULT_STATE.bodyFont
+    const titleFont = (saved.titleFont === 'follow' || FONTS[saved.titleFont])
+      ? saved.titleFont
+      : DEFAULT_STATE.titleFont
+    const headingStyle = normalizeHeading(saved.headingStyle) || DEFAULT_STATE.headingStyle
+    const darkPattern = DEFAULT_STATE.hasDarkPattern && typeof saved.darkPattern === 'boolean'
+      ? saved.darkPattern
+      : DEFAULT_STATE.darkPattern
+    return { appearance, accent, bodyFont, titleFont, headingStyle, darkPattern }
+  }
+
+  const state = readState()
+
+  // 相对亮度：决定主题色底上的文字该用深色还是浅色
+  const isLightColor = hex => {
+    const v = hex.replace('#', '')
+    const rgb = [0, 2, 4].map(i => {
+      const s = parseInt(v.substr(i, 2), 16) / 255
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4)
+    })
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 0.45
+  }
+
+  const applyAccent = key => {
+    const preset = PRESETS.find(p => p.key === key) || PRESETS[0]
+    const hex = (isDark() ? preset.dark : preset.light).toUpperCase()
+    root.style.setProperty('--btf-theme', hex)
+    root.style.setProperty('--btf-theme-op', hex + '23')
+    root.style.setProperty('--btf-theme-op-deep', hex + 'DD')
+    root.style.setProperty('--btf-theme-op-light', hex + '0D')
+    root.style.setProperty('--btf-theme-none', hex + '00')
+    root.style.setProperty('--btf-hovertext', hex)
+    root.style.setProperty('--btf-theme-soft', 'color-mix(in srgb, ' + hex + ' 45%, transparent)')
+    root.style.setProperty('--btf-nav-hover-text', isLightColor(hex) ? '#1b1c20' : '#ffffff')
+    // 主题自己的几个变量：编译期被写死成 #425AEF，这里换成跟随主题色
+    root.style.setProperty('--btn-hover-color', hex)
+    root.style.setProperty('--btn-bg', hex)
+    root.style.setProperty('--text-bg-hover', hex + 'B3')
+    root.style.setProperty('--pseudo-hover', hex)
+    root.style.setProperty('--default-bg-color', hex)
+  }
+
+  const applyFonts = () => {
+    const body = FONTS[state.bodyFont] || FONTS[DEFAULT_STATE.bodyFont]
+    const titleKey = state.titleFont === 'follow' ? state.bodyFont : state.titleFont
+    const title = FONTS[titleKey] || body
+    const stroke = isDark() && body.strokeDark != null ? body.strokeDark : body.stroke
+    root.style.setProperty('--site-font-family', body.stack)
+    root.style.setProperty('--site-title-font-family', title.stack)
+    root.style.setProperty('--site-font-size', body.size)
+    root.style.setProperty('--site-text-stroke', stroke)
+  }
+
+  // 色块标签模式需要把 h1–h3 的文字包进一层 .site-heading-label 才能画出
+  // 随文字收缩的圆角色块；切回其它模式时原样拆掉，不污染正文 DOM。
+  const RIBBON_LABEL_CLASS = 'site-heading-label'
+  const ribbonHeadings = () =>
+    document.querySelectorAll(':is(.post-content, .chk-page, .friend-page, .books-page) :is(h1, h2, h3)')
+
+  const decorateRibbonHeadings = () => {
+    ribbonHeadings().forEach(heading => {
+      if (Array.from(heading.children).some(child => child.classList && child.classList.contains(RIBBON_LABEL_CLASS))) return
+      const label = document.createElement('span')
+      label.className = RIBBON_LABEL_CLASS
+      while (heading.firstChild) label.appendChild(heading.firstChild)
+      heading.appendChild(label)
+    })
+  }
+
+  const unwrapRibbonHeadings = () => {
+    document.querySelectorAll('.' + RIBBON_LABEL_CLASS).forEach(label => {
+      const parent = label.parentElement
+      if (!parent) return
+      while (label.firstChild) parent.insertBefore(label.firstChild, label)
+      label.remove()
+    })
+  }
+
+  // 文章标题模式：写进 :root 的行内变量，优先级高于构建期注入的 <style>，
+  // 所以中控台里切换时即时生效；ribbon 的排版在 source/css/post.css。
+  const applyHeadingStyle = key => {
+    const style = normalizeHeading(key) || DEFAULT_STATE.headingStyle
+    const rs = root.style
+    rs.removeProperty('--site-heading-c')
+    root.setAttribute('data-heading-style', style)
+    const colors = style === 'savor' ? (DEFAULT_STATE.savorColors || []) : []
+    rs.setProperty('--site-heading-color', 'var(--btf-theme)')
+    for (let i = 0; i < 6; i++) {
+      rs.setProperty(
+        '--site-heading-h' + (i + 1) + '-color',
+        colors[i] || 'var(--site-heading-color)'
+      )
+    }
+    if (style === 'ribbon') {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          if (state.headingStyle === 'ribbon') decorateRibbonHeadings()
+        }, { once: true })
+      } else {
+        decorateRibbonHeadings()
+      }
+    } else {
+      unwrapRibbonHeadings()
+    }
+    state.headingStyle = style
+  }
+
+  // 暗色线稿背景：站点的 dark-background.js 会按配置挂上 has-dark-bg-pattern，
+  // 这里只负责按用户在中控台里的选择把类名加上或去掉（只影响暗色模式）。
+  const applyDarkPattern = enabled => {
+    if (!DEFAULT_STATE.hasDarkPattern) return
+    if (!isDark()) {
+      root.classList.remove('has-dark-bg-pattern')
+      return
+    }
+    root.classList.toggle('has-dark-bg-pattern', enabled !== false)
+  }
+
+  const activateDark = () => {
+    if (isDark()) return
+    if (window.btf && window.btf.activateDarkMode) window.btf.activateDarkMode()
+    else root.dataset.theme = 'dark'
+  }
+  const activateLight = () => {
+    if (root.dataset.theme === 'light') return
+    if (window.btf && window.btf.activateLightMode) window.btf.activateLightMode()
+    else root.dataset.theme = 'light'
+  }
+  const rememberTheme = mode => {
+    try {
+      if (window.btf && window.btf.saveToLocal) window.btf.saveToLocal.set('theme', mode, 2)
+      else localStorage.setItem('theme', JSON.stringify({ value: mode, expiry: Date.now() + 2 * 86400000 }))
+    } catch (e) {}
+  }
+
+  const applyAppearance = mode => {
+    state.appearance = mode
+    if (mode === 'system') {
+      // 跟随系统：把主题自己那份 localStorage 清掉，
+      // 让主题的「手动切换」不再压着系统偏好
+      try { localStorage.removeItem('theme') } catch (e) {}
+      const mq = window.matchMedia('(prefers-color-scheme: dark)')
+      mq.matches ? activateDark() : activateLight()
+    } else if (mode === 'dark') {
+      activateDark()
+      rememberTheme('dark')
+    } else {
+      activateLight()
+      rememberTheme('light')
+    }
+    applyDarkPattern(state.darkPattern)
+  }
+
+  const save = patch => {
+    Object.assign(state, patch)
+    try { localStorage.setItem(KEY, JSON.stringify(state)) } catch (e) {}
+  }
+
+  // 状态变了就通知面板刷新高亮
+  const notify = () => {
+    try {
+      window.dispatchEvent(new CustomEvent('lumina-console:state'))
+    } catch (e) {}
+  }
+
+  window.LUMINA_CONSOLE = {
+    key: KEY,
+    presets: PRESETS,
+    fonts: FONTS,
+    state,
+    defaults: DEFAULT_STATE,
+    headingModes: HEADING_MODES,
+    isDark,
+    applyAccent,
+    applyFonts,
+    applyAppearance,
+    applyHeadingStyle,
+    applyDarkPattern,
+    save,
+    notify
+  }
+
+  // 明暗切换时，主题色、字体、暗色背景都要跟着换（浅色 / 暗色用的是两套基色）。
+  // 观察器必须先于下面的首帧 applyAppearance 挂上：dark-background.js 比本脚本早注册，
+  // 如果首帧切主题触发的回调晚于 applyDarkPattern 执行，就会把「纯色暗底」又铺回线稿。
+  new MutationObserver(() => {
+    applyAccent(state.accent)
+    applyFonts()
+    applyDarkPattern(state.darkPattern)
+    // 用户如果从主题自带的「日间 / 夜间」按钮切了模式，
+    // 这里把中控台的选择同步过来；
+    // 但不动「跟随系统」的意图 —— 只有实际主题和系统偏好不一致时
+    // 才判定为用户手动切了模式。
+    if (state.appearance === 'system') {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+      const actual = isDark() ? 'dark' : 'light'
+      if (actual !== (prefersDark ? 'dark' : 'light')) {
+        state.appearance = actual
+        save({ appearance: actual })
+        notify()
+      }
+    }
+  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] })
+
+  // 首帧生效：外观 → 主题色 → 字体 → 标题模式 → 暗色线稿背景
+  applyAppearance(state.appearance)
+  applyAccent(state.accent)
+  applyFonts()
+  applyHeadingStyle(state.headingStyle)
+  applyDarkPattern(state.darkPattern)
+
+  // 跟随系统：系统主题变了就跟着变
+  const mq = window.matchMedia('(prefers-color-scheme: dark)')
+  const onSystemChange = e => {
+    if (state.appearance !== 'system') return
+    e.matches ? activateDark() : activateLight()
+  }
+  if (mq.addEventListener) mq.addEventListener('change', onSystemChange)
+  else if (mq.addListener) mq.addListener(onSystemChange)
+
+  // PJAX 翻页后正文容器是新的，色块标签模式要重新包一层
+  document.addEventListener('pjax:complete', () => {
+    if (state.headingStyle === 'ribbon') decorateRibbonHeadings()
+    else unwrapRibbonHeadings()
+  })
+
+  // 加密文章解锁后才把正文插进页面，色块模式要补包一次
+  window.addEventListener('hexo-blog-decrypt', () => {
+    if (state.headingStyle === 'ribbon') decorateRibbonHeadings()
+  })
+})()
+</script><script>window.LUMINA_CONSOLE.site = {"posts":[{"title":"1.1 Modbus协议背景及发展历程","href":"/posts/96be.html","date":1798076393000,"random":true},{"title":"串口通讯常用记录","href":"/posts/838e.html","date":1798033158000,"random":true},{"title":"VS2026常用设置","href":"/posts/d3c3.html","date":1797989103000,"random":true},{"title":"工作日志记录","href":"/posts/2e8a.html","date":1797819256000,"random":true},{"title":"软件设置开机自启","href":"/posts/7e40.html","date":1797714942000,"random":true},{"title":"大小端（Endianness）基础与解析规则","href":"/posts/8e54.html","date":1797686814000,"random":true},{"title":"送给自己的礼物","href":"/posts/3bdf.html","date":1797140194000,"random":true},{"title":"周末小记3","href":"/posts/75a8.html","date":1797042634000,"random":true},{"title":"通信基础准备-学习笔记","href":"/posts/3374.html","date":1796711553000,"random":true},{"title":"Prism事件转命令与区域导航","href":"/posts/9f6e.html","date":1796190067000,"random":true},{"title":"周末小记2","href":"/posts/b569.html","date":1795924729000,"random":true},{"title":"常用外挂标签","href":"/posts/1b20.html","date":1795921800000,"random":true},{"title":"WPF 图标按钮样式逐行解析","href":"/posts/3ee8.html","date":1795229192000,"random":true},{"title":"资源作用域笔记","href":"/posts/4bce.html","date":1795227309000,"random":true},{"title":"发文反思","href":"/posts/aef5.html","date":1795224967000,"random":true},{"title":"Prism 启动流程与导航时机详解","href":"/posts/fc.html","date":1795179091000,"random":true},{"title":"CommunityToolkit.Mvvm 学习笔记","href":"/posts/acdd.html","date":1794904783000,"random":true},{"title":"IoC瞬态与依赖注入进阶入门学习笔记","href":"/posts/1b2d.html","date":1794893920000,"random":true},{"title":"SimpleIoc与自定义IoC容器入门学习笔记","href":"/posts/49ca.html","date":1794893016000,"random":true},{"title":"MvvmLight学习记录-001","href":"/posts/cfcd.html","date":1794800615000,"random":true},{"title":"MainViewModel 像一个抽屉柜：WPF 多页签如何组织各自的 ViewModel","href":"/posts/3415.html","date":1794800026000,"random":true},{"title":"WPF 命令绑定三件事：找命令、建命令、执行方法","href":"/posts/a34.html","date":1794789859000,"random":true},{"title":"ViewModel 属性设计：为什么字段要藏起来，setter 要私有化","href":"/posts/c4b5.html","date":1794751878000,"random":true},{"title":"轻语时光","href":"/posts/1917.html","date":1794723866000,"random":true},{"title":"Lumina日志","href":"/posts/286c.html","date":1794712324000,"random":true},{"title":"2026-11-15博客更新日志","href":"/posts/6e8a.html","date":1794706889000,"random":true},{"title":"敬我 , 敬人生 , 敬短暂而炽热的夏天","href":"/posts/c433.html","date":1794619949000,"random":true},{"title":"周末小记","href":"/posts/2881.html","date":1794538314000,"random":true},{"title":"2026-11-12-碎碎念","href":"/posts/2eec.html","date":1794481301000,"random":true},{"title":"轻舟-后续更新内容时第一次上传的图片是否还需要再继续上传疑惑","href":"/posts/200b.html","date":1794447743000,"random":true},{"title":"2026-11-12博客更新日志","href":"/posts/1a3f.html","date":1794440475000,"random":true},{"title":"2026-11-11博客更新日志","href":"/posts/5e7b.html","date":1794358536000,"random":true},{"title":"博客重构随记","href":"/posts/56b9.html","date":1794297133000,"random":true},{"title":"近况叙事01","href":"/posts/7d8a.html","date":1794282160000,"random":true},{"title":"更换文章字体记录","href":"/posts/210a.html","date":1794278648000,"random":true},{"title":"使用100%缩放比例重新启动Visual Studio 界面模糊的解决方案","href":"/posts/dcdb.html","date":1794232310000,"random":true},{"title":"忆往昔","href":"/posts/1ec6.html","date":1794231609000,"random":true}],"categories":[{"name":"WPF","href":"/categories/WPF/","count":11},{"name":"闲聊杂谈","href":"/categories/%E9%97%B2%E8%81%8A%E6%9D%82%E8%B0%88/","count":9},{"name":"博客日志","href":"/categories/%E5%8D%9A%E5%AE%A2%E6%97%A5%E5%BF%97/","count":5},{"name":"通讯协议","href":"/categories/%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE/","count":4},{"name":"经验分享","href":"/categories/%E7%BB%8F%E9%AA%8C%E5%88%86%E4%BA%AB/","count":3},{"name":"周末小记","href":"/categories/%E5%91%A8%E6%9C%AB%E5%B0%8F%E8%AE%B0/","count":2},{"name":"思源笔记","href":"/categories/%E6%80%9D%E6%BA%90%E7%AC%94%E8%AE%B0/","count":1},{"name":"月影墨书","href":"/categories/%E6%9C%88%E5%BD%B1%E5%A2%A8%E4%B9%A6/","count":1},{"name":"WinForm","href":"/categories/WinForm/","count":1}],"tags":[{"name":"随记","href":"/tags/%E9%9A%8F%E8%AE%B0/","count":8},{"name":"轻语","href":"/tags/%E8%BD%BB%E8%AF%AD/","count":6},{"name":"MVVM","href":"/tags/MVVM/","count":6},{"name":"项目笔记","href":"/tags/%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0/","count":4},{"name":"MVVMLight","href":"/tags/MVVMLight/","count":4},{"name":"日志","href":"/tags/%E6%97%A5%E5%BF%97/","count":3},{"name":"通信组件","href":"/tags/%E9%80%9A%E4%BF%A1%E7%BB%84%E4%BB%B6/","count":2},{"name":"问题记录","href":"/tags/%E9%97%AE%E9%A2%98%E8%AE%B0%E5%BD%95/","count":2},{"name":"IOC","href":"/tags/IOC/","count":2},{"name":"Prism","href":"/tags/Prism/","count":2},{"name":"插件","href":"/tags/%E6%8F%92%E4%BB%B6/","count":1},{"name":"通讯","href":"/tags/%E9%80%9A%E8%AE%AF/","count":1},{"name":"小记","href":"/tags/%E5%B0%8F%E8%AE%B0/","count":1},{"name":"摘抄","href":"/tags/%E6%91%98%E6%8A%84/","count":1},{"name":"CommunityToolkit","href":"/tags/CommunityToolkit/","count":1},{"name":"Modbus","href":"/tags/Modbus/","count":1}],"stats":{"posts":37,"categories":9,"tags":16,"totalWords":76984,"runtimeStart":1793980800000},"links":{"home":"/","archives":"/archives/","categories":"/categories/","tags":"/tags/","lumina":"/lumina/"},"darkPattern":{"available":true,"thumb":"/images/background/pattern-1.min.svg"},"heatmapWeeks":26,"motto":"春煦景明 · 记录生活与成长，愿这里的文字对你有帮助。","updatedAt":1798076400740};</script><script>window.BTF_RIGHT_MENU={"siteTitle":"春煦景明","author":"春煦景明","license":"CC BY-NC-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-nc-sa/4.0/","archive":"/archives/"};</script><script>window.BTF_NOTICE={"enable":true,"copy":true,"modeSwitch":true,"messages":{"copySuccessTitle":"嘿！复制成功","copySuccessMessage":"若要转载请务必保留原文链接！谢谢~","copyFailTitle":"咦？复制失败","copyFailMessage":"啊噢…你还没有选中内容呢！","darkTitle":"你已切换为深色模式","lightTitle":"你已切换为浅色模式"}};</script></head><body><script>window.__preloader = (() => {
+  const minDuration = 1000
+  const navKey = 'btf-preloader-start'
+  const now = Date.now()
+  let startTime = now
+  try {
+    const raw = sessionStorage.getItem(navKey)
+    if (raw) {
+      sessionStorage.removeItem(navKey)
+      const clicked = parseInt(raw, 10)
+      if (clicked && clicked < now) startTime = clicked
+    }
+  } catch (error) {}
+  return { minDuration, startTime, navKey }
+})()
+</script><div id="loading-box" onclick="window.preloader &amp;&amp; window.preloader.dismiss()"><div class="loading-bg"><div class="loading-inner"><div class="loading-avatar-wrap"><img class="loading-img nolazyload" alt="加载头像" src="/images/avatar.jpg" loading='lazy'/><div class="loading-ring"></div></div><div class="loading-title">春煦景明</div><div class="loading-text">正在加载中…</div></div></div></div><script>(() => {
+  const cfg = window.__preloader || { minDuration: 0, startTime: Date.now(), navKey: 'btf-preloader-start' }
+  // 固定显示时长（毫秒）：写 N 就是 N 秒后准时打开，页面有没有加载完都照开
+  const MIN_DURATION = cfg.minDuration
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  if (!$loadingBox) return
+
+  let startTime = cfg.startTime || Date.now()
+  let endTimer = null
+  let navPending = false
+  let firstShow = true
+
+  // 字体最多多等这么久（毫秒）。字体没到位就撤遮罩的话，
+  // 用户会先看到一整页兜底黑体、再整页跳成楷体，比多等一会儿难受得多。
+  const FONT_WAIT = 1200
+
+  const closeMask = () => {
+    if ($loadingBox.classList.contains('loaded')) return
+    $body.style.overflow = ''
+    $loadingBox.classList.add('loaded')
+  }
+
+  // 只等「正文主字体」，不用 document.fonts.ready ——
+  // 后者会把 Font Awesome 那几个图标字体也算进来，
+  // 图标慢一点就白等，而徽标图标晚到根本看不出来。
+  const whenPrimaryFontReady = done => {
+    let settled = false
+    const finish = () => {
+      if (settled) return
+      settled = true
+      done()
+    }
+
+    const stack = window.getComputedStyle(document.body).fontFamily || ''
+    const family = (stack.split(',')[0] || '').replace(/["']/g, '').trim()
+    if (!document.fonts || !family) {
+      finish()
+      return
+    }
+
+    try {
+      document.fonts.load('16px "' + family + '"').then(finish, finish)
+    } catch (error) {
+      finish()
+    }
+    setTimeout(finish, FONT_WAIT)
+  }
+
+  // 字体没就绪就先等，就绪立刻开；超时也开，不能无限挡着页面
+  const hide = () => {
+    if ($loadingBox.classList.contains('loaded')) return
+    whenPrimaryFontReady(closeMask)
+  }
+
+  // 打开页面：DOM 还没解析完就先等 DOMContentLoaded，避免露出半截页面
+  const reveal = () => {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', hide, { once: true })
+    } else {
+      hide()
+    }
+  }
+
+  // 显示加载动画（不锁定滚动）
+  const show = () => {
+    $loadingBox.classList.remove('loaded')
+    if (endTimer) {
+      clearTimeout(endTimer)
+      endTimer = null
+    }
+    // 首屏沿用（可能来自上一次点击时刻的）起点，之后重新计时
+    if (firstShow) {
+      firstShow = false
+    } else {
+      startTime = Date.now()
+    }
+    if (MIN_DURATION <= 0) return
+    const remain = MIN_DURATION - (Date.now() - startTime)
+    endTimer = setTimeout(() => {
+      endTimer = null
+      // 正在跳转就交给新页面接管，中途撤遮罩会闪一下
+      if (navPending) return
+      reveal()
+    }, remain > 0 ? remain : 0)
+  }
+
+  // 资源加载完成（或 pjax 切换完成）后调用
+  // 设了固定时长就由计时器统一控制，不提前打开
+  const markReady = () => {
+    // 已经点了站内链接、正在跳转，交给新页面接管，这里不急着隐藏
+    if (navPending) return
+    if (MIN_DURATION > 0) return
+    hide()
+  }
+
+  const preloader = {
+    // 点击遮罩可以立即关闭（用户主动想看内容，就别再等字体了）
+    dismiss: () => {
+      navPending = false
+      if (endTimer) {
+        clearTimeout(endTimer)
+        endTimer = null
+      }
+      closeMask()
+    },
+    endLoading: () => {
+      navPending = false
+      markReady()
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      show()
+    }
+  }
+
+  window.preloader = preloader
+
+  preloader.initLoading()
+
+  if (document.readyState === 'complete') {
+    markReady()
+  } else {
+    window.addEventListener('load', markReady)
+    // 兜底：最多显示 8 秒，避免个别资源卡住导致遮罩一直不消失
+    setTimeout(markReady, 8000)
+  }
+
+  // pjax 切换时重新显示加载动画
+  // btf.addGlobalFn 内部会在关闭 pjax 时自动跳过，DOM 事件在无 pjax 时也不会触发
+  if (typeof btf !== 'undefined' && btf.addGlobalFn) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+  document.addEventListener('pjax:send', preloader.initLoading)
+  document.addEventListener('pjax:complete', preloader.endLoading)
+
+  // 点击站内链接时立刻显示加载动画，
+  // 这样新页面首屏不会出现「内容先闪一下、遮罩再盖上来」的情况
+  document.addEventListener('click', (e) => {
+    if (!e.target || !e.target.closest) return
+    if (e.defaultPrevented || e.button !== 0) return
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    const link = e.target.closest('a')
+    if (!link) return
+    if (link.target && link.target !== '_self') return
+    if (link.hasAttribute('download')) return
+    const href = link.getAttribute('href')
+    if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return
+    if (link.origin && link.origin !== location.origin) return
+    navPending = true
+    // 记下点击时刻，新页面据此沿用同一套计时，「点击 → 打开」总共 N 秒
+    try {
+      sessionStorage.setItem(cfg.navKey, String(Date.now()))
+    } catch (error) {}
+    show()
+    // 安全兜底：8 秒内没有真正跳转（链接被 JS 拦截等），恢复页面
+    setTimeout(() => {
+      if (!navPending) return
+      navPending = false
+      try {
+        sessionStorage.removeItem(cfg.navKey)
+      } catch (error) {}
+      hide()
+    }, 8000)
+  }, true)
+})()</script><div class="bg-animation" id="web_bg" style="background-color: #f7f9fe;"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/images/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">37</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">16</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">9</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-file-lines"></i><span> 归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 空间</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/health/"><i class="fa-fw fas fa-heart-pulse"></i><span> 健康</span></a></li><li><a class="site-page child" href="/habit/"><i class="fa-fw fas fa-list-check"></i><span> 习惯</span></a></li><li><a class="site-page child" href="/study/"><i class="fa-fw fas fa-graduation-cap"></i><span> 学习</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/lumina/"><span> 轻语</span></a></div><div class="menus_item"><span class="site-page group"><span> 关于</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/friend/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></li><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book-open"></i><span> 书屿</span></a></li><li><a class="site-page child" href="/stats/"><i class="fa-fw fas fa-chart-simple"></i><span> 统计</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093946129-1211302769.webp);"><nav id="nav"><div id="nav-group"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">春煦景明</span><i class="fas fa-house fa-home" aria-hidden="true"></i></a><a class="nav-page-title" href="javascript:void(0);" rel="external nofollow noreferrer" role="button" heotip="回到顶部" aria-label="回到顶部"><span class="site-name">1.1 Modbus协议背景及发展历程</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><span> 首页</span></a></div><div class="menus_item"><span class="site-page group"><span> 文章</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-file-lines"></i><span> 归档</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><span class="site-page group"><span> 空间</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/health/"><i class="fa-fw fas fa-heart-pulse"></i><span> 健康</span></a></li><li><a class="site-page child" href="/habit/"><i class="fa-fw fas fa-list-check"></i><span> 习惯</span></a></li><li><a class="site-page child" href="/study/"><i class="fa-fw fas fa-graduation-cap"></i><span> 学习</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/lumina/"><span> 轻语</span></a></div><div class="menus_item"><span class="site-page group"><span> 关于</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/friend/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></li><li><a class="site-page child" href="/books/"><i class="fa-fw fas fa-book-open"></i><span> 书屿</span></a></li><li><a class="site-page child" href="/stats/"><i class="fa-fw fas fa-chart-simple"></i><span> 统计</span></a></li></ul></div></div></div><div id="nav-right"><div class="nav-button" id="random-post-button"><a class="site-page" href="javascript:void(0);" rel="external nofollow noreferrer" aria-label="随机一篇文章" heotip="随机一篇文章" data-random-posts="[&quot;/posts/dcdb.html&quot;,&quot;/posts/d3c3.html&quot;,&quot;/posts/2eec.html&quot;,&quot;/posts/1ec6.html&quot;,&quot;/posts/7d8a.html&quot;,&quot;/posts/1917.html&quot;,&quot;/posts/5e7b.html&quot;,&quot;/posts/1a3f.html&quot;,&quot;/posts/6e8a.html&quot;,&quot;/posts/200b.html&quot;,&quot;/posts/286c.html&quot;,&quot;/posts/c433.html&quot;,&quot;/posts/aef5.html&quot;,&quot;/posts/56b9.html&quot;,&quot;/posts/1b20.html&quot;,&quot;/posts/2e8a.html&quot;,&quot;/posts/210a.html&quot;,&quot;/posts/96be.html&quot;,&quot;/posts/9f6e.html&quot;,&quot;/posts/fc.html&quot;,&quot;/posts/3ee8.html&quot;,&quot;/posts/7e40.html&quot;,&quot;/posts/4bce.html&quot;,&quot;/posts/acdd.html&quot;,&quot;/posts/1b2d.html&quot;,&quot;/posts/3415.html&quot;,&quot;/posts/c4b5.html&quot;,&quot;/posts/cfcd.html&quot;,&quot;/posts/49ca.html&quot;,&quot;/posts/a34.html&quot;,&quot;/posts/3bdf.html&quot;,&quot;/posts/b569.html&quot;,&quot;/posts/2881.html&quot;,&quot;/posts/75a8.html&quot;,&quot;/posts/8e54.html&quot;,&quot;/posts/838e.html&quot;,&quot;/posts/3374.html&quot;]"><svg class="random-cube" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.7 19.74,7 12,11.3 4.26,7"></polygon><polygon points="3.63,8.05 11.37,12.35 11.37,20.95 3.63,16.65"></polygon><polygon points="20.37,8.05 12.63,12.35 12.63,20.95 20.37,16.65"></polygon></svg></a></div><div class="nav-button" id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" aria-label="搜索" heotip="搜索"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.3 15.3 20 20"></path></svg></span></div><div class="nav-button" id="console-button"><span class="site-page" role="button" tabindex="0" aria-label="中控台" heotip="中控台"><span class="console-icon-swap" aria-hidden="true"><svg class="nav-icon console-icon--open" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="2"></rect></svg><svg class="nav-icon console-icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18"></path><path d="M18 6 6 18"></path></svg></span></span></div><div class="nav-button" id="nav-totop" heotip="回到顶部" data-back-to-top="回到顶部"><a class="totopbtn" href="javascript:void(0);" rel="external nofollow noreferrer" aria-label="回到顶部"><i class="fas fa-arrow-up" aria-hidden="true"></i><span id="percent">0</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" aria-label="菜单" heotip="菜单"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg></span></div></div></div></nav><div id="post-info"><div id="post-firstinfo"><div class="meta-firstline"><a class="post-meta-original" title="本文为原创文章">原创</a><span class="post-meta-categories"><a class="post-meta-categories" href="/categories/%E9%80%9A%E8%AE%AF%E5%8D%8F%E8%AE%AE/">通讯协议</a></span><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Modbus/"><span class="tags-name tags-punctuation"><i class="fas fa-hashtag"></i>Modbus</span></a></div></div></div></div><h1 class="post-title">1.1 Modbus协议背景及发展历程</h1><div id="post-meta"><div class="meta-secondline"><span class="post-meta-wordcount" title="总字数"><i class="fas fa-file-word post-meta-icon"></i><span class="word-count">731</span></span><span class="post-meta-date post-meta-date-created" title="发表于 2026-12-24 09:39:53"><i class="fas fa-calendar-days post-meta-icon"></i><time datetime="2026-12-24T01:39:53.000Z" title="发表于 2026-12-24 09:39:53">2026-12-24</time></span><span class="post-meta-date post-meta-date-updated" title="更新于 2026-12-24 09:39:53"><i class="fas fa-arrows-rotate post-meta-icon"></i><time datetime="2026-12-24T01:39:53.569Z" title="更新于 2026-12-24 09:39:53">2026-12-24</time></span><span class="post-meta-readtime" title="阅读时长"><i class="fas fa-clock post-meta-icon"></i><span>3 分钟</span></span></div></div></div><div class="post-cover-aside"><a class="post-cover-aside-link fancybox" href="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093946129-1211302769.webp" target="_blank" rel="noopener external nofollow noreferrer" data-fancybox="images" data-caption="1.1 Modbus协议背景及发展历程" aria-label="1.1 Modbus协议背景及发展历程"><img class="post-cover-aside-img nolazyload" id="post-cover" src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093946129-1211302769.webp" alt="1.1 Modbus协议背景及发展历程" loading='lazy'></a></div><div class="post-radius-bottom"></div></header><!--   头部底色默认是占位色，custom.js 要等封面图下载完才能取到主色，--><!--   中间这段时间会看到一整块占位底色。这里在首帧渲染前把缓存里的主色--><!--   写进行内样式（行内样式优先级最高，不受样式表加载顺序影响），直接跳过占位色。--><script data-cover-key="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093946129-1211302769.webp">(() => {
+  try {
+    const key = document.currentScript.dataset.coverKey
+    const cache = JSON.parse(localStorage.getItem('btf-post-header-color') || '{}')
+    const item = cache[key]
+    const header = document.getElementById('page-header')
+    if (item && header && typeof item.value === 'string' && /^#[0-9a-f]{6}$/i.test(item.value) && (!item.expiration || item.expiration > Date.now())) {
+      header.style.setProperty('--btf-header-theme', item.value)
+      header.style.setProperty('--btf-header-theme-op', item.value + '23')
+      header.style.setProperty('--btf-header-theme-op-deep', item.value + 'dd')
+      // 同步到根节点，让正文的选中色也能用上这篇封面的主色
+      document.documentElement.style.setProperty('--btf-cover-theme', item.value)
+      document.documentElement.style.setProperty('--btf-on-cover', 'var(--btf-font-color)')
+    }
+  } catch (error) {}
+})()
+</script><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093946129-1211302769.webp" alt="image" loading='lazy'></p>
+<p>Modbus 是工业控制领域最常见的通信协议之一。它的价值在于：不同厂家、不同型号的 PLC、仪表和上位机，可以用同一套规则交换数据。</p>
+<h2 id="为什么会出现-Modbus？"><a href="#为什么会出现-Modbus？" class="headerlink" title="为什么会出现 Modbus？"></a>为什么会出现 Modbus？</h2><ul>
+<li><strong>诞生背景</strong>：1969 年第一台 PLC 诞生后，工厂里的控制器越来越多，但各家协议互不相同，控制器之间很难直接通信。</li>
+<li><strong>诞生目的</strong>：1979 年，莫迪康（Modicon）推出 Modbus，用来解决 PLC 控制器之间的通信问题。</li>
+<li><strong>本质：设备之间的“普通话”</strong> ：<ul>
+<li>中文、英文是人与人之间交流的工具；</li>
+<li><span data-type="text" class="sy-c-1">协议是设备或控制器之间交流的规则；</span></li>
+<li><span data-type="text" class="sy-c-3">控制器之间要交互，就需要一个共同遵守的标准协议。</span></li>
+</ul>
+</li>
+<li><strong>名字与归属</strong>：“Modbus”可以拆成 <code>Mod + bus</code> 来理解，即 Modicon 的总线。Modicon 后来成为施耐德（Schneider）的一部分，如今 Modbus 由 Modbus Organization 维护。</li>
+<li><strong>从自定义到标准</strong>：<u>它最初本质上也是一种自定义协议，因为简单、公开、应用广泛，才逐渐成为标准协议，并被众多厂商支持。</u></li>
+</ul>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093953590-389434875.png" alt="没有统一协议与使用 Modbus 的对比" loading='lazy'></p>
+<h2 id="它怎样让设备听懂彼此？"><a href="#它怎样让设备听懂彼此？" class="headerlink" title="它怎样让设备听懂彼此？"></a>它怎样让设备听懂彼此？</h2><p>Modbus 采用主从问答，同一时刻只有被点名的从站回答：</p>
+<ul>
+<li>主站先发请求，例如：“1 号从站，把 40001 起的 2 个寄存器读出来。”</li>
+<li>从站检查功能码、地址和数量；正常就返回数据，不合法就返回异常。</li>
+<li>其他从站即使听到了这帧请求，只要地址不是它，就不回答。</li>
+</ul>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093953983-867418447.png" alt="主站请求、从站响应的过程" loading='lazy'></p>
+<p>这种“一问一答”的规则简单、清楚。后面学习的功能码和报文，都是这套问答的具体格式。</p>
+<h2 id="为什么工控现场到处都有它？"><a href="#为什么工控现场到处都有它？" class="headerlink" title="为什么工控现场到处都有它？"></a>为什么工控现场到处都有它？</h2><ul>
+<li><strong>免费开放</strong>：免费可以让大量客户和厂商愿意使用，参与的人越多，协议越容易普及。</li>
+<li><strong>简单紧凑</strong>：报文简单紧凑，用户容易理解，厂商容易集成，小型仪表也能实现。</li>
+<li><strong>接口广</strong>：Modbus 是应用层协议，只规定报文含义和问答规则，不绑死某一种传输介质；串口可用于 RS-232、RS-485、RS-422，也能承载在以太网、光纤、蓝牙、无线等介质上。</li>
+</ul>
+<h2 id="学它有什么用？"><a href="#学它有什么用？" class="headerlink" title="学它有什么用？"></a>学它有什么用？</h2><ul>
+<li><strong>现场常用</strong>：在工控领域，Modbus 使用非常广泛，很多 PLC、仪表和变频器都支持。</li>
+<li><strong>上位机必备</strong>：学上位机，必须理解协议底层知识，才能看懂地址、功能码、报文和通信故障。</li>
+<li><strong>后续基础</strong>：把 Modbus 作为基础，再继续学习其他通信协议，会容易得多。</li>
+</ul>
+</article><div class="post-copyright"><i class="fab fa-creative-commons post-copyright__watermark" aria-hidden="true"></i><div class="post-copyright__inner"><div class="post-copyright__title">1.1 Modbus协议背景及发展历程</div><a class="post-copyright__link" href="https://lunanorth.github.io/posts/96be.html">https://lunanorth.github.io/posts/96be.html</a><div class="post-copyright__meta"><div class="post-copyright__item"><span class="post-copyright__label">作者</span><span class="post-copyright__value">春煦景明</span></div><div class="post-copyright__item"><span class="post-copyright__label">发布于</span><span class="post-copyright__value">2026-12-24</span></div><div class="post-copyright__item"><span class="post-copyright__label">更新于</span><span class="post-copyright__value">2026-12-24</span></div><div class="post-copyright__item"><span class="post-copyright__label">许可协议</span><span class="post-copyright__value"><a class="post-copyright__license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener external nofollow noreferrer"><i class="fab fa-creative-commons"></i>CC BY-NC-SA 4.0</a></span></div></div></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Modbus/">Modbus</a></div><div class="post-share"><div class="social-share" data-image="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093946129-1211302769.webp" data-sites="wechat,weibo,qq,x,facebook"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/posts/838e.html" title="串口通讯常用记录"><img class="cover" src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261223213917326-594992988.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post" loading='lazy'><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">串口通讯常用记录</div></div><div class="info-2"><div class="info-item-1">1. 创建字段属性1234private SerialPort serialPort = null; // 创建串口字段private int ReadTimeout &#123; get; set; &#125; = 500;private int WirteTimeout &#123; get; set; &#125; = 500;  2. 打开串口1234567891011121314...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info lumina-profile-card"><div class="lumina-profile-greeting">早上好，美好的一天现在开始</div><div class="lumina-profile-stage"><a class="lumina-avatar" href="/" aria-label="返回首页"><img src="/images/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="春煦景明" loading='lazy'/><span class="lumina-avatar-sticker" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.6 2.3 6.1 6.1 2.3-6.1 2.3-2.3 6.1-2.3-6.1L3.6 11l6.1-2.3z"></path></svg></span></a><div class="lumina-profile-bio"><div class="lumina-profile-bio-text">欢迎来到<strong>春煦景明</strong>的博客。「只要有想见的人，就不再是孤身一人了。」<br/><br/>「我想成为一个温柔的人，因为曾被温柔的人那样对待，深深了解那种被温柔相待的感觉。」</div></div></div><div class="lumina-profile-footer"><div class="lumina-profile-identity"><div class="lumina-profile-name">春煦景明</div><div class="lumina-profile-desc">言念君子，温其如玉</div></div><div class="lumina-profile-actions"><a class="lumina-profile-action lumina-random-post" href="javascript:void(0)" rel="external nofollow noreferrer" role="button" aria-label="随机探索一篇文章" title="洗牌一下，随机读一篇" data-random-posts="[&quot;/posts/dcdb.html&quot;,&quot;/posts/d3c3.html&quot;,&quot;/posts/2eec.html&quot;,&quot;/posts/1ec6.html&quot;,&quot;/posts/7d8a.html&quot;,&quot;/posts/1917.html&quot;,&quot;/posts/5e7b.html&quot;,&quot;/posts/1a3f.html&quot;,&quot;/posts/6e8a.html&quot;,&quot;/posts/200b.html&quot;,&quot;/posts/286c.html&quot;,&quot;/posts/c433.html&quot;,&quot;/posts/aef5.html&quot;,&quot;/posts/56b9.html&quot;,&quot;/posts/1b20.html&quot;,&quot;/posts/2e8a.html&quot;,&quot;/posts/210a.html&quot;,&quot;/posts/96be.html&quot;,&quot;/posts/9f6e.html&quot;,&quot;/posts/fc.html&quot;,&quot;/posts/3ee8.html&quot;,&quot;/posts/7e40.html&quot;,&quot;/posts/4bce.html&quot;,&quot;/posts/acdd.html&quot;,&quot;/posts/1b2d.html&quot;,&quot;/posts/3415.html&quot;,&quot;/posts/c4b5.html&quot;,&quot;/posts/cfcd.html&quot;,&quot;/posts/49ca.html&quot;,&quot;/posts/a34.html&quot;,&quot;/posts/3bdf.html&quot;,&quot;/posts/b569.html&quot;,&quot;/posts/2881.html&quot;,&quot;/posts/75a8.html&quot;,&quot;/posts/8e54.html&quot;,&quot;/posts/838e.html&quot;,&quot;/posts/3374.html&quot;]"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M275 67 434 228H590L749 67Q763 53 783.5 53.0Q804 53 818.5 67.5Q833 82 833.0 102.5Q833 123 818 137L729 228H831Q878 228 917.0 251.0Q956 274 979.5 314.0Q1003 354 1003 401V797Q1003 844 979.5 883.5Q956 923 917.0 946.5Q878 970 831 970H193Q146 970 107.0 946.5Q68 923 44.5 883.5Q21 844 21 797V401Q21 354 44.5 314.0Q68 274 107.0 251.0Q146 228 193 228H295L206 137Q191 123 191.0 102.5Q191 82 205.5 67.5Q220 53 240.5 53.0Q261 53 275 67ZM831 327H193Q165 327 144.0 346.0Q123 365 120 394L119 401V797Q119 825 138.5 846.5Q158 868 186 871H193H831Q859 871 880.0 851.5Q901 832 904 804L905 797V401Q905 370 883.0 348.5Q861 327 831 327ZM316 475Q336 475 350.5 489.5Q365 504 365 524V623Q365 644 350.5 658.5Q336 673 315.5 673.0Q295 673 281.0 658.5Q267 644 267 623V524Q267 504 281.0 489.5Q295 475 316 475ZM708 475Q729 475 743.0 489.5Q757 504 757 524V623Q757 644 743.0 658.5Q729 673 708.5 673.0Q688 673 673.5 658.5Q659 644 659 623V524Q659 504 673.5 489.5Q688 475 708 475Z"></path></svg></a><a class="lumina-follow-btn lumina-profile-action" href="https://github.com/" target="_blank" rel="noopener external nofollow noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M234 840Q214 826 191 799L168 770Q151 748 138.5 737.5Q126 727 115 722Q96 715 87.0 696.5Q78 678 85.0 658.5Q92 639 110.5 630.0Q129 621 149 628Q176 638 199 657Q219 674 246 708Q238 697 254 717L268 735Q282 751 290 757Q307 768 348 764Q349 735 358 709Q243 681 186 606Q125 526 125 389Q125 296 178 224Q160 149 193 65Q202 43 225 36Q230 34 235 33Q302 23 406 88Q473 73 541.5 73.0Q610 73 675 88Q779 23 847 33Q853 34 858 36Q880 43 888 65Q922 149 904 224Q957 296 957 389Q957 526 896 606Q839 680 724 709Q734 740 734 778Q734 845 733 913Q750 917 761.5 931.0Q773 945 772.5 962.5Q772 980 760.5 994.0Q749 1008 732 1011Q704 1017 681.5 1008.0Q659 999 646.0 979.5Q633 960 633 935V778Q633 753 627.5 735.5Q622 718 612 710Q596 696 594.5 676.0Q593 656 605.5 640.0Q618 624 639 622Q716 613 761 590Q810 564 833.0 516.0Q856 468 856 389Q856 319 811 269Q801 258 798.5 244.0Q796 230 801 217Q816 181 806 136H805Q766 147 712 183Q693 197 671 190Q607 173 540.0 173.0Q473 173 411 190Q389 197 369 184Q316 148 276 136Q266 181 280 217Q286 230 283.5 244.0Q281 258 271 269Q225 319 225 389Q225 468 248.0 516.0Q271 564 320 589Q365 613 442 622Q463 624 475.0 640.0Q487 656 486.0 676.0Q485 696 469 709Q461 716 455 735Q447 755 447 778V935Q447 960 434.5 979.0Q422 998 399.5 1007.0Q377 1016 349 1011Q332 1008 320.0 994.5Q308 981 308.0 963.0Q308 945 319.0 931.0Q330 917 347 913V864Q278 869 234 840Z"></path></svg></a></div></div><script>(() => {
+  const card = document.querySelector('.lumina-profile-card')
+  if (!card) return
+
+  const greeting = card.querySelector('.lumina-profile-greeting')
+  if (greeting) {
+    const hour = new Date().getHours()
+    const message = hour < 5
+      ? '夜深了，早点休息'
+      : hour < 9
+        ? '早上好，美好的一天现在开始'
+        : hour < 12
+          ? '上午好，今天也要元气满满'
+          : hour < 14
+            ? '中午好，记得小憩一会儿'
+            : hour < 18
+              ? '下午好，愿你心情晴朗'
+              : '晚上好，今天辛苦了'
+
+    greeting.textContent = message
+  }
+
+  const randomButton = card.querySelector('.lumina-random-post')
+  if (randomButton && !randomButton.dataset.btfRandomBound) {
+    randomButton.dataset.btfRandomBound = 'true'
+    randomButton.addEventListener('click', event => {
+      event.preventDefault()
+
+      let posts = []
+      try {
+        posts = JSON.parse(randomButton.dataset.randomPosts || '[]')
+      } catch (error) {
+        posts = []
+      }
+      if (!posts.length) return
+
+      const target = posts[Math.floor(Math.random() * posts.length)]
+      if (window.btf?.pjaxTo) window.btf.pjaxTo(target)
+      else window.location.href = target
+    })
+  }
+})()</script></div><div class="card-widget card-announcement love-card"><div class="love-note" id="love-note" data-start="2026-06-13"><div class="love-note-head"><div class="love-note-title"><i class="fas fa-heart" aria-hidden="true"></i><span>与你相伴</span></div><span class="love-note-since">始于 <time datetime="2026-06-13">2026.06.13</time></span></div><div class="love-note-row"><div class="love-note-story"><span id="love-days-prefix">相伴的第</span><strong class="love-note-days" id="love-days">--</strong><span id="love-days-unit">天</span></div><div class="love-note-next"><span id="love-next-label">下一站 · 一段新时光</span><i class="love-note-dot">·</i><span class="love-note-remain"><span id="love-remain-prefix">还有</span><strong class="love-note-remain-days" id="love-remain-days">--</strong><span id="love-remain-unit">天</span></span></div></div></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E5%87%BA%E7%8E%B0-Modbus%EF%BC%9F"><span class="toc-text">为什么会出现 Modbus？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%83%E6%80%8E%E6%A0%B7%E8%AE%A9%E8%AE%BE%E5%A4%87%E5%90%AC%E6%87%82%E5%BD%BC%E6%AD%A4%EF%BC%9F"><span class="toc-text">它怎样让设备听懂彼此？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B7%A5%E6%8E%A7%E7%8E%B0%E5%9C%BA%E5%88%B0%E5%A4%84%E9%83%BD%E6%9C%89%E5%AE%83%EF%BC%9F"><span class="toc-text">为什么工控现场到处都有它？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AD%A6%E5%AE%83%E6%9C%89%E4%BB%80%E4%B9%88%E7%94%A8%EF%BC%9F"><span class="toc-text">学它有什么用？</span></a></li></ol></div></div></div></div></main><footer id="footer" style="background-image: url(/images/footer-bg.svg);"><!--   布局：通栏色块（铺满视口宽度）+ 内部容器与正文等宽对齐--><!--     左：站名 + 版权 + 字数统计--><!--     中：快捷导航（从 theme.menu 自动平铺，改菜单这里自动跟着变）--><!--     右：运行时间 + 框架信息 + 自定义文案--><!--   配色全部走 custom.css 里的 --btf-* 令牌，浅色/深色自动适配--><div class="footer-wrap"><div class="footer-inner"><div class="footer-main"><div class="footer-head"><div class="footer-title">春煦景明</div><div class="footer-copyright">&copy;&nbsp;2026 By 春煦景明</div></div><div class="footer-wordcount"><span class="footer-wordcount-prefix">已经写了</span><span class="footer-wordcount-num">77.0k</span><span class="footer-wordcount-suffix">字，</span><span class="footer-wordcount-note">我国著名的四大名著之一了！</span></div></div><div class="footer-today"><div class="footer-today-date">今天</div><div class="footer-today-row"><span class="footer-today-yi">宜 ——</span><span class="footer-today-ji">忌 ——</span></div></div><div class="footer-side"><div class="footer-runtime"><i class="far fa-clock footer-ico"></i><span class="footer-runtime-label">本站已运行</span><span class="footer-runtime-value" id="footer-runtimeshow" data-publish-date="11/07/2026 00:00:00"></span></div><div class="footer-meta"><i class="fas fa-code footer-ico"></i><span>框架 </span><a href="https://hexo.io" target="_blank" rel="noopener">Hexo 7.3.0</a><span class="footer-separator">·</span><span>主题 </span><a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener external nofollow noreferrer">Butterfly 5.7.2</a></div><div class="footer-custom"><i class="fas fa-feather-pointed footer-ico"></i><span>用文字记录生活，用代码搭建世界。</span></div></div></div></div><script>(function () {
+  var box = document.querySelector('.footer-today')
+  if (!box) return
+
+  var SETS = [
+    { yi: ['写点东西', '晒太阳', '散散步'], ji: ['熬夜', '久坐不起'] },
+    { yi: ['早点睡', '喝够八杯水', '伸个懒腰'], ji: ['刷手机', '生闷气'] },
+    { yi: ['收拾桌子', '复盘一下', '翻几页书'], ji: ['拖延', '冲动下单'] },
+    { yi: ['出门走走', '拍张照片', '按时吃饭'], ji: ['空腹喝咖啡', '内耗'] },
+    { yi: ['给朋友发消息', '整理房间', '听会儿歌'], ji: ['已读不回', '熬夜'] },
+    { yi: ['记一笔账', '关掉通知', '认真吃饭'], ji: ['无限下滑', '跷二郎腿'] },
+    { yi: ['提前十分钟', '晒晒太阳', '眯一会儿'], ji: ['卡点出门', '和人争执'] },
+    { yi: ['读点书', '散散步', '发会儿呆'], ji: ['追剧到天亮', '一坐一整天'] },
+    { yi: ['写两句日记', '喝碗热汤', '早点洗漱'], ji: ['生闷气', '熬夜'] },
+    { yi: ['整理相册', '给家里打电话', '早睡'], ji: ['冷战', '胡思乱想'] },
+    { yi: ['出门透气', '拉伸一下', '少刷手机'], ji: ['暴饮暴食', '久坐'] },
+    { yi: ['记下今天一件小事', '晒太阳', '早点关灯'], ji: ['熬夜', '自己跟自己较劲'] },
+    { yi: ['学点新东西', '散步', '多喝水'], ji: ['拖延', '生闷气'] },
+    { yi: ['好好吃饭', '收拾书包', '复盘'], ji: ['无限下滑', '熬夜'] }
+  ]
+
+  var WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
+  var now = new Date()
+  var dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 86400000)
+  var set = SETS[dayOfYear % SETS.length]
+
+  var dateEl = box.querySelector('.footer-today-date')
+  var yiEl = box.querySelector('.footer-today-yi')
+  var jiEl = box.querySelector('.footer-today-ji')
+
+  if (dateEl) {
+    dateEl.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 · ' + WEEK[now.getDay()]
+  }
+  if (yiEl) yiEl.textContent = '宜 ' + set.yi.join(' · ')
+  if (jiEl) jiEl.textContent = '忌 ' + set.ji.join(' · ')
+})()</script></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.2"></script><script src="/js/main.js?v=5.7.2"></script><script src="/js/tw_cn.js?v=5.7.2"></script><script src="https://fastly.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar@0.1.16/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.innerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      <\/head><body>${svgSource}<\/body><\/html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    // Clean up previous event listeners and pending frames
+    if (wrap.__mermaidAbortController) {
+      wrap.__mermaidAbortController.abort()
+      if (wrap.__mermaidRafId) cancelAnimationFrame(wrap.__mermaidRafId)
+    }
+    const ac = new AbortController()
+    wrap.__mermaidAbortController = ac
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+    // Disable default gestures to prevent scroll chaining and pinch-zoom penetration in Chrome
+    svg.style.touchAction = 'none'
+
+    // Cache BoundingClientRect, throttled on scroll to reduce reflow
+    let cachedRect = svg.getBoundingClientRect()
+    let rectDirty = false
+    const markRectDirty = () => { rectDirty = true }
+    window.addEventListener('resize', markRectDirty, { signal: ac.signal })
+    window.addEventListener('scroll', markRectDirty, { signal: ac.signal, capture: true })
+    const getRect = () => {
+      if (rectDirty) {
+        cachedRect = svg.getBoundingClientRect()
+        rectDirty = false
+      }
+      return cachedRect
+    }
+
+    // Precompute clamp bounds from initial viewBox
+    const minW = initVb[2] * 0.1
+    const maxW = initVb[2] * 10
+    const minH = initVb[3] * 0.1
+    const maxH = initVb[3] * 10
+    const clampVb = vb => {
+      const out = vb.slice()
+      out[2] = clamp(out[2], minW, maxW)
+      out[3] = clamp(out[3], minH, maxH)
+      return out
+    }
+
+    // Throttle DOM updates using requestAnimationFrame
+    let pendingVb = null
+    let rafId = null
+    const applyVb = () => {
+      if (pendingVb) {
+        wrap.__mermaidCurViewBox = pendingVb
+        setSvgViewBox(svg, pendingVb)
+        pendingVb = null
+      }
+      rafId = null
+      wrap.__mermaidRafId = null
+    }
+    const setCurVb = vb => {
+      pendingVb = clampVb(vb)
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyVb)
+        wrap.__mermaidRafId = rafId
+      }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      lastPointerX: 0,
+      lastPointerY: 0
+    }
+
+    const onPointerDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      const curVb = wrap.__mermaidCurViewBox
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (state.pointers.size === 1) {
+        state.startVb = curVb.slice()
+        state.lastPointerX = e.clientX
+        state.lastPointerY = e.clientY
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = curVb.slice()
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = state.pointers.values().next().value
+        const dxClient = p.x - state.lastPointerX
+        const dyClient = p.y - state.lastPointerY
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+        const dx = dxClient * (curVb[2] / rect.width)
+        const dy = dyClient * (curVb[3] / rect.height)
+        setCurVb([curVb[0] - dx, curVb[1] - dy, curVb[2], curVb[3]])
+        return
+      }
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const px = curVb[0] + (cx - rect.left) * (curVb[2] / rect.width)
+        const py = curVb[1] + (cy - rect.top) * (curVb[3] / rect.height)
+        setCurVb(zoomAtPoint(state.startVb, factor, px, py))
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      // Release PointerCapture to avoid event capture anomalies
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
+        svg.releasePointerCapture(e.pointerId)
+      }
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+      } else if (state.pointers.size === 1) {
+        const p = state.pointers.values().next().value
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+      }
+    }
+
+    const onWheel = e => {
+      // Prevent event bubbling from triggering external scroll
+      e.preventDefault()
+      e.stopPropagation()
+      // Normalize deltaY across deltaMode (Chrome uses pixels, Safari uses lines)
+      let delta = e.deltaY
+      if (e.deltaMode === 1) delta *= 16
+      else if (e.deltaMode === 2) delta *= 400
+
+      // Continuous zoom factor: smoother than fixed 1.1/0.9 steps
+      const zoomFactor = Math.pow(1.001, delta)
+
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      const px = curVb[0] + (e.clientX - rect.left) * (curVb[2] / rect.width)
+      const py = curVb[1] + (e.clientY - rect.top) * (curVb[3] / rect.height)
+      setCurVb(zoomAtPoint(curVb, zoomFactor, px, py))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (init) setCurVb(init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown, { signal: ac.signal })
+    svg.addEventListener('pointermove', onPointerMove, { signal: ac.signal })
+    svg.addEventListener('pointerup', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('pointercancel', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('wheel', onWheel, { passive: false, signal: ac.signal })
+    svg.addEventListener('dblclick', onDblClick, { signal: ac.signal })
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      // Clean up event listeners and stale content before re-rendering
+      if (item.__mermaidAbortController) {
+        item.__mermaidAbortController.abort()
+      }
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      const oldError = item.querySelector('.mermaid-error')
+      if (oldError) oldError.remove()
+      let config = {}
+      try {
+        config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      } catch (e) {
+        console.warn('[mermaid] failed to parse dataset.config:', e)
+      }
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+      const handleError = err => {
+        console.error(`[mermaid] render failed for block #${index}:`, err)
+        const errorEl = document.createElement('div')
+        errorEl.className = 'mermaid-error'
+        errorEl.textContent = `Mermaid render error: ${err.message || err}`
+        mermaidSrc.insertAdjacentElement('afterend', errorEl)
+      }
+
+      try {
+        const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+        // mermaid v9 and v10 compatibility
+        if (typeof renderFn === 'string') {
+          renderMermaid(renderFn)
+        } else {
+          renderFn.then(({ svg }) => renderMermaid(svg)).catch(handleError)
+        }
+      } catch (err) {
+        handleError(err)
+      }
+    })
+  }
+
+  const codeToMermaid = $article => {
+    const codeMermaidEle = $article.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    const $article = document.getElementById('article-container')
+    if (!$article) return
+
+    if (false) codeToMermaid($article)
+    const $mermaid = $article.querySelectorAll('.mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script src="/js/color-thief.global.js"></script><script src="/js/custom.js?v=mxuceeug.sy9"></script><script defer src="/js/site-toast.js?v=mxu0teit.eoe"></script><script defer src="/js/right-menu.js?v=mxvthifp.cnm"></script><script defer src="/js/code-wrap.js?v=mxu05lt0.ffb"></script><script defer src="/js/lumina-console.js"></script><script src="/js/toc-style.js"></script><script src="/js/chinese-lunar.js?v=mwa7939x.sh"></script><script src="/js/calendar-data.js?v=mwa9nvef.ao"></script><script defer src="/js/calendar.js?v=mxzp4ntr.9"></script><script defer src="/js/love.js?v=mxyd4mf3.g2e"></script><script defer src="/js/health.js"></script><script defer src="/js/habit.js?v=mwace1d3.6ko"></script><script defer src="/js/study.js?v=mxmt2i0p.9f"></script><script defer src="/js/books.js?v=mwmwgikd.h7j"></script><script defer src="/js/home_essay_bar.js?v=mw8jvf9g.5x9"></script><script defer src="/js/title.js"></script><script defer src="/js/post-encrypt.js"></script><script defer src="/js/archive.js?v=mxymmyde.c9p"></script><div id="local-search"><div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="local-search-title"><nav class="search-nav"><span class="search-dialog-title" id="local-search-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button" type="button" aria-label="关闭搜索"><span class="search-close-icon" aria-hidden="true"></span></button></nav><div class="search-wrap"><div class="search-box"><input class="search-box-input" id="search-input" type="search" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="搜索文章..." aria-label="搜索文章..."/></div><div id="search-suggestions" aria-label="热门搜索"><button class="tag-list" type="button" data-query="Hexo">Hexo</button><button class="tag-list" type="button" data-query="Butterfly">Butterfly</button><button class="tag-list" type="button" data-query="Markdown">Markdown</button><button class="tag-list" type="button" data-query="Mermaid">Mermaid</button><button class="tag-list" type="button" data-query="MathJax">MathJax</button></div><ul id="search-results" hidden="hidden"></ul><div id="search-pagination"></div><div id="search-tips"></div><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.2"></script></div></div><!-- hexo injector body_end start --><script data-pjax>
+  function butterfly_swiper_injector_config(){
+    var parent_div_git = document.getElementById('recent-posts');
+    // 页面上没有轮播图容器时（例如 /health/、404 等）直接跳过，避免报错
+    if (!parent_div_git) return;
+    var item_html = "<div class=\"lumina-pinned-row\"><div class=\"blog-slider lumina-pinned-slider\" id=\"swiper_container\" data-autoplay=\"false\"><div class=\"blog-slider__wrp swiper-wrapper lumina-pinned-track\"><div class=\"blog-slider__item swiper-slide lumina-pinned-slide\"><a class=\"blog-slider__img lumina-pinned-cover\" href=\"posts/1917.html\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261217152106220-1659721345.jpg\" alt=\"\" onerror=\"this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;\" loading='lazy'/></a><div class=\"blog-slider__content lumina-pinned-content\"><h2 class=\"blog-slider__title lumina-pinned-title\"><a href=\"posts/1917.html\">轻语时光</a></h2><span class=\"blog-slider__code lumina-pinned-date\">2026-11-15</span><p class=\"blog-slider__text lumina-pinned-text\">再怎么看我也不知道怎么描述它的啦！</p></div></div><div class=\"blog-slider__item swiper-slide lumina-pinned-slide\"><a class=\"blog-slider__img lumina-pinned-cover\" href=\"posts/286c.html\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261117085814998-1441235242.jpg\" alt=\"\" onerror=\"this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;\" loading='lazy'/></a><div class=\"blog-slider__content lumina-pinned-content\"><h2 class=\"blog-slider__title lumina-pinned-title\"><a href=\"posts/286c.html\">Lumina日志</a></h2><span class=\"blog-slider__code lumina-pinned-date\">2026-11-15</span><p class=\"blog-slider__text lumina-pinned-text\">再怎么看我也不知道怎么描述它的啦！</p></div></div><div class=\"blog-slider__item swiper-slide lumina-pinned-slide\"><a class=\"blog-slider__img lumina-pinned-cover\" href=\"posts/2e8a.html\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261221101412220-418892739.jpg\" alt=\"\" onerror=\"this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;\" loading='lazy'/></a><div class=\"blog-slider__content lumina-pinned-content\"><h2 class=\"blog-slider__title lumina-pinned-title\"><a href=\"posts/2e8a.html\">工作日志记录</a></h2><span class=\"blog-slider__code lumina-pinned-date\">2026-12-21</span><p class=\"blog-slider__text lumina-pinned-text\">再怎么看我也不知道怎么描述它的啦！</p></div></div><div class=\"blog-slider__item swiper-slide lumina-pinned-slide\"><a class=\"blog-slider__img lumina-pinned-cover\" href=\"posts/3bdf.html\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261221074359827-1218577640.jpg\" alt=\"\" onerror=\"this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;\" loading='lazy'/></a><div class=\"blog-slider__content lumina-pinned-content\"><h2 class=\"blog-slider__title lumina-pinned-title\"><a href=\"posts/3bdf.html\">送给自己的礼物</a></h2><span class=\"blog-slider__code lumina-pinned-date\">2026-12-13</span><p class=\"blog-slider__text lumina-pinned-text\">再怎么看我也不知道怎么描述它的啦！</p></div></div><div class=\"blog-slider__item swiper-slide lumina-pinned-slide\"><a class=\"blog-slider__img lumina-pinned-cover\" href=\"posts/1b20.html\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261108064539734-655427005.png\" alt=\"\" onerror=\"this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;\" loading='lazy'/></a><div class=\"blog-slider__content lumina-pinned-content\"><h2 class=\"blog-slider__title lumina-pinned-title\"><a href=\"posts/1b20.html\">常用外挂标签</a></h2><span class=\"blog-slider__code lumina-pinned-date\">2026-11-29</span><p class=\"blog-slider__text lumina-pinned-text\">自己写的两个 Hexo 标签：图片宫格和微信对话</p></div></div><div class=\"blog-slider__item swiper-slide lumina-pinned-slide\"><a class=\"blog-slider__img lumina-pinned-cover\" href=\"posts/dcdb.html\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261109215137442-11073432.jpg\" alt=\"\" onerror=\"this.src=https://unpkg.zhimg.com/akilar-candyassets/image/loading.gif; this.onerror = null;\" loading='lazy'/></a><div class=\"blog-slider__content lumina-pinned-content\"><h2 class=\"blog-slider__title lumina-pinned-title\"><a href=\"posts/dcdb.html\">使用100%缩放比例重新启动Visual Studio 界面模糊的解决方案</a></h2><span class=\"blog-slider__code lumina-pinned-date\">2026-11-09</span><p class=\"blog-slider__text lumina-pinned-text\">再怎么看我也不知道怎么描述它的啦！</p></div></div></div><div class=\"lumina-pointer-glow lumina-pinned-glow\" aria-hidden=\"true\"></div><div class=\"lumina-pinned-footer\"><span class=\"lumina-pinned-badge\"><svg class=\"lumina-pinned-badge-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2.7 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.27l-5.7 3 1.09-6.36L2.77 9.4l6.38-.92Z\"></path></svg><span>全站推荐</span></span><div class=\"blog-slider__pagination swiper-pagination lumina-pinned-pagination\"></div></div><div class=\"lumina-pinned-arrows\"><button class=\"lumina-pinned-arrow lumina-pinned-arrow-prev\" type=\"button\" aria-label=\"上一张\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"></path></svg></button><button class=\"lumina-pinned-arrow lumina-pinned-arrow-next\" type=\"button\" aria-label=\"下一张\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg></button></div></div></div>";
+    console.log('已挂载butterfly_swiper')
+    parent_div_git.insertAdjacentHTML("afterbegin",item_html)
+    }
+  var elist = 'posts/,archives/,categories/,tags/,lumina/,health/,404'.split(',');
+  var cpage = location.pathname;
+  var epage = 'all';
+  var flag = 0;
+
+  for (var i=0;i<elist.length;i++){
+    if (cpage.includes(elist[i])){
+      flag++;
+    }
+  }
+
+  if ((epage ==='all')&&(flag == 0)){
+    butterfly_swiper_injector_config();
+  }
+  else if (epage === cpage){
+    butterfly_swiper_injector_config();
+  }
+  </script><script defer src="/js/swiper.min.js?v=mw7w6vck.e8l"></script><script defer data-pjax src="/js/swiper_init.js?v=mxts8h9x.mp"></script><!-- hexo injector body_end end --></body></html>
