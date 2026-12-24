@@ -79,25 +79,6 @@
       </tags>
   </entry>
   <entry>
-    <title>2026-11-15博客更新日志</title>
-    <url>/posts/6e8a.html</url>
-    <content><![CDATA[<p>刚好今天没什么事情 ，昨天是重新做了个新的页面 ，但是总觉得不太好 ，甚至还有一点鸡肋的 ，就决定给移除掉了 ，更应该是关注博客自身的</p>
-<p>今天几个优化目标：</p>
-<ul>
-<li><input checked="" disabled="" type="checkbox"> 任务框样式的美化</li>
-<li><input disabled="" type="checkbox"> 轻舟插件新增视图 | 以及轻语视图处理图片粘贴和位置的一个调整</li>
-<li><input checked="" disabled="" type="checkbox"> 优化思源 -&gt; hexo 格式的一个优化</li>
-</ul>
-<p>今天主要是针对插件处理的 ，准备先做下看看效果如何</p>
-]]></content>
-      <categories>
-        <category>博客日志</category>
-      </categories>
-      <tags>
-        <tag>日志</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>2026-11-11博客更新日志</title>
     <url>/posts/5e7b.html</url>
     <content><![CDATA[<p>博客的大致方向基本是差不多了现在就还剩一些小问题需要给优化下 ，今天是准备将对象的一些细节方面的给优化下</p>
@@ -131,6 +112,25 @@
       </tags>
   </entry>
   <entry>
+    <title>2026-11-15博客更新日志</title>
+    <url>/posts/6e8a.html</url>
+    <content><![CDATA[<p>刚好今天没什么事情 ，昨天是重新做了个新的页面 ，但是总觉得不太好 ，甚至还有一点鸡肋的 ，就决定给移除掉了 ，更应该是关注博客自身的</p>
+<p>今天几个优化目标：</p>
+<ul>
+<li><input checked="" disabled="" type="checkbox"> 任务框样式的美化</li>
+<li><input disabled="" type="checkbox"> 轻舟插件新增视图 | 以及轻语视图处理图片粘贴和位置的一个调整</li>
+<li><input checked="" disabled="" type="checkbox"> 优化思源 -&gt; hexo 格式的一个优化</li>
+</ul>
+<p>今天主要是针对插件处理的 ，准备先做下看看效果如何</p>
+]]></content>
+      <categories>
+        <category>博客日志</category>
+      </categories>
+      <tags>
+        <tag>日志</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>2026-11-12博客更新日志</title>
     <url>/posts/1a3f.html</url>
     <content><![CDATA[<p>今天突发奇想 ，想要去进行美化下文章中其他的样式</p>
@@ -160,6 +160,22 @@
       </categories>
       <tags>
         <tag>随记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>VS2026常用设置</title>
+    <url>/posts/d3c3.html</url>
+    <content><![CDATA[<h3 id="取消字段波浪线"><a href="#取消字段波浪线" class="headerlink" title="取消字段波浪线"></a>取消字段波浪线</h3><p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261223092502428-732643069.png" alt="image"></p>
+<hr>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261223092502916-1888742543.png" alt="image"></p>
+<h3 id="VS2026配色推荐"><a href="#VS2026配色推荐" class="headerlink" title="VS2026配色推荐"></a>VS2026配色推荐</h3><p>主题我使用的是<span data-type="text" class="sy-bg-4">晴天</span></p>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261223092503456-1177467429.png" alt="image"></p>
+]]></content>
+      <categories>
+        <category>经验分享</category>
+      </categories>
+      <tags>
+        <tag>问题记录</tag>
       </tags>
   </entry>
   <entry>
@@ -216,21 +232,6 @@
 
 <div class="note green icon-padding modern"><i class="note-icon fab fa-internet-explorer"></i><p>前端最讨厌的浏览器</p>
 </div>
-]]></content>
-      <categories>
-        <category>闲聊杂谈</category>
-      </categories>
-      <tags>
-        <tag>轻语</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>近况叙事01</title>
-    <url>/posts/7d8a.html</url>
-    <content><![CDATA[<blockquote>
-<p>先开个题 ，等周末有时间了再去写</p>
-</blockquote>
-<p>突然发现引述块好像也是需要改下样式的</p>
 ]]></content>
       <categories>
         <category>闲聊杂谈</category>
@@ -404,19 +405,18 @@
       </tags>
   </entry>
   <entry>
-    <title>VS2026常用设置</title>
-    <url>/posts/d3c3.html</url>
-    <content><![CDATA[<h3 id="取消字段波浪线"><a href="#取消字段波浪线" class="headerlink" title="取消字段波浪线"></a>取消字段波浪线</h3><p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261223092502428-732643069.png" alt="image"></p>
-<hr>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261223092502916-1888742543.png" alt="image"></p>
-<h3 id="VS2026配色推荐"><a href="#VS2026配色推荐" class="headerlink" title="VS2026配色推荐"></a>VS2026配色推荐</h3><p>主题我使用的是<span data-type="text" class="sy-bg-4">晴天</span></p>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261223092503456-1177467429.png" alt="image"></p>
+    <title>近况叙事01</title>
+    <url>/posts/7d8a.html</url>
+    <content><![CDATA[<blockquote>
+<p>先开个题 ，等周末有时间了再去写</p>
+</blockquote>
+<p>突然发现引述块好像也是需要改下样式的</p>
 ]]></content>
       <categories>
-        <category>经验分享</category>
+        <category>闲聊杂谈</category>
       </categories>
       <tags>
-        <tag>问题记录</tag>
+        <tag>轻语</tag>
       </tags>
   </entry>
   <entry>
@@ -482,6 +482,23 @@
       </categories>
       <tags>
         <tag>插件</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>敬我 , 敬人生 , 敬短暂而炽热的夏天</title>
+    <url>/posts/c433.html</url>
+    <content><![CDATA[<p>世界越来越美了</p>
+<p>我独自一人 ，却很自在</p>
+<p>我别无所求 ，只想被阳光晒透</p>
+<p>我渴望程序 ，准备好死去 ，准备好重生</p>
+<p>赫尔曼·黑塞《克林索尔的最后夏天》</p>
+<p>‍</p>
+]]></content>
+      <categories>
+        <category>月影墨书</category>
+      </categories>
+      <tags>
+        <tag>摘抄</tag>
       </tags>
   </entry>
   <entry>
@@ -600,58 +617,6 @@
       </tags>
   </entry>
   <entry>
-    <title>敬我 , 敬人生 , 敬短暂而炽热的夏天</title>
-    <url>/posts/c433.html</url>
-    <content><![CDATA[<p>世界越来越美了</p>
-<p>我独自一人 ，却很自在</p>
-<p>我别无所求 ，只想被阳光晒透</p>
-<p>我渴望程序 ，准备好死去 ，准备好重生</p>
-<p>赫尔曼·黑塞《克林索尔的最后夏天》</p>
-<p>‍</p>
-]]></content>
-      <categories>
-        <category>月影墨书</category>
-      </categories>
-      <tags>
-        <tag>摘抄</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>工作日志记录</title>
-    <url>/posts/2e8a.html</url>
-    <content><![CDATA[<div class="hbe hbe-container" id="hexo-blog-encrypt"
-     data-hbe-format="4"
-     data-wpm="抱歉, 这个密码看着不太对, 请再试试."
-     data-whm="抱歉, 这个密码看着不太对, 请再试试."
-     data-salt="f2147b2a5676a2827ec5e4d0e31740af9eff3fea61b155b81187ab684904521f"
-     data-nonce="68fff48bbd3e36115afbe5ba"
-     data-kdf-iterations="600000"
-     data-auto-save="true">
-  <script id="hbeData" type="hbeData">
-    db6110f626d9ca62aa2de8d38673cbee402dfd00b8e792f3f9767763fd2feb472e57a5be9c01f231a2ecf6f21025349b20e111cba3e141d4ecf968898fef60242362d85200bdc0283ba60fc6fe20c20056e27a7c2b8c1035fcb6558f1c18fc4af92195f310e606dee5b1698fa5445b9742ed3018c23ef57c4d5474f9647f345c3ec20a2ffce6f37ae42184bc88afe24c9d4f5d7a6eb34f475ed17caec0655faea356e3ac891073eb3b0635ea87515932d063bd9e5cbfa43ffed1c87e6911be68f117b8378dc9e4ed2572a4e0cc52d6a362f60348acc19afffc401ac95f01ccc4b6245828783152b11e8fa8a2254ca2d99f398c272a0d5207dd77481425f700f88d22f55414465c5d7d7a0a3a381aab4c1c42a85e2441f21fd0dd023f252134ce7ed581bf7a8370c4a7b2e7070f575d378b2c78cd450636100f2f3e6a45b1074cd35cbdcea9f339ee358af9f0d705be338e337d628dee4995605aa4826e875c97627ecbeca36fe9399a7cb8232207c60dbea8fda5198c10bb63d42fbe910a64037d772e6d6d3c662cbad70d102b99d7adb52ff37b851588235ac13cc8d65be7211d02ebbca03ee7313a612c7098df4f0715ee49a1262a843a07b398712d2a9f04ae46ce961ad9763ada6e6dfccd9c2a7aa4d60f979c4d7b69bfe6b0d159398279a2c8e79372b44082acea7deb61c3f52f9831b1f0588071c88efb5a82ba6962e73e8d9477c4c0f09203f15801d29b4943de6fd3933dda01fd9f4cdd7241219adcc6c86be11f2da6e2cb8ae51b4ff22df40b8ec81d99fb98062f33bc6ac12eab3473a2db0ca4b8c3251ee574ac45f2391adb85895b7a44a04ab57b73887b8176020fa5614560515fcf3f8ca58d6d1dcae8a9b91431ee77cb0888c764c8f96964a1ce02e7f624e71a0dc4031c7c913c76d59be3ab24215fb495e648b5ae33e7694f79ab4773cf3d2c9d4ba56339d45796a965d5540eff3d6110901831fc5f36a92cb22eb00d6874c6f057553e79cbf9b46e7c0e9742d3e8262e4ff1141fe6f5f94e0cea3adbf3f8ff4a7e06df65f7395e5c8b8a3af8bbe20c47f18e088547d863529d4c5b2eaaebdb37211ce9e2ccfb6a31a14c1e490a98823c45160463f4f81485518e6b37996e571d703f0dfcfd6e07f8319a5a321a3f56325c850e16c71ad094dec1c0d934a8ececea2d7a8087648f23bd9d2c8e90425f9f91bea870f6c5eb7f1c3b309d1858d3a331508f8c8c0a951b87fcc067c729e4f78d08b63ef30a651b42b93f673656784d1b083b041615931adaf5132184c5115d16619f91345d620ecf0664fb0030727503e7c6a0584ad5535727416ce550c34b5238523ecb0cabfab08fb5fd9203095ef6399e215230c679c5fc3a1f2f96da8a1f65485569ca33989fe23fa93d098ceb5ee1c872d21f7ddd601a681a59dfa301a40498b2bb7348ba2a204557b217044f0f09d801bc7dad182b70414fbc6ae82746cfd0c103c754d20f7f1aa0c3a562f50c2d07773aedd071d0278b398e9bd7067718e4ca54a1c1f1dbe7d574ec4867e6d4e20f705a27b7e15b155ae581bf105b138b5694ab4a3113c7fcd3a1b56ffe734785f81f0294df2b6e3e4537e929c593a820feba28d8e187ac2fd450d275cd10c2bc7dc14cad232a9cfcf4361a5bddd6ae2447917e6d30bd303a396402dbc1748f97ab2f80b15a5dda2bbe6e74979be7b91bbea178375b3cb6044d2b1effbde5244b0fb264972fbcf749dcab30fafe20c2784891bead7557ccd230dfd6e95ce744c1ade029019b1e45402813a39d052523e2b3a6d2a96ec99ffd9e8f13e1a0b6eb82caf97ae80a8dc87463e56127e7c73d7409f0ad262b4c66b8f4c2eafb79d5abd8e6294d19f9efc209a837f0050be40624eb2a89170816f1bafd4bf8a2b0a6445140735f40e8e682af1889146dc88d6be634c7e3559008cd487d7f547bf41b8007852873bda8b03e40be713b50d72fe9e56ec0109dfcae057bdba091735b37939e0fe8882538baec23cb689fbbc4c49eed27040cd9bc83eff049181aed57c7abfc0bc67bddd9aa2783b1ed0e7d4e8393c931bd362a468dbc3b35630fc58387f675082aefafc73e63e154da454880f84449eca862ecbec3fcc52e10e7dd8e8871e05e194e911e798e4be0b525f241bb8f602b95a7821bb58a3a453cb3d77e4d005e93a17ad43abf01ed4d0a4b6f0461c2c66a074f537756f579c53cc6a349c141135d562af18268d4b1d454a39ad384e5f59796094cab6e238f70838a17c829efa4e6587aaf68aaab8da252d94ed5a04fda8476c3f25b302f0f9b6d0df7701d05c93ddca775407092c9e4632bdc9ed1da74b0981e816725a81064d83b6928654dd345aa54ef66a4eff8f466468271e289e620c512151096073171f63bb70b49b40804cce27c64319ac565d7428ee9a37bce89c30d53099215552778583b37585640b98a424d677240da34bac07be12a1bc471f5a0f5eaed4db78117b527f5733d20c4c995aa7cac3d98f6f498ff782451dbf5aa07da68f92c0907543db34d755c5d564238409662a1e06b3d829a193c98fa3e725e11ab5f179d7291728b6b472b39ace8bb136b56b3305c2e05f5b734cfab8796a4b36b06287c32baad2a5064c211008323be64c3241c08db3ca92b0a25cbb2e6a00c9ad58dc602937c91a1425c4511dc54f969e21a9f5f457ea7f0e7e70649a2453c474e65c545cb2bbe5445f0b2fd866132f00580069f588972f6ae05c60df963cb24d23870ad4892b0ae8a42ba787488c4f4a9e18645b817c2f1aba4051d190a40e41f802839e2fde7c0c0e1966c806a8af1e4e1267a66d19e39233cabb702b89dbd86bc888f2f180a2fe51fa9fd9c5a67e9cbbe27044bbfd2dae4383f55dad6a8310b199468bfc872954b1ba66875934542c49e411af9dd2e1a7fe523a0f5ecfeaedbe1704e46a53b83a047e32185e717d47c00ba29316f0a004fe0f05cb802c5ead7bcd0e0806dc35591b7c86f23cdb76a10361d71b715a582909db099686c8088ac978d2068ec75e201465e9d29c8b7db4ca44e54b225c1619bd50a3e7fc1375c3efd5a951ec7e64d2640751d61e83c6e9e0a076d59bbd5150b88b24baaa40a7786a856e6ff7c206e5761a78427b13ea6f6610eb12398ab64d1ab3dd16b43f43c9535658629ae436bc250b392384fcbe2c2869d633e1dfa394bc0863d2630161a9bd84740b40915579505cd27c89d8bed23fa4b6c64af9a0c4af6108bca244d485ac94e5399b7656c2c254210759e46b2d8d37488b52afc09cc9b58cd772110499150dcf8a8c212df4eeae2480382b4a22345c97f8dde49053d0f64ee1f68de7b9bb89b1a6e1c0f55db59ee94bc714ebef52605addb480523daf9171db0b4826632a8411c0ad7b06cedce5f661d42db192c68dee941dc0cc33414e2f4de657381fda88e36f91022e8d40773de03ef1de17480471e5bdab94b76685d9407543547a5f19a8ae797ef38e8a69b6e2d70249d5f705b26f7ffa371c7d6a7c6da577638208f4577ac6f587de0d7d93e655d746d3ba415bcabbbcce5eeb877ed4f17e2ea256707e1877b315cffc949a50f52ca56b4ac8c3d1494dcdef945ba31553946651b22c90e19a6c1145688792db499d604575bd157d689485f6566b4e3116466bc27ffd179734ca7b0a22a30c8c6742ed710b436f2840d491adf6db089af36f7f9c1e905ed8167a9a64ef066fde1ba32e7d50336082f981bfe7875dd1711242c1caf6a9135897c078d9834648d2cf64df34006efe1ca44e8a456cb46cf4662e15075bad27a25bca228576c52893567b80f1db0a168afc0727121408d672425cc0360866867ce79ceebf0badbe46c2e7a92dda093f91494fc1f54b97f4e8d2c2348d5835fa8da0da64c35eacccd607b3e2b8003601021e72778e8d042cd0ac15b16cf7356c0ee948dc86bec34568d0e2a130190deccff33884ebd0bb1d341c6af9a8d282e3c84e26cd7125b344becf54366ab8e3f844874e6db37ce8d45ebbda54c25c0d6fe4ad1dcdf866909c7ae44de155dbea4eeccd25cd4535808dbd4936972aa69554a61d93c2a32b0082a8df7d2c8eff9f70330ccdfbe8bd8f57ac8ed0abc435c9276e350bcb83a681a97f5916313d954ad4df28cdbe1c12c5db1b83778411eac3a4a6b407a198761602d05fd9871d68aaabd9b3a58ba6e12412775784aad8e975949801852a9287f499ddef1a1a8159dc2a9c1f4384a278fd1b7c32fca755dd7c859b5f2d5af0ef6978b2f364599619a9f64fe85480d4eb839ff77134b30788a16104b0bc89f67340fc85ca9560bc3c39d8b6d80603c1a68341b3f3347c9cc72cca59e58a95d09997d19cddb2ef1f5a0bd593886981edd36b5495e881e720722fb7ea9334ec850acae5db2430e3a4f53c4a782c6481f761204f35be6bcee4426d5ee507b18e26e2fb84ddc550e0e3b43ef252bb5f9f5fa5a7331c53caf419cdc183f67fc300b3fe2c2a3314a6c831334455faa0eec668c285f03501b434611c6def2ff9314a91abd5a902b6a46f79b089859caa3e18651c0265aca4249a55097ba7283e430a0e8a4a2d3cfefbc1e3bb0429719718ae647ff6aa4ed7f66ef93eed282387ae3537343f34f8df2337fa9c5b44f84bf2b72481085f1de61cf395fd3c4d95fc033109d1414b8100db20d9cb3347ec7040f311bf52927902046ada7fe7190935b52da86c992d7b5b125edef8eec16c63c5c85f1e6e8d2ebe68356f4183892cf12dfcef62a02bf4205bb8d9654b35216214d24ce0702d51913812053727aea9270e50de4b5b07133eac1997224a187275413c37cd37c9f6d22bde64506a87998ed75889fbcebb9dc6d6abfcc46f7feb53d399e490ab44a527d7c737b9c86d6682346cab79a80c49dcaa63d9774ee60bae2fef4eba9b529bca7e52ef80528bebc83d749e9abf6e4717b86dbb33a7a62c55d73a9a6dfe05a5d3655d45af40c74123427a5725764217556468b927c8dc955898f05fb925961e9cb0bce0d133c269de203b1c626a5c5fd12c7c7565477c672a6c0fe4f8d546e62e6f6c3031c7c0455f1be3c9669a4145034a4e1f2c6e9dd61782788172a0d572e9a832ff875c5e47987ca23f3173d51bb163d143daea93436a99e657000e2d8ee5c0ea522fc72e602cb088f7280cc2dcf7a120068ffebdc2b3c4c7a3f739b8b4d567765ea6689b97eceda384f7343f8224509b07c9c96d991c1ab150d1892f1e2d37b5a55cceffbb6ccae5604eac5053f6b400422396856a83f02af3f5bbc0b6a5927526117347c29e484b6994a3e78c7790e6dd16b79d41c7cd894b76e11bdfc635fba62df8276233e6be9e55f95c14d5196f010762feb2d92c337ec450e2014ee22ab6f41acd5f95c8de69fff21283bf27644a3043ff3fd007da7a3e56efa73f594ee1405c9489a8b861bf5242febad7907e0c221d379c85d16869c85ce1c1ec1e9cced6c252d242390a9b1a3f5aa2e1e8c8f5ac77bb4b60ae8cc9895377c91fd84c0f9a472f286b58b0b66d4231ba3dcd8d5687655c263e1a377a9f10a17aae2139b1fc5fd65d0e84dd43ca3037ae7db79e77589e015abffc2f30d72527902777b3f945791c0bbe0f0c550fa7cc6f438626f40f62993f7b8445259f4d92c6f43b57d9bd15ead853d3bf06f5ac257feccf3ae8f443a2fa32420da96cb00e1c9ceb51c98000bddce0bce2d0a444ef99db53b00aa2d59b4b2759d9c4be054fc172e92cc24fa5eae9bef9dd20f95bc6f3ee4836b879c32441a604118b14aa1d841bd5cb9c1ca58084282cc08bb43a9c170208c2f43930ba23a6f3fb0a9354593679ea2303480d6427adef28812a4b8bee9ea5e90efbb1a4ee3224dbec403cad8df678c9bfda2e096fc216afbf1676fb48d169f985a823ac2ee6c0bd97b2ef5c4411415f979501bdbaba8a111beefd75f5d80bf2263650adf972c638fdc667ac0cc6a94253c1bb2c23bfdca2daa046978c93d2faa6ed42fcd799cd172c44769ffb855747ea11dac3049815f854573faec23278aab30358c29544e2eee47d2bfb7ed22066719a803e7e8fb7c5caac68d326a1b02aa41585c829e48d2d1ac04d6b69771545ec65ece0744d49345d9e1894b008905c86fdb3907927624fe2a873a09939fcce04621924b19049adab2b50bd8fc59807d1f32bca7ff49e56a8a9e703e186aa4338a05ee7da2bc3385ac90b8a5051e67c1793bb91530c544f518c581131bd42bdbb35e2ac834c5e751d82c93528c10cc20223bfd0a2bbeb5068de3ba9e7edf6af218ccbee47d06bb73cb8d8d6a40bb82d91665057171e8676ccf05458514be253b5f23cdadc70659a471c199a2125e56a7d6c0b973fd7aa351f1487d5a337eda5e3b8637bfd8cd3a7de595068c01efbd284e6834c4822242bb6d94831f497650a673616e07caaa78e3f9adede4fe27d8e38f3d422b5abfd0b2a18d36a84711689f7879c596c6d34516dcd412ff316e3934bd62f21a538f25a6a7ba56c97a384f668e33491fbf6886045185d30fe975465bc8bfc84f4b66dbd63da0257d03c69d8bb01ef203ade6fec9a30684abfdcd1ba30c100aaa411e2987455801bdc8bfbd0cb0c68eb556cf7db99c0eb2c7cbdeeb7ceadc785e7f1124040d42e9d35d73a8ac1b94f631cb1ca9a68b624fd33b17a38dd40237fe93c0bfc9fbd3d28b710381fc7db83d6b3521106269404d2aa1e58c06a9150782a831be1ba6512755eac9047bdce16f3e2a3562848cab3393da34393c1b36189f8ac72b12109393aa770d5ae0ec92d3324d0e838b171a7cf543d394a553c69155b2ca7afcf00a7149d03a46d1c2ecea241b84bc8fee602141c15d9152f81a3a3b9f5a692b5f6d2d9d1463b8a3313737c8fb31eba8ba1e248d36526fb4247c55a2ed9620016172dda546fabf67db3fbdf1769e8f66c819dbff2106b89f5fc9d5a2828384c2f178f54820c38e010de3a7388cbe04609ce52f07cbc8950df198b6e1e25923080b9cae66c39a6df4a9b6dac793ab5ce8599c5ff6f48e933fbaed50d192c1855acb5a9e6a8356428d9ed9f38ae80e2ae1f191b9ca0759f3ba8ad850e789b054b3180c25cd19d8ab3dbd6fab80f3a3dd514a20af4c7400d5b583311dbfd8555235f9c993d4cc7b8a3a8554394dc1121028128c17eeecdbe8fd22f3951bd547fcc500dc0145e80bd1418e11911845aa6f10de61f8cc3aa4f417e99e6bc71c77ee1971e5b065a3d72af5c258ec17e63bb712e0ba17ae9b831ed3
-  </script>
-  <div class="hbe hbe-content">
-    <form id="hbeForm" class="hbe hbe-form">
-      <div class="hbe hbe-input hbe-input-default">
-      <input class="hbe hbe-input-field hbe-input-field-default" type="password" id="hbePass">
-      <label class="hbe hbe-input-label hbe-input-label-default" for="hbePass">
-        <span class="hbe hbe-input-label-content hbe-input-label-content-default">请输入密码</span>
-      </label>
-    </div>
-      <button class="hbe hbe-button" type="submit">解密</button>
-      <div class="hbe hbe-error" role="alert" aria-live="polite"></div>
-    </form>
-  </div>
-</div>
-<script data-pjax src="/lib/hbe.a3b9f59caa.js"></script><link href="/css/hbe.style.css" rel="stylesheet" type="text/css">]]></content>
-      <categories>
-        <category>经验分享</category>
-      </categories>
-      <tags>
-        <tag>日志</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>博客重构随记</title>
     <url>/posts/56b9.html</url>
     <content><![CDATA[<p>博客之初当时是因为兴趣 ，看到别人的博客非常的好看 ，于是自己也加入到了魔改博客的队伍中去 ，一点点的跟着教程慢慢去搭建的 ，到后面自己接触AI之后开始让AI慢慢的去进行修改自己的博客 ，同时也构造出了好多有意思的页面</p>
@@ -691,25 +656,38 @@
       </tags>
   </entry>
   <entry>
-    <title>更换文章字体记录</title>
-    <url>/posts/210a.html</url>
-    <content><![CDATA[<p>今天在逛魔改文章的时候 ，偶然发现 <a href="https://blog.june-pj.cn/">june佬的博客</a> 中有提到可以更换博客字体 ，文章：<a href="https://blog.june-pj.cn/posts/8a0c5a62/">Butterfly美化总结</a> ，然后来了兴趣更换下自己的博客字体看看样式 ，下面这些都是测试得来的 ，准备更换成动态的 ，不同的字体显示的效果不同 ，同时将字体进行一个压缩即可</p>
-<p>通过测试最后决定当切换字体后 ，字体大小改为：16.5px , 描边为：0.15</p>
-<p>也就是：</p>
-<figure class="highlight js"><table><tr><td class="code"><pre><code class="hljs js"><span class="hljs-attr">size</span>: <span class="hljs-string">&#x27;16.5px&#x27;</span>,<br><span class="hljs-attr">stroke</span>: <span class="hljs-string">&#x27;0.15px&#x27;</span>,<br></code></pre></td></tr></table></figure>
-
-<hr>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104408633-373689217.png" alt="image"></p>
-<hr>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104409397-1846506855.png" alt="image"></p>
-<hr>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104410018-1196326389.png" alt="image"></p>
-]]></content>
+    <title>工作日志记录</title>
+    <url>/posts/2e8a.html</url>
+    <content><![CDATA[<div class="hbe hbe-container" id="hexo-blog-encrypt"
+     data-hbe-format="4"
+     data-wpm="抱歉, 这个密码看着不太对, 请再试试."
+     data-whm="抱歉, 这个密码看着不太对, 请再试试."
+     data-salt="f2147b2a5676a2827ec5e4d0e31740af9eff3fea61b155b81187ab684904521f"
+     data-nonce="db67ae869b96ef31ee522862"
+     data-kdf-iterations="600000"
+     data-auto-save="true">
+  <script id="hbeData" type="hbeData">
+    321f5254cb6ede64c33df7633051946fcdbd592823d0c198a288a7570aa200230c129cc3d9df89cc91688dca411f3be5eef3901cb28fedf7ef5dfe0b14be2e45e9a999e31d44c7ce5204432eb2f92314bb1c645fef79309faa59e63063dbad3eac7817c2e82bfec287be576c82aba10a0003c34ceab601e88e23125fd7027e76bb965b8e7d674100683f6e2bb99a9842ec74dc54e35986f6d28efe3dcaddccf8e05605db15b41796f7ad1e0ce478f325236250000192ad67a00ea1234cad46c9c7ff214787d5a9c7368724d4d673c00a4874e5d4215b3f9dcb93421f6fc46c7e6743d0091a75f1b6f3d2c2778accd5dfdacd122750b2aa8e46d8821ae05c23bffeb21bd72074b66678e0aae4a014e56ea1e8d7b50510e76b3851fe23c23fa5201799ea2296492aff863e882b95e7e3ce35dc1a67b296bec6456f22a1af947a18d7710d28ffefbb7ef95f30c4c164098ab792b836f102621e47a4c0618fd0dafc1450b1dab0a41b786ddc03ee4866195bcd133ff5c77762ece87770a2cff7f6080f313b19297ef2a240af815f995b8ca476b2a69384b7a8dca6e88e53f95bfa620f40816807df6ef411244e0acc01172d534401ea80f16aed6dd26023944c7e141c8afd87567e84c970fde326ce2b9faf0718bb1a00f04e923d6223549ced7c31e6276d799808d9d3885c9d0a5bb159e56076cb0698390de38e180447fc967ce85383bc54103016c77d38b09f652f09bca80a2291c1349544a6ab57fa7014afb0e099e7a20c66152da577c9cf48e07512b15a95ac0f31090b4013c55146205f0907c7602d76cfc81d316d55c331d2fa6a3ae9aa91bdded2a6e0276648f26ebf844198f3adfec867655da2ac35b03023743700cc910e3e821ef1551e28154754f4caea779d95775032d190fdc77dcdfc1a496fc4e233cc3f99f22d03a194cad8d9e2d52aeb67741a148a7d3dd3d82e57489b970b5ec0bcd1f5e732e8e75fb89905603792fd31f0283c38f180427c823b3c735b395f81d35d6bd573957257d484e246bf7af120c6cfa055c4995404e70e8d11a9d4e2ddeca34e8f837aecaccc69a58d9b2b7d0f6f6d2cebd8bc1219a4e3cfb4e06d409c4b15a65e6e32a6d9d68599e8aca6e9a874e8e6d8a8e1315daef39a5fd77925583a7559bb72bfca416fa83b02235bdd3e1f55420ce0cc99cc449321bd9e1c3d650250f0782dc96a3a3a54931a337c6d2af973fb295096bc655c944c4253ee22c7acc1d38d088763a71ee973697c20d396b1557b8830e3dbae196c515a9c65f1334f869e511b87b3e19dc497c2f340c81fe3a50e21ee898e13e34663b042f3313ba60a6accb198d132cf47295331579486ebf4c0f59072332e2a1a5f364cf7d15fe1d540dff45b60c5afe2d64d9bada944de07b870a57808c000b7f2e336819661791d8ddc8f88fa960afee4f6993cfb48833d9462e919b808626be36b169551c7fad13016505f4d78bc6f105ed945c25b20c9ef65f6f2157d99ebe378efbd6cead65b1d88bab587f27a5b21f4f78824e22c9b9c2e5b2d669a933e5f25f5d629c8140e2222709b9d1307bcc0252b6036bf4cd3f2fe099fd7f77ec31bc38ed2f448671d5b3d271c90d81b898c04bf01b46ff7aa718865b7f970ad97458fe5b808c9005a77f0e4b6c5336c6a5dc4e728ba43bfa4bd046beeb3f51f20570ce66a24c2171dff5b7c4ca997697dddd398409b6fa97d7014801480e06a4341007a215a16e83c53db5892e914328ac86770b56de4e81fde05910ac2470e623a4b67fd1357faf3f15671e1dcb72523d8c41552ba23507be75f9f808c0c69c2b6fe64e4d1f4c30c2c584fb6a1101cc7465c3c20d17bc05cd22e0e85331e4db3352b57f620c77fd218ca7d7f7712ff6bdddac1c7368a372b724a8c51d7f079645d948842364d22eed8c905c839f081640d77e6ad006901e0e0d85600a2bd59ed2659035686fbc08e4ad0342167f382948aba9d3469e4f7f2661234bdc05328fc329d2028423589e6f229884d86c9a7a15b345ffb2db331ee7cb92fdc67d8bc9d488697cc9a5fe8c531359731941dadbfe84ec8d8293b34c156f994a174415ad51992fcaea216f4a11b37b001211cd9db363a12cdd0036da27271ce1e14881a0211533df440e082203c6087d7f545d4068166348aa314b1b897ce7c26973ac05dd7a1e786056366c130f8d8248d0a3607e5e9b862deb14bab6b039370f676a1d62dde292235bb9d682ef6c2bd2b58c57672815cbc21971caaa9cf5cc31939f700bd195cf3c74370e46ed8649cf5ef49f69cef0f1decec6beae6cc77d491aef4591ad3728390239a2bf2111a610742c13aad2d4c38a66d549a936f664367776f02a1408d6a7317db6de9916b70f96f3adbf9b209fd87a2d082a869577fd35767c2d1c040dd1d5d7049cb760a67929cf3f763f6bb8baeea4d9acf94ea35ae4354c87ab3edfb8824498f2738094d1a055a30062de315062b07403385f7a7f44a774aebbf6afed1bf374285ccd06224b50eec9dfea21f109c02bca3f9e1cf29ca7c1e21c72760016857938983a645c25d51a99ccc71ee9d302fb8d6c18e8eed272fbaf5c9ac2a7fe2239b8baf2b3450b3aeb044c438c5f61524275ac0ca561f8baf19dc4850c62d38efd815b552e235f99a5370d69be09d90e53eceae9b275f9ca5ccc28870cf1f06e86579a6f7070cbf7394aaf32f16b58e7a36a913559bc0bc580e8493808722379b04bb3e0df40401f84bc1c1a3a291c640d57ec4dd2e3b6a8883ad9df83dd53ae667bc9f6c274b14f63667e8d7aa3a1abe049145d2372e060dc302e7ceade4988332ca4f59ff3cf28cd52db17d4b67c8c9c7f45c40f0c6883d83fad2830fa3324b46bf60c2871df00b1b02bf9e876444cce7ad5da673043db7bc6ad66a74cc0aa69d6dc342b98352b944e550e3691306619c5eec5dc6c74a916c50a7b2f74ae7e9a52fca0178d2fc03a71ebd0830f39c9dfc309d3636e54e68c5827de62228db2b666061c07506601c0f6e0e86e76d096ec678ce0af507668edab9849afcb649eb94dc9d7e351f749a7f1447281c26f0c9823b572afd0130a2bd671e8e59b6ed51364978e52836d9230c3d2b4abeba6b78c5e9bc3da720379bd2c9b4816edb4be240abb122dd5204f6ec10c2dd0bb571bb5125c0a6aa0749d9f09c52d463d26bb4138373c879afd6f1caadd3b2bf5d5355b159e5a9d7b127e228a0209b6506bf446eab56edce8c29fde5d81dc74d3f589c1bc290bbbdfab2ffdca6e5c4bc27799ea0510e51cfa30b97850e78eb31604454e4066955e0454802f7b306439d587ef2caa7e2aaa4aab4cdcfa70cd250f041891779b8605d5e2f95031244ac0ccbc9041950be603114da1cf4dfe44cbf63db5b4c3abc59cd50730eba32834a93eac097c6189c383ead97c4036f10f85f5983e4f465235c77da970b85a3effbb7f138f9c0cd59a6293d5d14cd4f19c0a0bab02e3bf710ee7ab5854f85495bf272075cc0235c7fd0dddba21efbe469c018f392eda19b40b3203e1c83c6dffb13a5898a26208732a679af6690010d73c50e9c8a24adcd6111241061c941ef7c79a82066adc1bc2d5eae2c02b41a94321259915151fb4a490851e554ae0a21bceccfb2c491effc28333e45ed114744cc0c7acb2c0df0cb2b65548fbbcc56deb4da020b3f7f0a4d1293f5908731aaeb7ae0d7f81b54c3cb6435ed6d990acc4ec121131ce0afeba11194ca5b933dd6283eafaf5162e87e010c3995c5821e7b2ab50196ca88c74b5e4b1fb5a49d21e556cc0542ff6b2388ef0daa564b136552ae6a44b1c95ec938bb46ccd6e1be71f19e651c8528942dadfeb603186a301306b9d2e89d4852a827bc32a3e1a9cb97cf641898192b81c0bdd723bb97bbb0e3d394e9045a16de5b84e6e15edd6b3db89834235aef2767cf2ae0452e638c24cbb8356513307493708a04479f9e642e9b20ab7104be9978e8e72c71428f2042d69f6350b1bd346f94fa005867bf9de911eb26e77980bf235a68ae2b9f88b79034eafa5a1d8ce19ef5fa175fd7314a3b04eeb2aca686f3d9e0de1c0488c1026ce13224ad5079936c239c7383a8e079bc3d9037ce20886a1e69981a9a3a3d2935c9a61712a6d0a7444320d12d9eb09849438ed99e0c7f3eaa8fd14f815dac349c1ffe268d10387507549067c296ce99deb198f5693e597afcfaa98c5e8e12e4a74c432f56bd6b590078b9fd6cd746a219c8435c22487651a847999a663a6edcd5c35517121e6ac189c0096e2963ab632d24ef710187eb366a33358a0f0a7b7a2c52d1f3708d7f657bb8ad326cd75ae4dc993ed8e7e11c53e8aaba1379be298e151fdf5680a40607cd891f582b978006e0a934375211ed7b782eda54515b1f600083aae0a82978c0d15e88a062cd3739681a979f33bf13e9515d707774ca8d5903dcbbe83b4b68e7e553665337230646e068e6b8b444706089e42117fab9e79ec269793d9f935b0e6b52766e53ef14977a0edfe10cfefff9115c96c0ef2ea78b2502d3140939051a13690f7797f244f53c762ddb48b7da57fae00c5204356e3c8720c455dd3a870a983d6808b8bdcd99ab80792d51da2e55c762a8976b22c1e94b987794ed151a0e25b6550c4a206ce9453fc2e9b824c734ee65474c6f26297a6c6b96fbf42fca0d9f21c4a7b3ff52d4043e47b28776076cd70ddfa73e48b8fcf17ca29fa2a481ff15e93f9536e70b4637d9fb983e8f3e7d11d753930201f39a01c08e43fd8f9deee08ebccbba579f44840e9d7f6d912d6db6775d34686344a93a2e1685641ed659b98750d3a8b37e4bb16de8f339e1f690f64c0bf90a85e6138f7f9ffd71ef5386daf2bf6a29ac9fd861f9fa59ed410bbc34dda161e9650317a546d7b8a9cb7a928532e6fc3d70c033ec36cc5c3a4bdb21fdafba0ba8a8bd7fd3a43766b274ab7ad15be0314455ff1d3f063f15447293a787a6da71e513552e979064f2457d221a2494f86ba4c2739196a9119310d703c8fcc8c2895b1e4359cbdc64c2a3ecbe157892b64669f58bccc012bbdafddeed4d932b36b3a9b00d063c6baa3d585dc188a5dfd458002e1d47af0c8a4ae27fe19b8a673b3f19156425923d2908f7339f940144b0967cbeb7ad869304f42f223f287b0c1d9c3f67fd3362aa0bd5c1642561f813ea11bcabc36ffe3f8478d17ae3529d90c00c9b79134616458a45985e823555cf5595eed9318e441ca307fb2dffbeb654dc6b69f18b5a7eeaafa14ab040314319b43a83e7f5c8e063a510b83d8657e424971e48f01952daabfbb1d93cef7904611571fdf763e9c9a19cf4e992ccbea8771360cf16d1f8f2bf21471efa91d5b02a3ecae97a3357833a9e516a580bc00f4714b55be81672c040017242377b0f55951340c9684900acf67f7b87853dadafbb43f77b4edcc9757ca8f625dc4b627d9ad6cf3512f055b055f84d1c3d0d04038f83538dd24bfcb7a784b2ad405a74c465864db0163015e01a01373cbd74eebe124967a59c12b7c2f83c20f92ecf3f45794e3ff565a6e4cb49b4bc7248b19ba2d1af6864b3449289726b83d98cea032eae1b62162c681cbfe3d2e239b590df4db22ee7d2ef811ed93920ea99ea02302c10aa5036b7eb6ff9ae11c0b71d9df79ac9773740d37cf23aa0341aa65aba5a522262dcc188b1c1ec69397fc7d96de16c975ae5dff5db39a1185ba50a7c4e59c823e1978c3b6d802781b7c300bd2580075a0b46137487dd0c2f39d8e266ebf5425288d5da041052aca6495bd7b4d65f748c8099c1bf5da314334b8c920b77781fb0db97accb08b62c94d29bf632d40437257e0e149f8531988798a2115fe197483270b6435f0bb87368234ecca5a1c3059131d38c017b49bd3a4528a3c885af939135af59aedb8d617862217ac3b399fd2f9ddb072b7987d7144e8434ccecffdf879a87cf2e5ca0f37c55e5cb8a779a0504ce5907dcd13f23a8b8a7183efb90fae438dbf0898963f88e0e84482c1c5dd3cf7746f3b9ad5a55b4ac5d7ce390e1f0ae1e7cb2dcca13a4ceb51a33d4c43898633a6c51934b25343505ad0bed7d1f38fed9dcec928ab615c71acf5b3583487b892ee871d79214f931892516ee0fcc6a5e98afc0229ffeceb81e19ca845ec49b87dc631ea52a1f22f8bd971308b719c8cf9332901363eda2c6e165d1060f7ede4c98d7bc885063a15d6deb1868362e0562e777b988fed1f0dd0044eadab45095a5802523b99f7e57566945a20d91ea277f86cbd3dcbe26737e4bf827ac9a6f2f21c68658f930ab655aa4796fcc17ae16fa1df3d77965d76f69e3b3a384b71b1f5b7b6d182e75680f74e1588f6dba56c97401ab69a6cb43a73a1a5e9380655e739e6cabd0a915590639137a41c15484c66b94a0a7653a9735a52cf425e5edd344bbfe3b0cb0c52c59e255b1a6fa4768739db02525ed7b422dc052ddafcfbc1ef2ebb07df89290078244623a06700f54552f884f7ecff389d8d4640865946453be3dbf46775cb8b1a702e7af1cb22043bf86f1ca47a0a9df631cd14217e51bb159b389ab7c75b6629503a077038e70ad7f2f4e72729b831476c69de2695ce1d1911e115cc4e276f31face45a4376bc61d2a7388e02515f41bdb2ed77dac880e806f721a4f0da7db396ffed99fa1556f6066af853543819c623609995591c9cdcabe7b316e60840200a39b11ea2f8e4217b8984b801edef404c1d92cef1af992b8724a1c1c196cbcc1eebc85c44c3da96b7f30294873574ad3d39bbf490d770dbe3fc46903c072ee9ef90d83c9e02688544d79665a812d4e5c722db3ac28dd4929834f7c03ffd75ad3a4030e9496ccece588b3c6343cf1b2c02891630870e418ede347dac94f12ddcd48b15fd54b216daa7c60957b4f34a03dbee970217fa7f50606b7371f0360af90a0ae95bab458e8c239effc002458068c4807bb2f4d89516e33d4e1cdec63cc46855878992332cd7eb1a6d731fae4e40248a17cec7eda680d7ecff5f06d78640309fa917a4a9b9789ee995cd5a81dcfc9b939c670ae4e7755bf503e9ae326697bfaefbe22e28ad9d12ae58ec04c6d915070721cc6a6d7d9efc8026aa403b267aacefbaab7557df45d3be4f32a3c1034f2ac65ae6c2ad0fb750571c57597ab6e9475c53a99c47725f37f486edb9c1e7808d0c633c518b2c4167f3fda0dfebd973b3a0005a287bd3bdaba54ba5c540732938f14f4b04d8c8b1407f574894e92fe49d6e1c
+  </script>
+  <div class="hbe hbe-content">
+    <form id="hbeForm" class="hbe hbe-form">
+      <div class="hbe hbe-input hbe-input-default">
+      <input class="hbe hbe-input-field hbe-input-field-default" type="password" id="hbePass">
+      <label class="hbe hbe-input-label hbe-input-label-default" for="hbePass">
+        <span class="hbe hbe-input-label-content hbe-input-label-content-default">请输入密码</span>
+      </label>
+    </div>
+      <button class="hbe hbe-button" type="submit">解密</button>
+      <div class="hbe hbe-error" role="alert" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script data-pjax src="/lib/hbe.a3b9f59caa.js"></script><link href="/css/hbe.style.css" rel="stylesheet" type="text/css">]]></content>
       <categories>
-        <category>闲聊杂谈</category>
+        <category>经验分享</category>
       </categories>
       <tags>
-        <tag>随记</tag>
+        <tag>日志</tag>
       </tags>
   </entry>
   <entry>
@@ -853,6 +831,71 @@
       </tags>
   </entry>
   <entry>
+    <title>更换文章字体记录</title>
+    <url>/posts/210a.html</url>
+    <content><![CDATA[<p>今天在逛魔改文章的时候 ，偶然发现 <a href="https://blog.june-pj.cn/">june佬的博客</a> 中有提到可以更换博客字体 ，文章：<a href="https://blog.june-pj.cn/posts/8a0c5a62/">Butterfly美化总结</a> ，然后来了兴趣更换下自己的博客字体看看样式 ，下面这些都是测试得来的 ，准备更换成动态的 ，不同的字体显示的效果不同 ，同时将字体进行一个压缩即可</p>
+<p>通过测试最后决定当切换字体后 ，字体大小改为：16.5px , 描边为：0.15</p>
+<p>也就是：</p>
+<figure class="highlight js"><table><tr><td class="code"><pre><code class="hljs js"><span class="hljs-attr">size</span>: <span class="hljs-string">&#x27;16.5px&#x27;</span>,<br><span class="hljs-attr">stroke</span>: <span class="hljs-string">&#x27;0.15px&#x27;</span>,<br></code></pre></td></tr></table></figure>
+
+<hr>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104408633-373689217.png" alt="image"></p>
+<hr>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104409397-1846506855.png" alt="image"></p>
+<hr>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202611/3509019-20261110104410018-1196326389.png" alt="image"></p>
+]]></content>
+      <categories>
+        <category>闲聊杂谈</category>
+      </categories>
+      <tags>
+        <tag>随记</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>1.1 Modbus协议背景及发展历程</title>
+    <url>/posts/96be.html</url>
+    <content><![CDATA[<p>Modbus 是工业控制领域最常见的通信协议之一。它的价值在于：不同厂家、不同型号的 PLC、仪表和上位机，可以用同一套规则交换数据。</p>
+<h2 id="为什么会出现-Modbus？"><a href="#为什么会出现-Modbus？" class="headerlink" title="为什么会出现 Modbus？"></a>为什么会出现 Modbus？</h2><ul>
+<li><strong>诞生背景</strong>：1969 年第一台 PLC 诞生后，工厂里的控制器越来越多，但各家协议互不相同，控制器之间很难直接通信。</li>
+<li><strong>诞生目的</strong>：1979 年，莫迪康（Modicon）推出 Modbus，用来解决 PLC 控制器之间的通信问题。</li>
+<li><strong>本质：设备之间的“普通话”</strong> ：<ul>
+<li>中文、英文是人与人之间交流的工具；</li>
+<li><span data-type="text" class="sy-c-1">协议是设备或控制器之间交流的规则；</span></li>
+<li><span data-type="text" class="sy-c-3">控制器之间要交互，就需要一个共同遵守的标准协议。</span></li>
+</ul>
+</li>
+<li><strong>名字与归属</strong>：“Modbus”可以拆成 <code>Mod + bus</code> 来理解，即 Modicon 的总线。Modicon 后来成为施耐德（Schneider）的一部分，如今 Modbus 由 Modbus Organization 维护。</li>
+<li><strong>从自定义到标准</strong>：<u>它最初本质上也是一种自定义协议，因为简单、公开、应用广泛，才逐渐成为标准协议，并被众多厂商支持。</u></li>
+</ul>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093953590-389434875.png" alt="没有统一协议与使用 Modbus 的对比"></p>
+<h2 id="它怎样让设备听懂彼此？"><a href="#它怎样让设备听懂彼此？" class="headerlink" title="它怎样让设备听懂彼此？"></a>它怎样让设备听懂彼此？</h2><p>Modbus 采用主从问答，同一时刻只有被点名的从站回答：</p>
+<ul>
+<li>主站先发请求，例如：“1 号从站，把 40001 起的 2 个寄存器读出来。”</li>
+<li>从站检查功能码、地址和数量；正常就返回数据，不合法就返回异常。</li>
+<li>其他从站即使听到了这帧请求，只要地址不是它，就不回答。</li>
+</ul>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093953983-867418447.png" alt="主站请求、从站响应的过程"></p>
+<p>这种“一问一答”的规则简单、清楚。后面学习的功能码和报文，都是这套问答的具体格式。</p>
+<h2 id="为什么工控现场到处都有它？"><a href="#为什么工控现场到处都有它？" class="headerlink" title="为什么工控现场到处都有它？"></a>为什么工控现场到处都有它？</h2><ul>
+<li><strong>免费开放</strong>：免费可以让大量客户和厂商愿意使用，参与的人越多，协议越容易普及。</li>
+<li><strong>简单紧凑</strong>：报文简单紧凑，用户容易理解，厂商容易集成，小型仪表也能实现。</li>
+<li><strong>接口广</strong>：Modbus 是应用层协议，只规定报文含义和问答规则，不绑死某一种传输介质；串口可用于 RS-232、RS-485、RS-422，也能承载在以太网、光纤、蓝牙、无线等介质上。</li>
+</ul>
+<h2 id="学它有什么用？"><a href="#学它有什么用？" class="headerlink" title="学它有什么用？"></a>学它有什么用？</h2><ul>
+<li><strong>现场常用</strong>：在工控领域，Modbus 使用非常广泛，很多 PLC、仪表和变频器都支持。</li>
+<li><strong>上位机必备</strong>：学上位机，必须理解协议底层知识，才能看懂地址、功能码、报文和通信故障。</li>
+<li><strong>后续基础</strong>：把 Modbus 作为基础，再继续学习其他通信协议，会容易得多。</li>
+</ul>
+]]></content>
+      <categories>
+        <category>通讯协议</category>
+      </categories>
+      <tags>
+        <tag>Modbus</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>1.2 Modbus调试软件安装使用</title>
     <url>/posts/4036.html</url>
     <content><![CDATA[<p>调试 Modbus 前，先分清谁主动发请求、谁被动回答。PC 上最常用 Modbus Poll 和 Modbus Slave；第一次接触串口，可以先把它想成两台设备按位传数据的通道。</p>
@@ -921,49 +964,50 @@
 <figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 1 号从站：读 2 个保持寄存器的请求示例</span><br><span class="hljs-built_in">byte</span>[] request = &#123; <span class="hljs-number">0x01</span>, <span class="hljs-number">0x03</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x00</span>, <span class="hljs-number">0x02</span>, <span class="hljs-number">0xC4</span>, <span class="hljs-number">0x0B</span> &#125;;<br><br>port.Write(request, <span class="hljs-number">0</span>, request.Length); <span class="hljs-comment">// 发送整帧请求</span><br><br><span class="hljs-built_in">byte</span>[] buffer = <span class="hljs-keyword">new</span> <span class="hljs-built_in">byte</span>[<span class="hljs-number">256</span>];           <span class="hljs-comment">// 准备接收缓冲区</span><br><span class="hljs-built_in">int</span> count = port.Read(buffer, <span class="hljs-number">0</span>, buffer.Length); <span class="hljs-comment">// 本次实际收到的字节数</span><br><br>port.Close(); <span class="hljs-comment">// 用完关闭串口，释放 COM 口</span><br></code></pre></td></tr></table></figure>
 
 <p><code>request</code> 的第一个字节 <code>0x01</code> 就是从站地址。<code>Read</code> 的返回值 <code>count</code> 可能小于整帧长度，因为一次只收到半帧是正常现象；正式程序要循环收满，再校验 CRC16 和解析数据。WinForms 中也别把阻塞读取直接写在界面线程上，可改用 <code>DataReceived</code> 事件或异步方式；实际代码还要用 <code>using</code> 或 <code>try/finally</code> 保证串口一定关闭。</p>
-]]></content>
-      <categories>
-        <category>通讯协议</category>
-      </categories>
-      <tags>
-        <tag>Modbus</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>1.1 Modbus协议背景及发展历程</title>
-    <url>/posts/96be.html</url>
-    <content><![CDATA[<p>Modbus 是工业控制领域最常见的通信协议之一。它的价值在于：不同厂家、不同型号的 PLC、仪表和上位机，可以用同一套规则交换数据。</p>
-<h2 id="为什么会出现-Modbus？"><a href="#为什么会出现-Modbus？" class="headerlink" title="为什么会出现 Modbus？"></a>为什么会出现 Modbus？</h2><ul>
-<li><strong>诞生背景</strong>：1969 年第一台 PLC 诞生后，工厂里的控制器越来越多，但各家协议互不相同，控制器之间很难直接通信。</li>
-<li><strong>诞生目的</strong>：1979 年，莫迪康（Modicon）推出 Modbus，用来解决 PLC 控制器之间的通信问题。</li>
-<li><strong>本质：设备之间的“普通话”</strong> ：<ul>
-<li>中文、英文是人与人之间交流的工具；</li>
-<li><span data-type="text" class="sy-c-1">协议是设备或控制器之间交流的规则；</span></li>
-<li><span data-type="text" class="sy-c-3">控制器之间要交互，就需要一个共同遵守的标准协议。</span></li>
-</ul>
-</li>
-<li><strong>名字与归属</strong>：“Modbus”可以拆成 <code>Mod + bus</code> 来理解，即 Modicon 的总线。Modicon 后来成为施耐德（Schneider）的一部分，如今 Modbus 由 Modbus Organization 维护。</li>
-<li><strong>从自定义到标准</strong>：<u>它最初本质上也是一种自定义协议，因为简单、公开、应用广泛，才逐渐成为标准协议，并被众多厂商支持。</u></li>
-</ul>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093953590-389434875.png" alt="没有统一协议与使用 Modbus 的对比"></p>
-<h2 id="它怎样让设备听懂彼此？"><a href="#它怎样让设备听懂彼此？" class="headerlink" title="它怎样让设备听懂彼此？"></a>它怎样让设备听懂彼此？</h2><p>Modbus 采用主从问答，同一时刻只有被点名的从站回答：</p>
+<h3 id="request-里的-8-个字节怎么读？"><a href="#request-里的-8-个字节怎么读？" class="headerlink" title="request 里的 8 个字节怎么读？"></a>request 里的 8 个字节怎么读？</h3><p><code>byte[]</code> 表示“字节数组”，可以想成一排按顺序摆放的小格子。数组里的每个 <code>0x..</code> 是一个字节，也就是 8 位二进制数，只是这里用十六进制来写。</p>
+<p><code>request</code> 这一行把一条完整的请求帧按顺序放进了 8 个格子里：</p>
+<table>
+<thead>
+<tr>
+<th>下标</th>
+<th>字节</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td><code>0x01</code></td>
+<td>从站地址：1 号从站</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>0x03</code></td>
+<td>功能码：读保持寄存器</td>
+</tr>
+<tr>
+<td>2～3</td>
+<td><code>0x00 0x00</code></td>
+<td>起始地址：协议偏移 0，对应参考地址 40001</td>
+</tr>
+<tr>
+<td>4～5</td>
+<td><code>0x00 0x02</code></td>
+<td>读取数量：2 个寄存器</td>
+</tr>
+<tr>
+<td>6～7</td>
+<td><code>0xC4 0x0B</code></td>
+<td>CRC16 校验码：由前 6 个字节计算得到</td>
+</tr>
+</tbody></table>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224102134327-1404149322.png" alt="byte 数组里的 8 个字节分别表示什么"></p>
+<p>所以这行代码不是在做 8 个动作，而是先把 8 个字节装进数组，再由 <code>port.Write(...)</code> 按顺序一次发出。地址和数量各占 2 个字节；CRC 也占 2 个字节，低字节 <code>0xC4</code> 先发、高字节 <code>0x0B</code> 后发。CRC 的计算和地址换算后面会细讲，这里先把它理解成整帧的“校验码”即可。</p>
+<p><strong>两个容易混的点：</strong></p>
 <ul>
-<li>主站先发请求，例如：“1 号从站，把 40001 起的 2 个寄存器读出来。”</li>
-<li>从站检查功能码、地址和数量；正常就返回数据，不合法就返回异常。</li>
-<li>其他从站即使听到了这帧请求，只要地址不是它，就不回答。</li>
+<li><strong>2 个寄存器不是 2 个字节</strong>：<span data-type="text" class="sy-c-3">1 个保持寄存器是 16 位，也就是 2 个字节；</span>读 2 个寄存器时，从站返回的数据一共是 4 个字节。请求里的 <code>0x00 0x02</code> 只是在说“数量等于 2”。</li>
+<li><strong>起始地址固定占 2 个字节</strong>：它表示 0～65535 的 16 位偏移，<span data-type="text" class="sy-c-8">发送时高字节在前。偏移 </span><code>0</code><span data-type="text" class="sy-c-8"> 写成 16 位是 </span><code>0x0000</code>，拆成两个字节就是 <code>0x00, 0x00</code>；偏移 <code>1</code> 会写成 <code>0x00, 0x01</code>，偏移 <code>99</code> 会写成 <code>0x00, 0x63</code>。所以不是只写一个地址字节再补零，而是这个字段本身就有两个字节。</li>
 </ul>
-<p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224093953983-867418447.png" alt="主站请求、从站响应的过程"></p>
-<p>这种“一问一答”的规则简单、清楚。后面学习的功能码和报文，都是这套问答的具体格式。</p>
-<h2 id="为什么工控现场到处都有它？"><a href="#为什么工控现场到处都有它？" class="headerlink" title="为什么工控现场到处都有它？"></a>为什么工控现场到处都有它？</h2><ul>
-<li><strong>免费开放</strong>：免费可以让大量客户和厂商愿意使用，参与的人越多，协议越容易普及。</li>
-<li><strong>简单紧凑</strong>：报文简单紧凑，用户容易理解，厂商容易集成，小型仪表也能实现。</li>
-<li><strong>接口广</strong>：Modbus 是应用层协议，只规定报文含义和问答规则，不绑死某一种传输介质；串口可用于 RS-232、RS-485、RS-422，也能承载在以太网、光纤、蓝牙、无线等介质上。</li>
-</ul>
-<h2 id="学它有什么用？"><a href="#学它有什么用？" class="headerlink" title="学它有什么用？"></a>学它有什么用？</h2><ul>
-<li><strong>现场常用</strong>：在工控领域，Modbus 使用非常广泛，很多 PLC、仪表和变频器都支持。</li>
-<li><strong>上位机必备</strong>：学上位机，必须理解协议底层知识，才能看懂地址、功能码、报文和通信故障。</li>
-<li><strong>后续基础</strong>：把 Modbus 作为基础，再继续学习其他通信协议，会容易得多。</li>
-</ul>
+<p><img src="https://img2024.cnblogs.com/blog/3509019/202612/3509019-20261224102134948-465366745.png" alt="读 2 个寄存器不等于 2 字节，起始地址固定占 2 字节"></p>
 ]]></content>
       <categories>
         <category>通讯协议</category>
@@ -1208,82 +1252,6 @@
       </categories>
       <tags>
         <tag>Prism</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>MainViewModel 像一个抽屉柜：WPF 多页签如何组织各自的 ViewModel</title>
-    <url>/posts/3415.html</url>
-    <content><![CDATA[<p>这个写法可以理解成一句话：</p>
-<blockquote>
-<p><code>MainWindow</code> 只负责拿一个“总数据源”，这个总数据源就是 <code>MainViewModel</code>；<code>MainViewModel</code> 里面再装着各个页面的小 ViewModel。</p>
-</blockquote>
-<p><strong>1. <code>this.DataContext = new MainViewModel();</code> 做了什么</strong></p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainWindow</span>()</span><br>&#123;<br>    InitializeComponent();<br>    <span class="hljs-keyword">this</span>.DataContext = <span class="hljs-keyword">new</span> MainViewModel();<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>可以拆成两步看：</p>
-<ol>
-<li><code>new MainViewModel()</code>：创建 <code>MainViewModel</code> 对象，并立刻执行它的构造函数。</li>
-<li><code>this.DataContext = ...</code>：把这个对象交给当前窗口，作为窗口的绑定起点。</li>
-</ol>
-<p><code>DataContext</code> 可以理解成“界面去哪里找属性”。</p>
-<p>设置以后，窗口里的：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml">Text=&quot;&#123;Binding Preparation&#125;&quot;<br></code></pre></td></tr></table></figure>
-
-<p>就会去 <code>MainViewModel</code> 里找 <code>Preparation</code> 属性。</p>
-<p><code>this</code> 就是当前这个 <code>MainWindow</code>，写不写都一样。</p>
-<p><strong>2. <code>MainViewModel</code> 像一个抽屉柜</strong></p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MainViewModel</span> : <span class="hljs-title">ViewModelBase</span><br>&#123;<br>    <span class="hljs-keyword">public</span> PreparationViewModel Preparation &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br>    <span class="hljs-keyword">public</span> BaseClassesViewModel BaseClasses &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br>    <span class="hljs-keyword">public</span> CommandViewModel CommandDemo &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br>    <span class="hljs-keyword">public</span> MessengerPageViewModel Messenger &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainViewModel</span>()</span><br>    &#123;<br>        Preparation = <span class="hljs-keyword">new</span> PreparationViewModel();<br>        BaseClasses = <span class="hljs-keyword">new</span> BaseClassesViewModel();<br>        CommandDemo = <span class="hljs-keyword">new</span> CommandViewModel();<br>        Messenger = <span class="hljs-keyword">new</span> MessengerPageViewModel();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>可以这样理解：</p>
-<ul>
-<li><code>MainViewModel</code> 是柜子。</li>
-<li><code>Preparation</code>、<code>BaseClasses</code>、<code>CommandDemo</code>、<code>Messenger</code> 是四个抽屉。</li>
-<li>每个抽屉里放一个页面自己的 ViewModel。</li>
-<li>窗口只认柜子，具体页签再打开对应的抽屉。</li>
-</ul>
-<p>程序启动时，<code>new MainViewModel()</code> 会执行构造函数，四个页面 ViewModel 就都创建好了。</p>
-<p><strong>3. 页签是怎么拿到自己的 ViewModel 的</strong></p>
-<p>比如第 1 个页签：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">TabItem</span> <span class="hljs-attr">Header</span>=<span class="hljs-string">&quot;1 框架准备&quot;</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">Grid</span> <span class="hljs-attr">DataContext</span>=<span class="hljs-string">&quot;&#123;Binding Preparation&#125;&quot;</span>&gt;</span><br>        ...<br>    <span class="hljs-tag">&lt;/<span class="hljs-name">Grid</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">TabItem</span>&gt;</span><br></code></pre></td></tr></table></figure>
-
-<p>执行顺序是：</p>
-<ol>
-<li>窗口的 <code>DataContext</code> 是 <code>MainViewModel</code>。</li>
-<li><code>&#123;Binding Preparation&#125;</code> 找到 <code>MainViewModel.Preparation</code>。</li>
-<li>这个 <code>Grid</code> 的 <code>DataContext</code> 就变成了 <code>PreparationViewModel</code>。</li>
-<li><code>Grid</code> 里面再写 <code>&#123;Binding 某个属性&#125;</code>，找的就是 <code>PreparationViewModel</code> 里的属性。</li>
-</ol>
-<p>所以每个页签都可以有自己的小世界，但它们都挂在同一个 <code>MainViewModel</code> 下面。</p>
-<p><strong>4. 为什么属性写 <code>&#123; get; private set; &#125;</code></strong> </p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> PreparationViewModel Preparation &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
-
-<ul>
-<li><code>get</code>：XAML 可以读取这个属性。</li>
-<li><code>private set</code>：只有 <code>MainViewModel</code> 自己能在构造函数里赋值，外面不能随便替换。</li>
-<li>这些属性只在构造函数里赋值一次，之后不再变化，所以不需要 <code>Set(...)</code> 通知。</li>
-</ul>
-<p>如果以后你要在运行过程中替换某个页面 ViewModel，才需要给它加属性通知。</p>
-<p><strong>5. 为什么不直接 <code>new PreparationViewModel()</code></strong> </p>
-<p>如果窗口只有一个页面，直接写：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">DataContext = <span class="hljs-keyword">new</span> PreparationViewModel();<br></code></pre></td></tr></table></figure>
-
-<p>也能用。</p>
-<p>但窗口有多个页签时，写一个 <code>MainViewModel</code> 来组合它们更清楚。否则窗口只能认一个页面，其他页签就没有统一入口了。</p>
-<p><strong>6. 一个小提醒</strong></p>
-<p>你贴的代码里：</p>
-<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> BaseClassesViewMode BaseClasses &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
-
-<p>这里 <code>BaseClassesViewMode</code> 少了一个 <code>l</code>。如果类名是 <code>BaseClassesViewModel</code>，这里要写成一样的名字，否则会报“找不到类型”。</p>
-<p>这部分已经补进笔记第 2 章的 <code>6.1</code> 到 <code>6.3</code>：</p>
-<p><code>C:\Users\North\Desktop\WPFStudy\MvvmLight入门学习笔记.md:295</code></p>
-<p>笔记已重新生成，示例项目仍然是 0 个错误、0 个警告，自测 9 项全部通过。</p>
-]]></content>
-      <categories>
-        <category>WPF</category>
-      </categories>
-      <tags>
-        <tag>MVVM</tag>
-        <tag>MVVMLight</tag>
       </tags>
   </entry>
   <entry>
@@ -2177,8 +2145,84 @@
         <category>WPF</category>
       </categories>
       <tags>
-        <tag>MVVM</tag>
         <tag>IOC</tag>
+        <tag>MVVM</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>MainViewModel 像一个抽屉柜：WPF 多页签如何组织各自的 ViewModel</title>
+    <url>/posts/3415.html</url>
+    <content><![CDATA[<p>这个写法可以理解成一句话：</p>
+<blockquote>
+<p><code>MainWindow</code> 只负责拿一个“总数据源”，这个总数据源就是 <code>MainViewModel</code>；<code>MainViewModel</code> 里面再装着各个页面的小 ViewModel。</p>
+</blockquote>
+<p><strong>1. <code>this.DataContext = new MainViewModel();</code> 做了什么</strong></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainWindow</span>()</span><br>&#123;<br>    InitializeComponent();<br>    <span class="hljs-keyword">this</span>.DataContext = <span class="hljs-keyword">new</span> MainViewModel();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>可以拆成两步看：</p>
+<ol>
+<li><code>new MainViewModel()</code>：创建 <code>MainViewModel</code> 对象，并立刻执行它的构造函数。</li>
+<li><code>this.DataContext = ...</code>：把这个对象交给当前窗口，作为窗口的绑定起点。</li>
+</ol>
+<p><code>DataContext</code> 可以理解成“界面去哪里找属性”。</p>
+<p>设置以后，窗口里的：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml">Text=&quot;&#123;Binding Preparation&#125;&quot;<br></code></pre></td></tr></table></figure>
+
+<p>就会去 <code>MainViewModel</code> 里找 <code>Preparation</code> 属性。</p>
+<p><code>this</code> 就是当前这个 <code>MainWindow</code>，写不写都一样。</p>
+<p><strong>2. <code>MainViewModel</code> 像一个抽屉柜</strong></p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MainViewModel</span> : <span class="hljs-title">ViewModelBase</span><br>&#123;<br>    <span class="hljs-keyword">public</span> PreparationViewModel Preparation &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br>    <span class="hljs-keyword">public</span> BaseClassesViewModel BaseClasses &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br>    <span class="hljs-keyword">public</span> CommandViewModel CommandDemo &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br>    <span class="hljs-keyword">public</span> MessengerPageViewModel Messenger &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainViewModel</span>()</span><br>    &#123;<br>        Preparation = <span class="hljs-keyword">new</span> PreparationViewModel();<br>        BaseClasses = <span class="hljs-keyword">new</span> BaseClassesViewModel();<br>        CommandDemo = <span class="hljs-keyword">new</span> CommandViewModel();<br>        Messenger = <span class="hljs-keyword">new</span> MessengerPageViewModel();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>可以这样理解：</p>
+<ul>
+<li><code>MainViewModel</code> 是柜子。</li>
+<li><code>Preparation</code>、<code>BaseClasses</code>、<code>CommandDemo</code>、<code>Messenger</code> 是四个抽屉。</li>
+<li>每个抽屉里放一个页面自己的 ViewModel。</li>
+<li>窗口只认柜子，具体页签再打开对应的抽屉。</li>
+</ul>
+<p>程序启动时，<code>new MainViewModel()</code> 会执行构造函数，四个页面 ViewModel 就都创建好了。</p>
+<p><strong>3. 页签是怎么拿到自己的 ViewModel 的</strong></p>
+<p>比如第 1 个页签：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">TabItem</span> <span class="hljs-attr">Header</span>=<span class="hljs-string">&quot;1 框架准备&quot;</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">Grid</span> <span class="hljs-attr">DataContext</span>=<span class="hljs-string">&quot;&#123;Binding Preparation&#125;&quot;</span>&gt;</span><br>        ...<br>    <span class="hljs-tag">&lt;/<span class="hljs-name">Grid</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">TabItem</span>&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>执行顺序是：</p>
+<ol>
+<li>窗口的 <code>DataContext</code> 是 <code>MainViewModel</code>。</li>
+<li><code>&#123;Binding Preparation&#125;</code> 找到 <code>MainViewModel.Preparation</code>。</li>
+<li>这个 <code>Grid</code> 的 <code>DataContext</code> 就变成了 <code>PreparationViewModel</code>。</li>
+<li><code>Grid</code> 里面再写 <code>&#123;Binding 某个属性&#125;</code>，找的就是 <code>PreparationViewModel</code> 里的属性。</li>
+</ol>
+<p>所以每个页签都可以有自己的小世界，但它们都挂在同一个 <code>MainViewModel</code> 下面。</p>
+<p><strong>4. 为什么属性写 <code>&#123; get; private set; &#125;</code></strong> </p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> PreparationViewModel Preparation &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li><code>get</code>：XAML 可以读取这个属性。</li>
+<li><code>private set</code>：只有 <code>MainViewModel</code> 自己能在构造函数里赋值，外面不能随便替换。</li>
+<li>这些属性只在构造函数里赋值一次，之后不再变化，所以不需要 <code>Set(...)</code> 通知。</li>
+</ul>
+<p>如果以后你要在运行过程中替换某个页面 ViewModel，才需要给它加属性通知。</p>
+<p><strong>5. 为什么不直接 <code>new PreparationViewModel()</code></strong> </p>
+<p>如果窗口只有一个页面，直接写：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#">DataContext = <span class="hljs-keyword">new</span> PreparationViewModel();<br></code></pre></td></tr></table></figure>
+
+<p>也能用。</p>
+<p>但窗口有多个页签时，写一个 <code>MainViewModel</code> 来组合它们更清楚。否则窗口只能认一个页面，其他页签就没有统一入口了。</p>
+<p><strong>6. 一个小提醒</strong></p>
+<p>你贴的代码里：</p>
+<figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">public</span> BaseClassesViewMode BaseClasses &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">private</span> <span class="hljs-keyword">set</span>; &#125;<br></code></pre></td></tr></table></figure>
+
+<p>这里 <code>BaseClassesViewMode</code> 少了一个 <code>l</code>。如果类名是 <code>BaseClassesViewModel</code>，这里要写成一样的名字，否则会报“找不到类型”。</p>
+<p>这部分已经补进笔记第 2 章的 <code>6.1</code> 到 <code>6.3</code>：</p>
+<p><code>C:\Users\North\Desktop\WPFStudy\MvvmLight入门学习笔记.md:295</code></p>
+<p>笔记已重新生成，示例项目仍然是 0 个错误、0 个警告，自测 9 项全部通过。</p>
+]]></content>
+      <categories>
+        <category>WPF</category>
+      </categories>
+      <tags>
+        <tag>MVVM</tag>
+        <tag>MVVMLight</tag>
       </tags>
   </entry>
   <entry>
@@ -3277,8 +3321,8 @@
         <category>WPF</category>
       </categories>
       <tags>
-        <tag>MVVM</tag>
         <tag>IOC</tag>
+        <tag>MVVM</tag>
       </tags>
   </entry>
   <entry>
@@ -4696,443 +4740,6 @@
       <tags>
         <tag>MVVM</tag>
         <tag>MVVMLight</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>Prism 启动流程与导航时机详解</title>
-    <url>/posts/fc.html</url>
-    <content><![CDATA[<blockquote>
-<p>这篇笔记回答四个问题：</p>
-<ol>
-<li><code>OnInitialized()</code> 是什么，为什么导航要写在它里面</li>
-<li><code>Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(...)</code> 这行代码到底在做什么</li>
-<li>为什么写在 ShellViewModel 构造函数里就不行</li>
-<li>原来的写法错在哪，正确写法为什么正确</li>
-</ol>
-</blockquote>
-<p>本文对照的是 <strong>Prism.Wpf 8.1.97</strong> 的真实源码，不是凭印象的简化版。</p>
-<hr>
-<h2 id="一、先看现象"><a href="#一、先看现象" class="headerlink" title="一、先看现象"></a>一、先看现象</h2><p>最初的两个文件是这样的：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// ShellViewModel.cs（有问题）</span><br><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">ShellViewModel</span>(<span class="hljs-params">IContainerExtension containerExtension</span>)</span><br>&#123;<br>    <span class="hljs-keyword">this</span>.Container = containerExtension;<br>    Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(RegionNames.MainRegion, <span class="hljs-string">&quot;LoginView&quot;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-comment">&lt;!-- LoginView.xaml（也有问题） --&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">Window</span> <span class="hljs-attr">x:Class</span>=<span class="hljs-string">&quot;LuminaOps.Views.LoginView&quot;</span> <span class="hljs-attr">...</span>&gt;</span><br></code></pre></td></tr></table></figure>
-
-<p>运行结果：Shell 窗口出来了，但内容区一片空白，LoginView 没有出现。</p>
-<p>这里其实同时埋了两个独立的坑，任何一个都足以让视图显示不出来：</p>
-<table>
-<thead>
-<tr>
-<th>坑</th>
-<th>位置</th>
-<th>后果</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>导航时机太早</td>
-<td><code>ShellViewModel</code> 构造函数</td>
-<td>区域还没注册，导航找不到目标</td>
-</tr>
-<tr>
-<td>视图类型不对</td>
-<td><code>LoginView.xaml</code> 用了 <code>Window</code></td>
-<td>窗口无法作为子内容塞进 ContentControl</td>
-</tr>
-</tbody></table>
-<p>下面逐个说明，重点是第一个——它是理解 Prism 的关键。</p>
-<hr>
-<h2 id="二、Prism-的完整启动时间线"><a href="#二、Prism-的完整启动时间线" class="headerlink" title="二、Prism 的完整启动时间线"></a>二、Prism 的完整启动时间线</h2><h3 id="1-源码里到底发生了什么"><a href="#1-源码里到底发生了什么" class="headerlink" title="1. 源码里到底发生了什么"></a>1. 源码里到底发生了什么</h3><p>Prism 的 <code>PrismApplicationBase</code>（你的 <code>App</code> 继承了它的子类 <code>PrismApplication</code>）里，启动流程是这样的：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnStartup</span>(<span class="hljs-params">StartupEventArgs e</span>)</span><br>&#123;<br>    <span class="hljs-keyword">base</span>.OnStartup(e);<br>    InitializeInternal();<br>&#125;<br><br><span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">InitializeInternal</span>()</span><br>&#123;<br>    ConfigureViewModelLocator();<br>    Initialize();          <span class="hljs-comment">// 真正干活的一步</span><br>    OnInitialized();       <span class="hljs-comment">// 一切都初始化完了才会走到这里</span><br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p><code>Initialize()</code> 里的顺序（节选关键部分）：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">virtual</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Initialize</span>()</span><br>&#123;<br>    <span class="hljs-comment">// 1. 创建容器、注册框架必需类型</span><br>    _containerExtension = ContainerLocator.Current;<br>    RegisterRequiredTypes(_containerExtension);<br><br>    <span class="hljs-comment">// 2. 【你写的】注册业务类型</span><br>    RegisterTypes(_containerExtension);<br>    _containerExtension.FinalizeExtension();<br><br>    <span class="hljs-comment">// 3. 区域适配器、默认行为等配置</span><br>    ConfigureRegionAdapterMappings(regionAdapterMappings);<br>    ConfigureDefaultRegionBehaviors(defaultRegionBehaviors);<br><br>    <span class="hljs-comment">// 4. 【你写的】创建 Shell 窗口</span><br>    <span class="hljs-keyword">var</span> shell = CreateShell();          <span class="hljs-comment">// 这里会 new Shell()，XAML 解析、ViewModel 构造函数都在这一步</span><br><br>    <span class="hljs-keyword">if</span> (shell != <span class="hljs-literal">null</span>)<br>    &#123;<br>        MvvmHelpers.AutowireViewModel(shell);<br>        RegionManager.SetRegionManager(shell, ...);<br>        RegionManager.UpdateRegions();   <span class="hljs-comment">// ★ 区域真正被注册的地方</span><br>        InitializeShell(shell);          <span class="hljs-comment">// MainWindow = shell</span><br>    &#125;<br><br>    <span class="hljs-comment">// 5. 初始化模块</span><br>    InitializeModules();<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<h3 id="2-把时间线翻译成人话"><a href="#2-把时间线翻译成人话" class="headerlink" title="2. 把时间线翻译成人话"></a>2. 把时间线翻译成人话</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">① 程序启动<br>      |<br>② 创建容器，注册框架类型<br>      |<br>③ 你写的 RegisterTypes() 执行            ← RegisterForNavigation&lt;LoginView&gt;() 在这<br>      |<br>④ 你写的 CreateShell() 执行<br>      |-- new Shell()<br>      |     |-- 解析 Shell.xaml<br>      |     |-- 遇到 AutoWireViewModel=&quot;True&quot;<br>      |     |-- 创建 ShellViewModel ★ 构造函数在这里执行<br>      |     |-- 继续往下解析，ContentControl 被创建出来<br>      |<br>⑤ RegionManager.UpdateRegions()          ← ★ 区域在这里才真正注册<br>      |<br>⑥ InitializeShell()  → MainWindow = shell<br>      |<br>⑦ InitializeModules()<br>      |<br>⑧ OnInitialized()                        ← 你写的导航放这里<br>      |-- base.OnInitialized() → MainWindow?.Show()   ← 窗口在这里才显示<br>      |-- RequestNavigate(...) → 视图被塞进区域<br></code></pre></td></tr></table></figure>
-
-<p><strong>关键点全部集中在 ④⑤⑧ 三行的先后关系上：</strong></p>
-<ul>
-<li>ViewModel 的构造函数在 ④，<strong>比区域注册（⑤）早</strong>。</li>
-<li>区域注册在 ⑤，<strong>比 OnInitialized（⑧）早</strong>。</li>
-</ul>
-<p>所以构造函数里导航必然失败，OnInitialized 里导航必然成功。</p>
-<h3 id="3-一个容易忽略的细节"><a href="#3-一个容易忽略的细节" class="headerlink" title="3. 一个容易忽略的细节"></a>3. 一个容易忽略的细节</h3><p><code>OnInitialized()</code> 触发的时候，<strong>窗口其实还没显示</strong>。因为 Prism 的基类实现是这样的：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">virtual</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnInitialized</span>()</span><br>&#123;<br>    MainWindow?.Show();     <span class="hljs-comment">// 窗口在这里才真正显示出来</span><br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>这反而是一件好事：你在 <code>base.OnInitialized()</code> 之后导航，视图会被填进去，然后窗口第一次显示就已经是登录页了，不会出现「先白一下再跳转」的闪烁。</p>
-<hr>
-<h2 id="三、为什么构造函数里导航不行"><a href="#三、为什么构造函数里导航不行" class="headerlink" title="三、为什么构造函数里导航不行"></a>三、为什么构造函数里导航不行</h2><h3 id="1-时序对比"><a href="#1-时序对比" class="headerlink" title="1. 时序对比"></a>1. 时序对比</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 写法 A：构造函数里导航（错误）</span><br><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">ShellViewModel</span>(<span class="hljs-params">IRegionManager rm</span>)</span><br>&#123;<br>    <span class="hljs-comment">// 此刻 Shell.xaml 只解析到 Window 这一层，</span><br>    <span class="hljs-comment">// 后面的 ContentControl 连对象都还没创建，</span><br>    <span class="hljs-comment">// 更别说被登记成区域了</span><br>    rm.RequestNavigate(<span class="hljs-string">&quot;MainRegion&quot;</span>, <span class="hljs-string">&quot;LoginView&quot;</span>);   <span class="hljs-comment">// -&gt; 区域不存在</span><br>&#125;<br></code></pre></td></tr></table></figure>
-
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 写法 B：OnInitialized 里导航（正确）</span><br><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnInitialized</span>()</span><br>&#123;<br>    <span class="hljs-keyword">base</span>.OnInitialized();<br>    <span class="hljs-comment">// 此刻 UpdateRegions() 早就跑完了，</span><br>    <span class="hljs-comment">// &quot;MainRegion&quot; -&gt; ContentControl 的登记已经建好</span><br>    Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(<span class="hljs-string">&quot;MainRegion&quot;</span>, <span class="hljs-string">&quot;LoginView&quot;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<h3 id="2-为什么这个错误特别难查"><a href="#2-为什么这个错误特别难查" class="headerlink" title="2. 为什么这个错误特别难查"></a>2. 为什么这个错误特别难查</h3><p>因为它<strong>很可能一声不响</strong>。</p>
-<p>Prism 的导航失败不会直接抛到你脸上，而是走 <code>NavigationFailed</code> 事件。没人订阅这个事件，失败信息就飘走了。你看到的只有「界面空白」，没有任何报错信息。</p>
-<p>这类「没有报错的失败」是最难排查的，所以真正要记住的不是某个 API，而是一条判断方法：</p>
-<blockquote>
-<p><strong>凡是依赖界面状态的代码（导航、找控件、改元素），都不能放在 ViewModel 的构造函数里。</strong><br>构造函数只该做「不依赖外界」的准备工作：赋值、初始化集合、算初始值。</p>
-</blockquote>
-<h3 id="3-那-ViewModel-里到底能不能导航"><a href="#3-那-ViewModel-里到底能不能导航" class="headerlink" title="3. 那 ViewModel 里到底能不能导航"></a>3. 那 ViewModel 里到底能不能导航</h3><p>能，但不是构造函数。ViewModel 里导航的典型场景是「用户点了按钮」：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">LoginViewModel</span> : <span class="hljs-title">BindableBase</span><br>&#123;<br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">LoginViewModel</span>(<span class="hljs-params">IRegionManager regionManager</span>)   <span class="hljs-comment">// 构造函数注入依赖</span></span><br>    &#123;<br>        _regionManager = regionManager;<br>        LoginCommand = <span class="hljs-keyword">new</span> DelegateCommand(OnLogin);       <span class="hljs-comment">// 只准备命令，不导航</span><br>    &#125;<br><br>    <span class="hljs-keyword">public</span> DelegateCommand LoginCommand &#123; <span class="hljs-keyword">get</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnLogin</span>()</span><br>    &#123;<br>        <span class="hljs-comment">// 只有用户点了，才导航。这时候界面早就准备好了</span><br>        _regionManager.RequestNavigate(RegionNames.MainRegion, <span class="hljs-string">&quot;MainView&quot;</span>);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="四、逐段拆解那两行代码"><a href="#四、逐段拆解那两行代码" class="headerlink" title="四、逐段拆解那两行代码"></a>四、逐段拆解那两行代码</h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnInitialized</span>()</span><br>&#123;<br>    <span class="hljs-keyword">base</span>.OnInitialized();<br>    Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(RegionNames.MainRegion, <span class="hljs-string">&quot;LoginView&quot;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<h3 id="1-protected-override-void-OnInitialized"><a href="#1-protected-override-void-OnInitialized" class="headerlink" title="1. protected override void OnInitialized()"></a>1. <code>protected override void OnInitialized()</code></h3><table>
-<thead>
-<tr>
-<th>部分</th>
-<th>含义</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>protected</code></td>
-<td>只能被子类访问，Prism 设计成这个样子，因为它属于「框架回调」而不是给外部调的</td>
-</tr>
-<tr>
-<td><code>override</code></td>
-<td>覆写基类的虚方法。基类里已经有一个空的&#x2F;默认的实现，你写的是「在它那个时机插入自己的代码」</td>
-</tr>
-<tr>
-<td><code>void</code></td>
-<td>没有返回值</td>
-</tr>
-<tr>
-<td><code>OnInitialized</code></td>
-<td>方法名，「初始化完成」的意思。由 Prism 在启动流程末尾自动调用</td>
-</tr>
-</tbody></table>
-<p><strong>它不是事件，是模板方法。</strong>  框架提供「时机」，你填「内容」。这也是为什么你不需要在任何地方调用它——Prism 的 <code>InitializeInternal()</code> 会替你调。</p>
-<p>可以重写的方法不止这一个，它们是同一条流水线上的「预留插槽」：</p>
-<table>
-<thead>
-<tr>
-<th>方法</th>
-<th>时机</th>
-<th>典型用途</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><code>CreateContainerExtension()</code></td>
-<td>最早</td>
-<td>换用别的 DI 容器</td>
-</tr>
-<tr>
-<td><code>RegisterTypes(IContainerRegistry)</code></td>
-<td>注册阶段</td>
-<td>注册服务、<code>RegisterForNavigation</code></td>
-</tr>
-<tr>
-<td><code>CreateShell()</code></td>
-<td>创建主窗口</td>
-<td><code>Container.Resolve&lt;Shell&gt;()</code></td>
-</tr>
-<tr>
-<td><code>InitializeShell(Window)</code></td>
-<td>窗口已创建</td>
-<td>极少重写，默认只设 <code>MainWindow</code></td>
-</tr>
-<tr>
-<td><code>OnInitialized()</code></td>
-<td>全部初始化完成</td>
-<td>首次导航、加载初始数据</td>
-</tr>
-</tbody></table>
-<h3 id="2-base-OnInitialized-为什么必须写"><a href="#2-base-OnInitialized-为什么必须写" class="headerlink" title="2. base.OnInitialized() 为什么必须写"></a>2. <code>base.OnInitialized()</code> 为什么必须写</h3><p>因为基类里那一行是<strong>显示窗口</strong>：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">virtual</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnInitialized</span>()</span><br>&#123;<br>    MainWindow?.Show();<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>你写了 <code>override</code>，就等于把这行覆盖掉了。如果只写自己的导航、忘了 <code>base.OnInitialized()</code>，窗口会创建成功、区域也注册好了、视图也塞进去了——<strong>但窗口永远不会显示</strong>，程序看起来像卡死。</p>
-<p>这条排查经验值得记住：覆盖框架的虚方法时，先看一眼基类做了什么，再决定要不要调用 <code>base</code>。</p>
-<h3 id="3-Container-是什么"><a href="#3-Container-是什么" class="headerlink" title="3. Container 是什么"></a>3. <code>Container</code> 是什么</h3><p><code>Container</code> 是 <code>PrismApplicationBase</code> 上的一个属性：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> IContainerProvider Container =&gt; _containerExtension;<br></code></pre></td></tr></table></figure>
-
-<ul>
-<li>类型是 <code>IContainerProvider</code>，本质是「依赖注入容器的统一入口」。</li>
-<li>它是 <code>PrismApplication</code>（也就是你的 <code>App</code> 类）自带的属性，所以在 <code>App</code> 里可以直接用，不需要额外注入。</li>
-<li>在别的类里就没有这个属性了，必须通过构造函数注入 <code>IContainerExtension</code> 或别的服务——这也解释了为什么之前的 ShellViewModel 要写一个带参数的构造函数。</li>
-</ul>
-<h3 id="4-Resolve-是什么"><a href="#4-Resolve-是什么" class="headerlink" title="4. .Resolve&lt;IRegionManager&gt;() 是什么"></a>4. <code>.Resolve&lt;IRegionManager&gt;()</code> 是什么</h3><p><code>Resolve&lt;T&gt;()</code> 是<strong>服务定位</strong>：告诉容器「按类型给我一个实例」。</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">Container.Resolve&lt;IRegionManager&gt;()<br></code></pre></td></tr></table></figure>
-
-<p>等价于「把 <code>IRegionManager</code> 的实现类创建好（或取出已有的单例）交给我」。</p>
-<p><code>IRegionManager</code> 是 Prism 的区域管理器接口，职责很清晰：</p>
-<table>
-<thead>
-<tr>
-<th>能力</th>
-<th>方法</th>
-<th>作用</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>登记视图</td>
-<td><code>RegisterViewWithRegion</code></td>
-<td>视图和区域绑死，区域出现就填充</td>
-</tr>
-<tr>
-<td>导航</td>
-<td><code>RequestNavigate</code></td>
-<td>按名字把视图导航进区域，可带参数</td>
-</tr>
-<tr>
-<td>查区域</td>
-<td><code>Regions</code>、<code>RegionsOf</code></td>
-<td>拿到区域对象本身</td>
-</tr>
-</tbody></table>
-<p>注意这里是<strong>接口</strong>，不是具体类。Prism 默认注册的是 <code>RegionManager</code> 的实现，但你的代码只认接口——将来换实现不用改代码。</p>
-<h3 id="5-为什么这里用-Resolve，而-ViewModel-里却用构造函数注入"><a href="#5-为什么这里用-Resolve，而-ViewModel-里却用构造函数注入" class="headerlink" title="5. 为什么这里用 Resolve，而 ViewModel 里却用构造函数注入"></a>5. 为什么这里用 Resolve，而 ViewModel 里却用构造函数注入</h3><p>两种都叫「拿到依赖」，但适用场景不同：</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>服务定位 <code>Resolve</code></th>
-<th>构造函数注入</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>写法</td>
-<td><code>container.Resolve&lt;IX&gt;()</code></td>
-<td><code>MyClass(IX x)</code></td>
-</tr>
-<tr>
-<td>依赖是否写在表面上</td>
-<td>否，藏在方法体里</td>
-<td>是，构造函数签名一目了然</td>
-</tr>
-<tr>
-<td>适合谁</td>
-<td>框架层、启动代码、实在没有别的地方能注入时</td>
-<td>业务类（ViewModel、Service）</td>
-</tr>
-<tr>
-<td>缺点</td>
-<td>依赖关系隐蔽，测试时不好替换</td>
-<td>类多了要写很多构造函数参数</td>
-</tr>
-</tbody></table>
-<p>经验法则：<strong>能注入就注入，实在不好注入才 Resolve</strong>。</p>
-<p><code>App.OnInitialized</code> 是启动流程的末端，没有「被别人注入」的入口，所以这里 Resolve 是合理的。而 ViewModel 由容器创建，天然支持构造函数注入，就应该注入。</p>
-<h3 id="6-RequestNavigate-的两个参数"><a href="#6-RequestNavigate-的两个参数" class="headerlink" title="6. RequestNavigate 的两个参数"></a>6. <code>RequestNavigate</code> 的两个参数</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">RequestNavigate(RegionNames.MainRegion, <span class="hljs-string">&quot;LoginView&quot;</span>);<br><span class="hljs-comment">//                ↑ 区域名              ↑ 视图名</span><br></code></pre></td></tr></table></figure>
-
-<table>
-<thead>
-<tr>
-<th>参数</th>
-<th>类型</th>
-<th>含义</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>第一个</td>
-<td><code>string</code></td>
-<td>目标区域的名字，必须和 XAML 里 <code>RegionName</code> 的字符串一致</td>
-</tr>
-<tr>
-<td>第二个</td>
-<td><code>string</code> &#x2F; <code>Uri</code></td>
-<td>要显示的视图的名字，默认就是类型名</td>
-</tr>
-</tbody></table>
-<p><strong>第二个参数里的 <code>&quot;LoginView&quot;</code> 是从哪来的？</strong>  来自这一行注册：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br></code></pre></td></tr></table></figure>
-
-<p><code>RegisterForNavigation&lt;T&gt;()</code> 做了两件事：</p>
-<ol>
-<li>把 <code>LoginView</code> 注册进容器，需要时能创建出来。</li>
-<li>给它在导航系统里起了个名字，<strong>默认就是类型名 <code>&quot;LoginView&quot;</code></strong> 。</li>
-</ol>
-<p>如果想自己命名，可以传第二个参数：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">containerRegistry.RegisterForNavigation&lt;LoginView&gt;(<span class="hljs-string">&quot;登录页&quot;</span>);<br><span class="hljs-comment">// 之后：RequestNavigate(RegionNames.MainRegion, &quot;登录页&quot;);</span><br></code></pre></td></tr></table></figure>
-
-<h3 id="7-一个可以改进的细节：字符串魔数"><a href="#7-一个可以改进的细节：字符串魔数" class="headerlink" title="7. 一个可以改进的细节：字符串魔数"></a>7. 一个可以改进的细节：字符串魔数</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(RegionNames.MainRegion, <span class="hljs-string">&quot;LoginView&quot;</span>);<br></code></pre></td></tr></table></figure>
-
-<p>第一个参数用了常量，很好；第二个参数还是硬编码字符串。同样的思路可以再推一步：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(RegionNames.MainRegion, <span class="hljs-keyword">nameof</span>(LoginView));<br></code></pre></td></tr></table></figure>
-
-<p><code>nameof(LoginView)</code> 在编译期就变成字符串 <code>&quot;LoginView&quot;</code>，好处和常量一样：<strong>视图类改名时它跟着变，不会悄悄失效</strong>。</p>
-<hr>
-<h2 id="五、三种「把视图放进区域」的方式"><a href="#五、三种「把视图放进区域」的方式" class="headerlink" title="五、三种「把视图放进区域」的方式"></a>五、三种「把视图放进区域」的方式</h2><table>
-<thead>
-<tr>
-<th>方式</th>
-<th>代码</th>
-<th>时机</th>
-<th>适用场景</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>绑定式</td>
-<td><code>RegisterViewWithRegion(区域名, typeof(LoginView))</code></td>
-<td>区域一出现就自动填充</td>
-<td>启动就固定的首页</td>
-</tr>
-<tr>
-<td>主动导航</td>
-<td><code>RequestNavigate(区域名, &quot;LoginView&quot;)</code></td>
-<td>由你决定什么时候切</td>
-<td>页面切换、菜单、按钮跳转</td>
-</tr>
-<tr>
-<td>绑定 + 导航混合</td>
-<td>先注册再导航</td>
-<td>视情况</td>
-<td>需要给视图传参数时</td>
-</tr>
-</tbody></table>
-<p>两种方式的差别一句话：<strong>绑定式是「这个位置就显示它」，导航式是「现在跳到它」。</strong></p>
-<p>登录页这种「启动必须出现」的场景，其实两种都行。现在的代码用 <code>OnInitialized</code> + <code>RequestNavigate</code>，好处是后面做「登录成功 → 跳到主界面」时，同一套 API 能直接用。</p>
-<hr>
-<h2 id="六、原来的写法逐行诊断"><a href="#六、原来的写法逐行诊断" class="headerlink" title="六、原来的写法逐行诊断"></a>六、原来的写法逐行诊断</h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ShellViewModel</span> : <span class="hljs-title">BindableBase</span><br>&#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Title =&gt; <span class="hljs-string">&quot;Shell 标题测试&quot;</span>;<br>    <span class="hljs-keyword">private</span> IContainerExtension Container;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">ShellViewModel</span>(<span class="hljs-params">IContainerExtension containerExtension</span>)</span><br>    &#123;<br>        <span class="hljs-keyword">this</span>.Container = containerExtension;<br>        Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(RegionNames.MainRegion, <span class="hljs-string">&quot;LoginView&quot;</span>);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<table>
-<thead>
-<tr>
-<th>行</th>
-<th>问题</th>
-<th>后果</th>
-<th>改法</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>构造函数里 <code>RequestNavigate</code></td>
-<td>时机太早，区域未注册</td>
-<td>导航失败，且常常没有报错</td>
-<td>移到 <code>App.OnInitialized()</code></td>
-</tr>
-<tr>
-<td>注入 <code>IContainerExtension</code> 只为 Resolve</td>
-<td>依赖关系藏在方法体里，视图模型和容器耦合</td>
-<td>难测试、难读</td>
-<td>ViewModel 需要什么就注入什么（如 <code>IRegionManager</code>）</td>
-</tr>
-<tr>
-<td><code>private IContainerExtension Container;</code> 字段命名</td>
-<td>大写开头是属性&#x2F;类型的惯例，私有字段应小写</td>
-<td>只是风格问题，不影响运行</td>
-<td><code>_container</code> 或 <code>container</code></td>
-</tr>
-<tr>
-<td>视图 <code>LoginView</code> 是 <code>Window</code></td>
-<td>窗口不能作为子内容</td>
-<td>即使导航成功也会抛异常</td>
-<td>根元素改成 <code>UserControl</code></td>
-</tr>
-</tbody></table>
-<p>另外那条 <code>LoginView.xaml</code> 的 <code>Window</code> 是<strong>第二个独立的问题</strong>，和时机无关。区域里装的东西必须是能被放进内容容器的元素（<code>UserControl</code>、<code>Grid</code> 等都行），而 <code>Window</code> 是顶层窗口，不能当子控件。判断标准很简单：<strong>这个页面是「一整个窗口」还是「窗口里的一块」？</strong>  后者一律用 <code>UserControl</code>。</p>
-<hr>
-<h2 id="七、现在的正确写法（完整对照）"><a href="#七、现在的正确写法（完整对照）" class="headerlink" title="七、现在的正确写法（完整对照）"></a>七、现在的正确写法（完整对照）</h2><h3 id="App-xaml-cs"><a href="#App-xaml-cs" class="headerlink" title="App.xaml.cs"></a>App.xaml.cs</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">partial</span> <span class="hljs-keyword">class</span> <span class="hljs-title">App</span> : <span class="hljs-title">PrismApplication</span><br>&#123;<br>    <span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> Window <span class="hljs-title">CreateShell</span>()</span><br>    &#123;<br>        <span class="hljs-keyword">return</span> Container.Resolve&lt;Shell&gt;();<br>    &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">RegisterTypes</span>(<span class="hljs-params">IContainerRegistry containerRegistry</span>)</span><br>    &#123;<br>        <span class="hljs-comment">// 让 LoginView 能被导航系统识别，导航名默认就是类型名 &quot;LoginView&quot;</span><br>        containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br>    &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnInitialized</span>()</span><br>    &#123;<br>        <span class="hljs-comment">// 此时区域已注册完毕（窗口还没显示，base 里才 Show）</span><br>        <span class="hljs-keyword">base</span>.OnInitialized();<br><br>        Container.Resolve&lt;IRegionManager&gt;()<br>                 .RequestNavigate(RegionNames.MainRegion, <span class="hljs-keyword">nameof</span>(LoginView));<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<h3 id="ShellViewModel-cs"><a href="#ShellViewModel-cs" class="headerlink" title="ShellViewModel.cs"></a>ShellViewModel.cs</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ShellViewModel</span> : <span class="hljs-title">BindableBase</span><br>&#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Title =&gt; <span class="hljs-string">&quot;Shell 标题测试&quot;</span>;<br>    <span class="hljs-comment">// 构造函数只做准备工作，不碰界面状态</span><br>&#125;<br></code></pre></td></tr></table></figure>
-
-<h3 id="LoginView-xaml（根元素是-UserControl）"><a href="#LoginView-xaml（根元素是-UserControl）" class="headerlink" title="LoginView.xaml（根元素是 UserControl）"></a>LoginView.xaml（根元素是 UserControl）</h3><figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">UserControl</span> <span class="hljs-attr">x:Class</span>=<span class="hljs-string">&quot;LuminaOps.Views.LoginView&quot;</span> <span class="hljs-attr">...</span> <span class="hljs-attr">Background</span>=<span class="hljs-string">&quot;Red&quot;</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">Grid</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">TextBlock</span> <span class="hljs-attr">Text</span>=<span class="hljs-string">&quot;登录页（LoginView）&quot;</span> <span class="hljs-attr">...</span> /&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">Grid</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">UserControl</span>&gt;</span><br></code></pre></td></tr></table></figure>
-
-<hr>
-<h2 id="八、再往后的两个进阶点"><a href="#八、再往后的两个进阶点" class="headerlink" title="八、再往后的两个进阶点"></a>八、再往后的两个进阶点</h2><h3 id="1-从-ViewModel-里发起导航"><a href="#1-从-ViewModel-里发起导航" class="headerlink" title="1. 从 ViewModel 里发起导航"></a>1. 从 ViewModel 里发起导航</h3><p>用户点登录按钮才跳转，用命令：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">LoginViewModel</span> : <span class="hljs-title">BindableBase</span><br>&#123;<br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">LoginViewModel</span>(<span class="hljs-params">IRegionManager regionManager</span>)</span><br>    &#123;<br>        _regionManager = regionManager;<br>        LoginCommand = <span class="hljs-keyword">new</span> DelegateCommand(ExecuteLogin);<br>    &#125;<br><br>    <span class="hljs-keyword">public</span> DelegateCommand LoginCommand &#123; <span class="hljs-keyword">get</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">ExecuteLogin</span>()</span><br>    &#123;<br>        _regionManager.RequestNavigate(RegionNames.MainRegion, <span class="hljs-keyword">nameof</span>(MainView));<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>XAML 里：</p>
-<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;登录&quot;</span> <span class="hljs-attr">Command</span>=<span class="hljs-string">&quot;&#123;Binding LoginCommand&#125;&quot;</span> /&gt;</span><br></code></pre></td></tr></table></figure>
-
-<h3 id="2-视图被导航进区域时，能收到通知"><a href="#2-视图被导航进区域时，能收到通知" class="headerlink" title="2. 视图被导航进区域时，能收到通知"></a>2. 视图被导航进区域时，能收到通知</h3><p>视图的 ViewModel 实现 <code>INavigationAware</code>，就能在「进入&#x2F;返回」时做事：</p>
-<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">LoginViewModel</span> : <span class="hljs-title">BindableBase</span>, <span class="hljs-title">INavigationAware</span><br>&#123;<br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnNavigatedTo</span>(<span class="hljs-params">NavigationContext navigationContext</span>)</span><br>    &#123;<br>        <span class="hljs-comment">// 每次被导航到这里都会触发，适合刷新数据</span><br>    &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> <span class="hljs-title">IsNavigationTarget</span>(<span class="hljs-params">NavigationContext navigationContext</span>)</span> =&gt; <span class="hljs-literal">true</span>;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnNavigatedFrom</span>(<span class="hljs-params">NavigationContext navigationContext</span>)</span><br>    &#123;<br>        <span class="hljs-comment">// 离开这个视图时触发，适合清理</span><br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-<p>这是后面做多页面切换时一定会用到的接口，先记住名字即可。</p>
-<hr>
-<h2 id="九、常见报错与排查"><a href="#九、常见报错与排查" class="headerlink" title="九、常见报错与排查"></a>九、常见报错与排查</h2><table>
-<thead>
-<tr>
-<th>现象</th>
-<th>原因</th>
-<th>排查</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>界面空白，无报错</td>
-<td>导航时机太早 &#x2F; 视图名对不上</td>
-<td>把导航移到 <code>OnInitialized</code>，名字用 <code>nameof</code></td>
-</tr>
-<tr>
-<td>抛「Window 必须是树的根」</td>
-<td>视图用了 <code>Window</code></td>
-<td>改成 <code>UserControl</code></td>
-</tr>
-<tr>
-<td>抛「无法解析 XXX」</td>
-<td>视图没 <code>RegisterForNavigation</code></td>
-<td>检查 <code>RegisterTypes</code></td>
-</tr>
-<tr>
-<td>窗口根本不显示</td>
-<td><code>OnInitialized</code> 忘了 <code>base.OnInitialized()</code></td>
-<td>补上</td>
-</tr>
-<tr>
-<td>区域名对不上</td>
-<td>XAML 与 C# 两处字符串不一致</td>
-<td>统一用 <code>RegionNames</code> 常量</td>
-</tr>
-<tr>
-<td>页面显示但被标题栏压住</td>
-<td>区域控件铺满整块、层级在后</td>
-<td>用 <code>Grid.Row</code> 分区</td>
-</tr>
-</tbody></table>
-<hr>
-<h2 id="十、术语小抄"><a href="#十、术语小抄" class="headerlink" title="十、术语小抄"></a>十、术语小抄</h2><table>
-<thead>
-<tr>
-<th>术语</th>
-<th>含义</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Shell</td>
-<td>外壳窗口，只放骨架（标题栏、区域）</td>
-</tr>
-<tr>
-<td>Region</td>
-<td>区域，界面上的具名插槽</td>
-</tr>
-<tr>
-<td>RegionManager</td>
-<td>管理所有区域的服务，负责登记与导航</td>
-</tr>
-<tr>
-<td><code>UpdateRegions()</code></td>
-<td>扫描 <code>RegionName</code> 附加属性、把区域登记下来的动作</td>
-</tr>
-<tr>
-<td>Service Locator（服务定位）</td>
-<td>通过容器按类型主动取实例，即 <code>Resolve&lt;T&gt;()</code></td>
-</tr>
-<tr>
-<td>构造函数注入</td>
-<td>依赖通过构造参数传进来，由容器负责创建</td>
-</tr>
-<tr>
-<td>模板方法</td>
-<td>框架定义流程、在固定时机调用你重写的方法</td>
-</tr>
-<tr>
-<td><code>INavigationAware</code></td>
-<td>视图进入&#x2F;离开区域时收到通知的接口</td>
-</tr>
-<tr>
-<td>魔数</td>
-<td>代码里直接出现的、没有解释的字符串或数字</td>
-</tr>
-</tbody></table>
-<hr>
-<h2 id="十一、三个动手练习"><a href="#十一、三个动手练习" class="headerlink" title="十一、三个动手练习"></a>十一、三个动手练习</h2><ol>
-<li><strong>验证 base 的作用</strong>：注释掉 <code>base.OnInitialized();</code>，运行。观察窗口是否显示、程序是不是像卡住。再恢复。这一条能让你永远记住基类里藏着 <code>Show()</code>。</li>
-<li><strong>验证时机</strong>：把导航改回 <code>ShellViewModel</code> 的构造函数，同时在 <code>NavigationFailed</code> 上订阅一个回调（或用调试器看 <code>IRegionManager.Regions.Count</code>），观察区域名到底存不存在。亲眼看到「Count 为 0」比看十篇文章都管用。</li>
-<li><strong>两种方式对比</strong>：把 <code>OnInitialized</code> 里的 <code>RequestNavigate</code> 换成 <code>RegisterViewWithRegion(RegionNames.MainRegion, typeof(LoginView))</code>，比较运行效果与代码差异。再想想：如果登录成功后要切到主页，哪种方式更合适。</li>
-</ol>
-]]></content>
-      <categories>
-        <category>WPF</category>
-      </categories>
-      <tags>
-        <tag>Prism</tag>
-        <tag>项目笔记</tag>
       </tags>
   </entry>
   <entry>
@@ -6618,6 +6225,443 @@
       </tags>
   </entry>
   <entry>
+    <title>Prism 启动流程与导航时机详解</title>
+    <url>/posts/fc.html</url>
+    <content><![CDATA[<blockquote>
+<p>这篇笔记回答四个问题：</p>
+<ol>
+<li><code>OnInitialized()</code> 是什么，为什么导航要写在它里面</li>
+<li><code>Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(...)</code> 这行代码到底在做什么</li>
+<li>为什么写在 ShellViewModel 构造函数里就不行</li>
+<li>原来的写法错在哪，正确写法为什么正确</li>
+</ol>
+</blockquote>
+<p>本文对照的是 <strong>Prism.Wpf 8.1.97</strong> 的真实源码，不是凭印象的简化版。</p>
+<hr>
+<h2 id="一、先看现象"><a href="#一、先看现象" class="headerlink" title="一、先看现象"></a>一、先看现象</h2><p>最初的两个文件是这样的：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// ShellViewModel.cs（有问题）</span><br><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">ShellViewModel</span>(<span class="hljs-params">IContainerExtension containerExtension</span>)</span><br>&#123;<br>    <span class="hljs-keyword">this</span>.Container = containerExtension;<br>    Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(RegionNames.MainRegion, <span class="hljs-string">&quot;LoginView&quot;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-comment">&lt;!-- LoginView.xaml（也有问题） --&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">Window</span> <span class="hljs-attr">x:Class</span>=<span class="hljs-string">&quot;LuminaOps.Views.LoginView&quot;</span> <span class="hljs-attr">...</span>&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>运行结果：Shell 窗口出来了，但内容区一片空白，LoginView 没有出现。</p>
+<p>这里其实同时埋了两个独立的坑，任何一个都足以让视图显示不出来：</p>
+<table>
+<thead>
+<tr>
+<th>坑</th>
+<th>位置</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>导航时机太早</td>
+<td><code>ShellViewModel</code> 构造函数</td>
+<td>区域还没注册，导航找不到目标</td>
+</tr>
+<tr>
+<td>视图类型不对</td>
+<td><code>LoginView.xaml</code> 用了 <code>Window</code></td>
+<td>窗口无法作为子内容塞进 ContentControl</td>
+</tr>
+</tbody></table>
+<p>下面逐个说明，重点是第一个——它是理解 Prism 的关键。</p>
+<hr>
+<h2 id="二、Prism-的完整启动时间线"><a href="#二、Prism-的完整启动时间线" class="headerlink" title="二、Prism 的完整启动时间线"></a>二、Prism 的完整启动时间线</h2><h3 id="1-源码里到底发生了什么"><a href="#1-源码里到底发生了什么" class="headerlink" title="1. 源码里到底发生了什么"></a>1. 源码里到底发生了什么</h3><p>Prism 的 <code>PrismApplicationBase</code>（你的 <code>App</code> 继承了它的子类 <code>PrismApplication</code>）里，启动流程是这样的：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnStartup</span>(<span class="hljs-params">StartupEventArgs e</span>)</span><br>&#123;<br>    <span class="hljs-keyword">base</span>.OnStartup(e);<br>    InitializeInternal();<br>&#125;<br><br><span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">InitializeInternal</span>()</span><br>&#123;<br>    ConfigureViewModelLocator();<br>    Initialize();          <span class="hljs-comment">// 真正干活的一步</span><br>    OnInitialized();       <span class="hljs-comment">// 一切都初始化完了才会走到这里</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p><code>Initialize()</code> 里的顺序（节选关键部分）：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">virtual</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Initialize</span>()</span><br>&#123;<br>    <span class="hljs-comment">// 1. 创建容器、注册框架必需类型</span><br>    _containerExtension = ContainerLocator.Current;<br>    RegisterRequiredTypes(_containerExtension);<br><br>    <span class="hljs-comment">// 2. 【你写的】注册业务类型</span><br>    RegisterTypes(_containerExtension);<br>    _containerExtension.FinalizeExtension();<br><br>    <span class="hljs-comment">// 3. 区域适配器、默认行为等配置</span><br>    ConfigureRegionAdapterMappings(regionAdapterMappings);<br>    ConfigureDefaultRegionBehaviors(defaultRegionBehaviors);<br><br>    <span class="hljs-comment">// 4. 【你写的】创建 Shell 窗口</span><br>    <span class="hljs-keyword">var</span> shell = CreateShell();          <span class="hljs-comment">// 这里会 new Shell()，XAML 解析、ViewModel 构造函数都在这一步</span><br><br>    <span class="hljs-keyword">if</span> (shell != <span class="hljs-literal">null</span>)<br>    &#123;<br>        MvvmHelpers.AutowireViewModel(shell);<br>        RegionManager.SetRegionManager(shell, ...);<br>        RegionManager.UpdateRegions();   <span class="hljs-comment">// ★ 区域真正被注册的地方</span><br>        InitializeShell(shell);          <span class="hljs-comment">// MainWindow = shell</span><br>    &#125;<br><br>    <span class="hljs-comment">// 5. 初始化模块</span><br>    InitializeModules();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h3 id="2-把时间线翻译成人话"><a href="#2-把时间线翻译成人话" class="headerlink" title="2. 把时间线翻译成人话"></a>2. 把时间线翻译成人话</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><code class="hljs plaintext">① 程序启动<br>      |<br>② 创建容器，注册框架类型<br>      |<br>③ 你写的 RegisterTypes() 执行            ← RegisterForNavigation&lt;LoginView&gt;() 在这<br>      |<br>④ 你写的 CreateShell() 执行<br>      |-- new Shell()<br>      |     |-- 解析 Shell.xaml<br>      |     |-- 遇到 AutoWireViewModel=&quot;True&quot;<br>      |     |-- 创建 ShellViewModel ★ 构造函数在这里执行<br>      |     |-- 继续往下解析，ContentControl 被创建出来<br>      |<br>⑤ RegionManager.UpdateRegions()          ← ★ 区域在这里才真正注册<br>      |<br>⑥ InitializeShell()  → MainWindow = shell<br>      |<br>⑦ InitializeModules()<br>      |<br>⑧ OnInitialized()                        ← 你写的导航放这里<br>      |-- base.OnInitialized() → MainWindow?.Show()   ← 窗口在这里才显示<br>      |-- RequestNavigate(...) → 视图被塞进区域<br></code></pre></td></tr></table></figure>
+
+<p><strong>关键点全部集中在 ④⑤⑧ 三行的先后关系上：</strong></p>
+<ul>
+<li>ViewModel 的构造函数在 ④，<strong>比区域注册（⑤）早</strong>。</li>
+<li>区域注册在 ⑤，<strong>比 OnInitialized（⑧）早</strong>。</li>
+</ul>
+<p>所以构造函数里导航必然失败，OnInitialized 里导航必然成功。</p>
+<h3 id="3-一个容易忽略的细节"><a href="#3-一个容易忽略的细节" class="headerlink" title="3. 一个容易忽略的细节"></a>3. 一个容易忽略的细节</h3><p><code>OnInitialized()</code> 触发的时候，<strong>窗口其实还没显示</strong>。因为 Prism 的基类实现是这样的：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">virtual</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnInitialized</span>()</span><br>&#123;<br>    MainWindow?.Show();     <span class="hljs-comment">// 窗口在这里才真正显示出来</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这反而是一件好事：你在 <code>base.OnInitialized()</code> 之后导航，视图会被填进去，然后窗口第一次显示就已经是登录页了，不会出现「先白一下再跳转」的闪烁。</p>
+<hr>
+<h2 id="三、为什么构造函数里导航不行"><a href="#三、为什么构造函数里导航不行" class="headerlink" title="三、为什么构造函数里导航不行"></a>三、为什么构造函数里导航不行</h2><h3 id="1-时序对比"><a href="#1-时序对比" class="headerlink" title="1. 时序对比"></a>1. 时序对比</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 写法 A：构造函数里导航（错误）</span><br><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">ShellViewModel</span>(<span class="hljs-params">IRegionManager rm</span>)</span><br>&#123;<br>    <span class="hljs-comment">// 此刻 Shell.xaml 只解析到 Window 这一层，</span><br>    <span class="hljs-comment">// 后面的 ContentControl 连对象都还没创建，</span><br>    <span class="hljs-comment">// 更别说被登记成区域了</span><br>    rm.RequestNavigate(<span class="hljs-string">&quot;MainRegion&quot;</span>, <span class="hljs-string">&quot;LoginView&quot;</span>);   <span class="hljs-comment">// -&gt; 区域不存在</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-comment">// 写法 B：OnInitialized 里导航（正确）</span><br><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnInitialized</span>()</span><br>&#123;<br>    <span class="hljs-keyword">base</span>.OnInitialized();<br>    <span class="hljs-comment">// 此刻 UpdateRegions() 早就跑完了，</span><br>    <span class="hljs-comment">// &quot;MainRegion&quot; -&gt; ContentControl 的登记已经建好</span><br>    Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(<span class="hljs-string">&quot;MainRegion&quot;</span>, <span class="hljs-string">&quot;LoginView&quot;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h3 id="2-为什么这个错误特别难查"><a href="#2-为什么这个错误特别难查" class="headerlink" title="2. 为什么这个错误特别难查"></a>2. 为什么这个错误特别难查</h3><p>因为它<strong>很可能一声不响</strong>。</p>
+<p>Prism 的导航失败不会直接抛到你脸上，而是走 <code>NavigationFailed</code> 事件。没人订阅这个事件，失败信息就飘走了。你看到的只有「界面空白」，没有任何报错信息。</p>
+<p>这类「没有报错的失败」是最难排查的，所以真正要记住的不是某个 API，而是一条判断方法：</p>
+<blockquote>
+<p><strong>凡是依赖界面状态的代码（导航、找控件、改元素），都不能放在 ViewModel 的构造函数里。</strong><br>构造函数只该做「不依赖外界」的准备工作：赋值、初始化集合、算初始值。</p>
+</blockquote>
+<h3 id="3-那-ViewModel-里到底能不能导航"><a href="#3-那-ViewModel-里到底能不能导航" class="headerlink" title="3. 那 ViewModel 里到底能不能导航"></a>3. 那 ViewModel 里到底能不能导航</h3><p>能，但不是构造函数。ViewModel 里导航的典型场景是「用户点了按钮」：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">LoginViewModel</span> : <span class="hljs-title">BindableBase</span><br>&#123;<br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">LoginViewModel</span>(<span class="hljs-params">IRegionManager regionManager</span>)   <span class="hljs-comment">// 构造函数注入依赖</span></span><br>    &#123;<br>        _regionManager = regionManager;<br>        LoginCommand = <span class="hljs-keyword">new</span> DelegateCommand(OnLogin);       <span class="hljs-comment">// 只准备命令，不导航</span><br>    &#125;<br><br>    <span class="hljs-keyword">public</span> DelegateCommand LoginCommand &#123; <span class="hljs-keyword">get</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnLogin</span>()</span><br>    &#123;<br>        <span class="hljs-comment">// 只有用户点了，才导航。这时候界面早就准备好了</span><br>        _regionManager.RequestNavigate(RegionNames.MainRegion, <span class="hljs-string">&quot;MainView&quot;</span>);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="四、逐段拆解那两行代码"><a href="#四、逐段拆解那两行代码" class="headerlink" title="四、逐段拆解那两行代码"></a>四、逐段拆解那两行代码</h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnInitialized</span>()</span><br>&#123;<br>    <span class="hljs-keyword">base</span>.OnInitialized();<br>    Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(RegionNames.MainRegion, <span class="hljs-string">&quot;LoginView&quot;</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h3 id="1-protected-override-void-OnInitialized"><a href="#1-protected-override-void-OnInitialized" class="headerlink" title="1. protected override void OnInitialized()"></a>1. <code>protected override void OnInitialized()</code></h3><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>protected</code></td>
+<td>只能被子类访问，Prism 设计成这个样子，因为它属于「框架回调」而不是给外部调的</td>
+</tr>
+<tr>
+<td><code>override</code></td>
+<td>覆写基类的虚方法。基类里已经有一个空的&#x2F;默认的实现，你写的是「在它那个时机插入自己的代码」</td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td>没有返回值</td>
+</tr>
+<tr>
+<td><code>OnInitialized</code></td>
+<td>方法名，「初始化完成」的意思。由 Prism 在启动流程末尾自动调用</td>
+</tr>
+</tbody></table>
+<p><strong>它不是事件，是模板方法。</strong>  框架提供「时机」，你填「内容」。这也是为什么你不需要在任何地方调用它——Prism 的 <code>InitializeInternal()</code> 会替你调。</p>
+<p>可以重写的方法不止这一个，它们是同一条流水线上的「预留插槽」：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>时机</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CreateContainerExtension()</code></td>
+<td>最早</td>
+<td>换用别的 DI 容器</td>
+</tr>
+<tr>
+<td><code>RegisterTypes(IContainerRegistry)</code></td>
+<td>注册阶段</td>
+<td>注册服务、<code>RegisterForNavigation</code></td>
+</tr>
+<tr>
+<td><code>CreateShell()</code></td>
+<td>创建主窗口</td>
+<td><code>Container.Resolve&lt;Shell&gt;()</code></td>
+</tr>
+<tr>
+<td><code>InitializeShell(Window)</code></td>
+<td>窗口已创建</td>
+<td>极少重写，默认只设 <code>MainWindow</code></td>
+</tr>
+<tr>
+<td><code>OnInitialized()</code></td>
+<td>全部初始化完成</td>
+<td>首次导航、加载初始数据</td>
+</tr>
+</tbody></table>
+<h3 id="2-base-OnInitialized-为什么必须写"><a href="#2-base-OnInitialized-为什么必须写" class="headerlink" title="2. base.OnInitialized() 为什么必须写"></a>2. <code>base.OnInitialized()</code> 为什么必须写</h3><p>因为基类里那一行是<strong>显示窗口</strong>：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">virtual</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnInitialized</span>()</span><br>&#123;<br>    MainWindow?.Show();<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>你写了 <code>override</code>，就等于把这行覆盖掉了。如果只写自己的导航、忘了 <code>base.OnInitialized()</code>，窗口会创建成功、区域也注册好了、视图也塞进去了——<strong>但窗口永远不会显示</strong>，程序看起来像卡死。</p>
+<p>这条排查经验值得记住：覆盖框架的虚方法时，先看一眼基类做了什么，再决定要不要调用 <code>base</code>。</p>
+<h3 id="3-Container-是什么"><a href="#3-Container-是什么" class="headerlink" title="3. Container 是什么"></a>3. <code>Container</code> 是什么</h3><p><code>Container</code> 是 <code>PrismApplicationBase</code> 上的一个属性：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> IContainerProvider Container =&gt; _containerExtension;<br></code></pre></td></tr></table></figure>
+
+<ul>
+<li>类型是 <code>IContainerProvider</code>，本质是「依赖注入容器的统一入口」。</li>
+<li>它是 <code>PrismApplication</code>（也就是你的 <code>App</code> 类）自带的属性，所以在 <code>App</code> 里可以直接用，不需要额外注入。</li>
+<li>在别的类里就没有这个属性了，必须通过构造函数注入 <code>IContainerExtension</code> 或别的服务——这也解释了为什么之前的 ShellViewModel 要写一个带参数的构造函数。</li>
+</ul>
+<h3 id="4-Resolve-是什么"><a href="#4-Resolve-是什么" class="headerlink" title="4. .Resolve&lt;IRegionManager&gt;() 是什么"></a>4. <code>.Resolve&lt;IRegionManager&gt;()</code> 是什么</h3><p><code>Resolve&lt;T&gt;()</code> 是<strong>服务定位</strong>：告诉容器「按类型给我一个实例」。</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">Container.Resolve&lt;IRegionManager&gt;()<br></code></pre></td></tr></table></figure>
+
+<p>等价于「把 <code>IRegionManager</code> 的实现类创建好（或取出已有的单例）交给我」。</p>
+<p><code>IRegionManager</code> 是 Prism 的区域管理器接口，职责很清晰：</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>方法</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>登记视图</td>
+<td><code>RegisterViewWithRegion</code></td>
+<td>视图和区域绑死，区域出现就填充</td>
+</tr>
+<tr>
+<td>导航</td>
+<td><code>RequestNavigate</code></td>
+<td>按名字把视图导航进区域，可带参数</td>
+</tr>
+<tr>
+<td>查区域</td>
+<td><code>Regions</code>、<code>RegionsOf</code></td>
+<td>拿到区域对象本身</td>
+</tr>
+</tbody></table>
+<p>注意这里是<strong>接口</strong>，不是具体类。Prism 默认注册的是 <code>RegionManager</code> 的实现，但你的代码只认接口——将来换实现不用改代码。</p>
+<h3 id="5-为什么这里用-Resolve，而-ViewModel-里却用构造函数注入"><a href="#5-为什么这里用-Resolve，而-ViewModel-里却用构造函数注入" class="headerlink" title="5. 为什么这里用 Resolve，而 ViewModel 里却用构造函数注入"></a>5. 为什么这里用 Resolve，而 ViewModel 里却用构造函数注入</h3><p>两种都叫「拿到依赖」，但适用场景不同：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>服务定位 <code>Resolve</code></th>
+<th>构造函数注入</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>写法</td>
+<td><code>container.Resolve&lt;IX&gt;()</code></td>
+<td><code>MyClass(IX x)</code></td>
+</tr>
+<tr>
+<td>依赖是否写在表面上</td>
+<td>否，藏在方法体里</td>
+<td>是，构造函数签名一目了然</td>
+</tr>
+<tr>
+<td>适合谁</td>
+<td>框架层、启动代码、实在没有别的地方能注入时</td>
+<td>业务类（ViewModel、Service）</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>依赖关系隐蔽，测试时不好替换</td>
+<td>类多了要写很多构造函数参数</td>
+</tr>
+</tbody></table>
+<p>经验法则：<strong>能注入就注入，实在不好注入才 Resolve</strong>。</p>
+<p><code>App.OnInitialized</code> 是启动流程的末端，没有「被别人注入」的入口，所以这里 Resolve 是合理的。而 ViewModel 由容器创建，天然支持构造函数注入，就应该注入。</p>
+<h3 id="6-RequestNavigate-的两个参数"><a href="#6-RequestNavigate-的两个参数" class="headerlink" title="6. RequestNavigate 的两个参数"></a>6. <code>RequestNavigate</code> 的两个参数</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">RequestNavigate(RegionNames.MainRegion, <span class="hljs-string">&quot;LoginView&quot;</span>);<br><span class="hljs-comment">//                ↑ 区域名              ↑ 视图名</span><br></code></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一个</td>
+<td><code>string</code></td>
+<td>目标区域的名字，必须和 XAML 里 <code>RegionName</code> 的字符串一致</td>
+</tr>
+<tr>
+<td>第二个</td>
+<td><code>string</code> &#x2F; <code>Uri</code></td>
+<td>要显示的视图的名字，默认就是类型名</td>
+</tr>
+</tbody></table>
+<p><strong>第二个参数里的 <code>&quot;LoginView&quot;</code> 是从哪来的？</strong>  来自这一行注册：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br></code></pre></td></tr></table></figure>
+
+<p><code>RegisterForNavigation&lt;T&gt;()</code> 做了两件事：</p>
+<ol>
+<li>把 <code>LoginView</code> 注册进容器，需要时能创建出来。</li>
+<li>给它在导航系统里起了个名字，<strong>默认就是类型名 <code>&quot;LoginView&quot;</code></strong> 。</li>
+</ol>
+<p>如果想自己命名，可以传第二个参数：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">containerRegistry.RegisterForNavigation&lt;LoginView&gt;(<span class="hljs-string">&quot;登录页&quot;</span>);<br><span class="hljs-comment">// 之后：RequestNavigate(RegionNames.MainRegion, &quot;登录页&quot;);</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="7-一个可以改进的细节：字符串魔数"><a href="#7-一个可以改进的细节：字符串魔数" class="headerlink" title="7. 一个可以改进的细节：字符串魔数"></a>7. 一个可以改进的细节：字符串魔数</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(RegionNames.MainRegion, <span class="hljs-string">&quot;LoginView&quot;</span>);<br></code></pre></td></tr></table></figure>
+
+<p>第一个参数用了常量，很好；第二个参数还是硬编码字符串。同样的思路可以再推一步：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp">Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(RegionNames.MainRegion, <span class="hljs-keyword">nameof</span>(LoginView));<br></code></pre></td></tr></table></figure>
+
+<p><code>nameof(LoginView)</code> 在编译期就变成字符串 <code>&quot;LoginView&quot;</code>，好处和常量一样：<strong>视图类改名时它跟着变，不会悄悄失效</strong>。</p>
+<hr>
+<h2 id="五、三种「把视图放进区域」的方式"><a href="#五、三种「把视图放进区域」的方式" class="headerlink" title="五、三种「把视图放进区域」的方式"></a>五、三种「把视图放进区域」的方式</h2><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>代码</th>
+<th>时机</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>绑定式</td>
+<td><code>RegisterViewWithRegion(区域名, typeof(LoginView))</code></td>
+<td>区域一出现就自动填充</td>
+<td>启动就固定的首页</td>
+</tr>
+<tr>
+<td>主动导航</td>
+<td><code>RequestNavigate(区域名, &quot;LoginView&quot;)</code></td>
+<td>由你决定什么时候切</td>
+<td>页面切换、菜单、按钮跳转</td>
+</tr>
+<tr>
+<td>绑定 + 导航混合</td>
+<td>先注册再导航</td>
+<td>视情况</td>
+<td>需要给视图传参数时</td>
+</tr>
+</tbody></table>
+<p>两种方式的差别一句话：<strong>绑定式是「这个位置就显示它」，导航式是「现在跳到它」。</strong></p>
+<p>登录页这种「启动必须出现」的场景，其实两种都行。现在的代码用 <code>OnInitialized</code> + <code>RequestNavigate</code>，好处是后面做「登录成功 → 跳到主界面」时，同一套 API 能直接用。</p>
+<hr>
+<h2 id="六、原来的写法逐行诊断"><a href="#六、原来的写法逐行诊断" class="headerlink" title="六、原来的写法逐行诊断"></a>六、原来的写法逐行诊断</h2><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ShellViewModel</span> : <span class="hljs-title">BindableBase</span><br>&#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Title =&gt; <span class="hljs-string">&quot;Shell 标题测试&quot;</span>;<br>    <span class="hljs-keyword">private</span> IContainerExtension Container;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">ShellViewModel</span>(<span class="hljs-params">IContainerExtension containerExtension</span>)</span><br>    &#123;<br>        <span class="hljs-keyword">this</span>.Container = containerExtension;<br>        Container.Resolve&lt;IRegionManager&gt;().RequestNavigate(RegionNames.MainRegion, <span class="hljs-string">&quot;LoginView&quot;</span>);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>行</th>
+<th>问题</th>
+<th>后果</th>
+<th>改法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>构造函数里 <code>RequestNavigate</code></td>
+<td>时机太早，区域未注册</td>
+<td>导航失败，且常常没有报错</td>
+<td>移到 <code>App.OnInitialized()</code></td>
+</tr>
+<tr>
+<td>注入 <code>IContainerExtension</code> 只为 Resolve</td>
+<td>依赖关系藏在方法体里，视图模型和容器耦合</td>
+<td>难测试、难读</td>
+<td>ViewModel 需要什么就注入什么（如 <code>IRegionManager</code>）</td>
+</tr>
+<tr>
+<td><code>private IContainerExtension Container;</code> 字段命名</td>
+<td>大写开头是属性&#x2F;类型的惯例，私有字段应小写</td>
+<td>只是风格问题，不影响运行</td>
+<td><code>_container</code> 或 <code>container</code></td>
+</tr>
+<tr>
+<td>视图 <code>LoginView</code> 是 <code>Window</code></td>
+<td>窗口不能作为子内容</td>
+<td>即使导航成功也会抛异常</td>
+<td>根元素改成 <code>UserControl</code></td>
+</tr>
+</tbody></table>
+<p>另外那条 <code>LoginView.xaml</code> 的 <code>Window</code> 是<strong>第二个独立的问题</strong>，和时机无关。区域里装的东西必须是能被放进内容容器的元素（<code>UserControl</code>、<code>Grid</code> 等都行），而 <code>Window</code> 是顶层窗口，不能当子控件。判断标准很简单：<strong>这个页面是「一整个窗口」还是「窗口里的一块」？</strong>  后者一律用 <code>UserControl</code>。</p>
+<hr>
+<h2 id="七、现在的正确写法（完整对照）"><a href="#七、现在的正确写法（完整对照）" class="headerlink" title="七、现在的正确写法（完整对照）"></a>七、现在的正确写法（完整对照）</h2><h3 id="App-xaml-cs"><a href="#App-xaml-cs" class="headerlink" title="App.xaml.cs"></a>App.xaml.cs</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">partial</span> <span class="hljs-keyword">class</span> <span class="hljs-title">App</span> : <span class="hljs-title">PrismApplication</span><br>&#123;<br>    <span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> Window <span class="hljs-title">CreateShell</span>()</span><br>    &#123;<br>        <span class="hljs-keyword">return</span> Container.Resolve&lt;Shell&gt;();<br>    &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">RegisterTypes</span>(<span class="hljs-params">IContainerRegistry containerRegistry</span>)</span><br>    &#123;<br>        <span class="hljs-comment">// 让 LoginView 能被导航系统识别，导航名默认就是类型名 &quot;LoginView&quot;</span><br>        containerRegistry.RegisterForNavigation&lt;LoginView&gt;();<br>    &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">protected</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnInitialized</span>()</span><br>    &#123;<br>        <span class="hljs-comment">// 此时区域已注册完毕（窗口还没显示，base 里才 Show）</span><br>        <span class="hljs-keyword">base</span>.OnInitialized();<br><br>        Container.Resolve&lt;IRegionManager&gt;()<br>                 .RequestNavigate(RegionNames.MainRegion, <span class="hljs-keyword">nameof</span>(LoginView));<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h3 id="ShellViewModel-cs"><a href="#ShellViewModel-cs" class="headerlink" title="ShellViewModel.cs"></a>ShellViewModel.cs</h3><figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ShellViewModel</span> : <span class="hljs-title">BindableBase</span><br>&#123;<br>    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Title =&gt; <span class="hljs-string">&quot;Shell 标题测试&quot;</span>;<br>    <span class="hljs-comment">// 构造函数只做准备工作，不碰界面状态</span><br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h3 id="LoginView-xaml（根元素是-UserControl）"><a href="#LoginView-xaml（根元素是-UserControl）" class="headerlink" title="LoginView.xaml（根元素是 UserControl）"></a>LoginView.xaml（根元素是 UserControl）</h3><figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">UserControl</span> <span class="hljs-attr">x:Class</span>=<span class="hljs-string">&quot;LuminaOps.Views.LoginView&quot;</span> <span class="hljs-attr">...</span> <span class="hljs-attr">Background</span>=<span class="hljs-string">&quot;Red&quot;</span>&gt;</span><br>    <span class="hljs-tag">&lt;<span class="hljs-name">Grid</span>&gt;</span><br>        <span class="hljs-tag">&lt;<span class="hljs-name">TextBlock</span> <span class="hljs-attr">Text</span>=<span class="hljs-string">&quot;登录页（LoginView）&quot;</span> <span class="hljs-attr">...</span> /&gt;</span><br>    <span class="hljs-tag">&lt;/<span class="hljs-name">Grid</span>&gt;</span><br><span class="hljs-tag">&lt;/<span class="hljs-name">UserControl</span>&gt;</span><br></code></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="八、再往后的两个进阶点"><a href="#八、再往后的两个进阶点" class="headerlink" title="八、再往后的两个进阶点"></a>八、再往后的两个进阶点</h2><h3 id="1-从-ViewModel-里发起导航"><a href="#1-从-ViewModel-里发起导航" class="headerlink" title="1. 从 ViewModel 里发起导航"></a>1. 从 ViewModel 里发起导航</h3><p>用户点登录按钮才跳转，用命令：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">LoginViewModel</span> : <span class="hljs-title">BindableBase</span><br>&#123;<br>    <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> IRegionManager _regionManager;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">LoginViewModel</span>(<span class="hljs-params">IRegionManager regionManager</span>)</span><br>    &#123;<br>        _regionManager = regionManager;<br>        LoginCommand = <span class="hljs-keyword">new</span> DelegateCommand(ExecuteLogin);<br>    &#125;<br><br>    <span class="hljs-keyword">public</span> DelegateCommand LoginCommand &#123; <span class="hljs-keyword">get</span>; &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">ExecuteLogin</span>()</span><br>    &#123;<br>        _regionManager.RequestNavigate(RegionNames.MainRegion, <span class="hljs-keyword">nameof</span>(MainView));<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>XAML 里：</p>
+<figure class="highlight xml"><table><tr><td class="code"><pre><code class="hljs xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">Content</span>=<span class="hljs-string">&quot;登录&quot;</span> <span class="hljs-attr">Command</span>=<span class="hljs-string">&quot;&#123;Binding LoginCommand&#125;&quot;</span> /&gt;</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="2-视图被导航进区域时，能收到通知"><a href="#2-视图被导航进区域时，能收到通知" class="headerlink" title="2. 视图被导航进区域时，能收到通知"></a>2. 视图被导航进区域时，能收到通知</h3><p>视图的 ViewModel 实现 <code>INavigationAware</code>，就能在「进入&#x2F;返回」时做事：</p>
+<figure class="highlight csharp"><table><tr><td class="code"><pre><code class="hljs csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">LoginViewModel</span> : <span class="hljs-title">BindableBase</span>, <span class="hljs-title">INavigationAware</span><br>&#123;<br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnNavigatedTo</span>(<span class="hljs-params">NavigationContext navigationContext</span>)</span><br>    &#123;<br>        <span class="hljs-comment">// 每次被导航到这里都会触发，适合刷新数据</span><br>    &#125;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> <span class="hljs-title">IsNavigationTarget</span>(<span class="hljs-params">NavigationContext navigationContext</span>)</span> =&gt; <span class="hljs-literal">true</span>;<br><br>    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnNavigatedFrom</span>(<span class="hljs-params">NavigationContext navigationContext</span>)</span><br>    &#123;<br>        <span class="hljs-comment">// 离开这个视图时触发，适合清理</span><br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这是后面做多页面切换时一定会用到的接口，先记住名字即可。</p>
+<hr>
+<h2 id="九、常见报错与排查"><a href="#九、常见报错与排查" class="headerlink" title="九、常见报错与排查"></a>九、常见报错与排查</h2><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>排查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>界面空白，无报错</td>
+<td>导航时机太早 &#x2F; 视图名对不上</td>
+<td>把导航移到 <code>OnInitialized</code>，名字用 <code>nameof</code></td>
+</tr>
+<tr>
+<td>抛「Window 必须是树的根」</td>
+<td>视图用了 <code>Window</code></td>
+<td>改成 <code>UserControl</code></td>
+</tr>
+<tr>
+<td>抛「无法解析 XXX」</td>
+<td>视图没 <code>RegisterForNavigation</code></td>
+<td>检查 <code>RegisterTypes</code></td>
+</tr>
+<tr>
+<td>窗口根本不显示</td>
+<td><code>OnInitialized</code> 忘了 <code>base.OnInitialized()</code></td>
+<td>补上</td>
+</tr>
+<tr>
+<td>区域名对不上</td>
+<td>XAML 与 C# 两处字符串不一致</td>
+<td>统一用 <code>RegionNames</code> 常量</td>
+</tr>
+<tr>
+<td>页面显示但被标题栏压住</td>
+<td>区域控件铺满整块、层级在后</td>
+<td>用 <code>Grid.Row</code> 分区</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="十、术语小抄"><a href="#十、术语小抄" class="headerlink" title="十、术语小抄"></a>十、术语小抄</h2><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shell</td>
+<td>外壳窗口，只放骨架（标题栏、区域）</td>
+</tr>
+<tr>
+<td>Region</td>
+<td>区域，界面上的具名插槽</td>
+</tr>
+<tr>
+<td>RegionManager</td>
+<td>管理所有区域的服务，负责登记与导航</td>
+</tr>
+<tr>
+<td><code>UpdateRegions()</code></td>
+<td>扫描 <code>RegionName</code> 附加属性、把区域登记下来的动作</td>
+</tr>
+<tr>
+<td>Service Locator（服务定位）</td>
+<td>通过容器按类型主动取实例，即 <code>Resolve&lt;T&gt;()</code></td>
+</tr>
+<tr>
+<td>构造函数注入</td>
+<td>依赖通过构造参数传进来，由容器负责创建</td>
+</tr>
+<tr>
+<td>模板方法</td>
+<td>框架定义流程、在固定时机调用你重写的方法</td>
+</tr>
+<tr>
+<td><code>INavigationAware</code></td>
+<td>视图进入&#x2F;离开区域时收到通知的接口</td>
+</tr>
+<tr>
+<td>魔数</td>
+<td>代码里直接出现的、没有解释的字符串或数字</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="十一、三个动手练习"><a href="#十一、三个动手练习" class="headerlink" title="十一、三个动手练习"></a>十一、三个动手练习</h2><ol>
+<li><strong>验证 base 的作用</strong>：注释掉 <code>base.OnInitialized();</code>，运行。观察窗口是否显示、程序是不是像卡住。再恢复。这一条能让你永远记住基类里藏着 <code>Show()</code>。</li>
+<li><strong>验证时机</strong>：把导航改回 <code>ShellViewModel</code> 的构造函数，同时在 <code>NavigationFailed</code> 上订阅一个回调（或用调试器看 <code>IRegionManager.Regions.Count</code>），观察区域名到底存不存在。亲眼看到「Count 为 0」比看十篇文章都管用。</li>
+<li><strong>两种方式对比</strong>：把 <code>OnInitialized</code> 里的 <code>RequestNavigate</code> 换成 <code>RegisterViewWithRegion(RegionNames.MainRegion, typeof(LoginView))</code>，比较运行效果与代码差异。再想想：如果登录成功后要切到主页，哪种方式更合适。</li>
+</ol>
+]]></content>
+      <categories>
+        <category>WPF</category>
+      </categories>
+      <tags>
+        <tag>Prism</tag>
+        <tag>项目笔记</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>WPF 图标按钮样式逐行解析</title>
     <url>/posts/3ee8.html</url>
     <content><![CDATA[<p><span class="sy-block sy-block-warning">这个是因为起初我在写自定义控件样式的时候 ，并不太了解 ，然后还是看着视频和查阅资料的时候才明白 ，所以写篇文章记录下</span></p>
@@ -7174,6 +7218,25 @@
       </tags>
   </entry>
   <entry>
+    <title>软件设置开机自启</title>
+    <url>/posts/7e40.html</url>
+    <content><![CDATA[<ol>
+<li>按下 <code>Win + R</code>，输入 <code>shell:startup</code> 并回车，打开当前用户的启动文件夹。</li>
+<li>将你的 C# 程序的<strong>快捷方式</strong>拖入该文件夹即可。</li>
+<li>如果你希望<strong>所有用户</strong>登录时都启动，可以按 <code>Win + R</code> 输入 <code>shell:common startup</code>，将快捷方式放入公共启动文件夹。</li>
+</ol>
+<blockquote>
+<p><strong>注意</strong>：通过此方式启动的程序，如果包含可见窗口，开机后窗口会直接弹出，无法在后台静默运行</p>
+</blockquote>
+]]></content>
+      <categories>
+        <category>经验分享</category>
+      </categories>
+      <tags>
+        <tag>项目笔记</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>周末小记</title>
     <url>/posts/2881.html</url>
     <content><![CDATA[<p><span class="sy-block sy-block-warning">本周是双休：2026-11-13 - 2026-11-15</span></p>
@@ -7199,25 +7262,6 @@
       <tags>
         <tag>随记</tag>
         <tag>轻语</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>软件设置开机自启</title>
-    <url>/posts/7e40.html</url>
-    <content><![CDATA[<ol>
-<li>按下 <code>Win + R</code>，输入 <code>shell:startup</code> 并回车，打开当前用户的启动文件夹。</li>
-<li>将你的 C# 程序的<strong>快捷方式</strong>拖入该文件夹即可。</li>
-<li>如果你希望<strong>所有用户</strong>登录时都启动，可以按 <code>Win + R</code> 输入 <code>shell:common startup</code>，将快捷方式放入公共启动文件夹。</li>
-</ol>
-<blockquote>
-<p><strong>注意</strong>：通过此方式启动的程序，如果包含可见窗口，开机后窗口会直接弹出，无法在后台静默运行</p>
-</blockquote>
-]]></content>
-      <categories>
-        <category>经验分享</category>
-      </categories>
-      <tags>
-        <tag>项目笔记</tag>
       </tags>
   </entry>
   <entry>
@@ -7263,59 +7307,6 @@
       </categories>
       <tags>
         <tag>随记</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>送给自己的礼物</title>
-    <url>/posts/3bdf.html</url>
-    <content><![CDATA[<div class="hbe hbe-container" id="hexo-blog-encrypt"
-     data-hbe-format="4"
-     data-wpm="抱歉, 这个密码看着不太对, 请再试试."
-     data-whm="抱歉, 这个密码看着不太对, 请再试试."
-     data-salt="1ac27de5131f8565aab0138464ec4263b7715bf3046315de0f2767b2f3c2359c"
-     data-nonce="44fe9b8d37d53d33740bb5eb"
-     data-kdf-iterations="600000"
-     data-auto-save="true">
-  <script id="hbeData" type="hbeData">
-    8cd87ec23a197975edf8fc270e98e023cf4884b3d8de10d5d14ffa42acca8cada5a5545105cdf06e70e402daf8eb6c375aa33b4927329e84080f2ae71aefe175f878614cd52feb79276a0dc822098035b4d718ea5fc4a09bded5beea4cf9ad190e0f82e580131bc044f24efe5669af772522cf0ee3eea32b3593e64f6b017db0de532dad80b575f9773f88bca34f6113aa8fc72e089a5c9b37cbcb9eb7d4d3411c218c0a14ac28ca7ff03d3956f7b7833e3edbe55c4eacb839071aeb38608aa7536a35faead18321ca33fe7597601c97496d90b2a616c9c4a163a2b2f9e11850a01e25f2d10fcdac1166b9779c07f9ad387649c6982f6bd57248fbdc18b3682b833ca3eb44d6238e6f4fb4a40f7d17469d8454c53e89f4f7fc39c1396abcc67ef51f6ea69fa4ee7073ffc386e0b050323a13b3bbf5c21f8b617009b590204594e0d441b301bb56e2b3c2010bf639a7a820d80d4d0c9c03f87ed6f4ee4a3a954b3c76d197fea720c789758b15bf003eaf3eac08cbe870beba853af7b8ce14a0e91833fab505a0eaef17e5df3eb5a8d6a6dea87c49b7c2408dce229dc37b0bb9dc02f783da23e9c2e7842457b02c4cea163456210bbfbc77cd954bd136c34a5c182d1848faa7e5dfec1a1438ef900adbf779f3a83054130e637c7d024f91d23591fcec17ccd1647021da143c91ef475bac3c44809b15fdaddd3940c27d73df35052525ae78ae565a67845d026cc96fcd78bae0e9ad881329b6baa3a3c81759ffd69e8f965bbff8bffb97a4f20b73c4d3f2f74138489f764eda09f2181a16267f3be4f1a248be9d328285101cd823bb7c1f99e053c1a883e4a87ad751e3598135ffc7f3da230d48dbb9a1df2c357d0216d702f161e0883e544960c8f85b7a3a320cc664fd52faf5f265c51703331335c678ac686f38298be248d0c271cfa3f51a21c96dff69e8efdd33c0b0d8040ce437207f95e8a6f4bc8f62840661d75e97ee89128013ae296d09552cf68206c8caa5a78535357c2ca86833511595342839735747c868edb8abb478a3aa6407dac90f712dabb5352fd9744933b8b86ae6245439fac6f14dc866615e6f79a94b67d68c937fc8bd1f17129336edec1852db1b26713218d0405b9cbb589176c76ea11020921c4186191cf7b46b28159647e8b564677c24b588ea0e21e408bb005349fb003d4c87936e7d2eb6dd5985010582b0238d85b1e9d1867aa2873e3601f92e8e3ae05f844b2a582cc415abdb564f55ddfff40b80dedf0ca4447423131cea93670fe2124ba62ab7b52036ca0c8fcd30c8265fa8f1e2390e714e120bd606d91a7ac8299285e81d7f0a03060f5722acf3c4001022b8b012db001fc8424d5dc9ac2fba6b5d241d549a7d68e211060122a8569571d5c7312a34a8868f2229b98f81b9742fd2f72b9a79b25fa793f18cd52e9e8918893df4de3c78e1e4b55ddf3d4bee1287a1b8674846c980aefe97d8c4dabb643beced1e8b31cbe82fe50e085b328ba59aad82bca4d1f4879845338e5431125260dc9b3b627c4ee2b07a990d1be98494eeceaafc271ce3abff897fcd954490ab85e2c9afb5c4c639ceebad54c4bef7fd5b1ccc55811503ee02309e0fb23d3f964e2212f945783ceb53cc2cb9fbb1d8d36cdd7ddfa1841b8a0ff9541371b3d7ed906839e00ca08c46500809ec12fc60cec8c954ead18990d1f9d5df22e89bffb77ea90a2f3ad3c120772452667d569ed0c74384abee99bc318aea743bce02bfaad38551e335f7b726c42ce7d2230b91e751f0f92dd179e9301b7adb177040f7d0bf544ad71f1c82d4c057e2f4993d1295e84300468666777f2f2a4ac57877e0a46764af1dfa2f0285e89dc0055de78c5d71ed5f10cde85e6353e90519b2857cc4185e7345ad2dd39a5e0be89d53fe859d7cd7bc3ff766c5fcc6714b9511eb47781cee219dddf4a9cf5803f17f04196dddcfa775fd2400523943c8a0d04b195c74378190cb71b5f2763a656147ad31e45e23ff249ae44282aa4e4d7010707673fb8cb9dd3eaa8c3a11ffd36aab73835b6026b50f534ab361c6d2f9d393764fa5a1c8d3e8321b14eb90c361224bed310562462acf7173a314020d7faac7ae9da4b4295ba0e0eefb696d03cfaa663b6a122239b1c4250b6ffeb4bad5e63e3773f2c9361014841e39a1580064c92963c31a54bd55de4144fc7833d07792caa73295986b426fd08d974486a7bba38e6e3af45f59d6a721cb30847881e3359c751b9d7b2a7762b881f78a973010e629d10f984062228dce39fbac16e3e5ac4d1412ed8344b6fa89334a4fb33bc9d5b0e40cdbb187b4950bb9758bf1a4bb030d7a3f56becdc46791d17bc8bc2a29e1866c05fc3cc1ed47
-  </script>
-  <div class="hbe hbe-content">
-    <form id="hbeForm" class="hbe hbe-form">
-      <div class="hbe hbe-input hbe-input-default">
-      <input class="hbe hbe-input-field hbe-input-field-default" type="password" id="hbePass">
-      <label class="hbe hbe-input-label hbe-input-label-default" for="hbePass">
-        <span class="hbe hbe-input-label-content hbe-input-label-content-default">请输入密码</span>
-      </label>
-    </div>
-      <button class="hbe hbe-button" type="submit">解密</button>
-      <div class="hbe hbe-error" role="alert" aria-live="polite"></div>
-    </form>
-  </div>
-</div>
-<script data-pjax src="/lib/hbe.a3b9f59caa.js"></script><link href="/css/hbe.style.css" rel="stylesheet" type="text/css">]]></content>
-      <categories>
-        <category>闲聊杂谈</category>
-      </categories>
-      <tags>
-        <tag>轻语</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>串口通讯常用记录</title>
-    <url>/posts/838e.html</url>
-    <content><![CDATA[<h3 id="1-创建字段属性"><a href="#1-创建字段属性" class="headerlink" title="1. 创建字段属性"></a>1. 创建字段属性</h3><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">private</span> SerialPort serialPort = <span class="hljs-literal">null</span>; <span class="hljs-comment">// 创建串口字段</span><br><br><span class="hljs-keyword">private</span> <span class="hljs-built_in">int</span> ReadTimeout &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; &#125; = <span class="hljs-number">500</span>;<br><span class="hljs-keyword">private</span> <span class="hljs-built_in">int</span> WirteTimeout &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; &#125; = <span class="hljs-number">500</span>;<br></code></pre></td></tr></table></figure>
-
-<h3 id="2-打开串口"><a href="#2-打开串口" class="headerlink" title="2. 打开串口"></a>2. 打开串口</h3><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-comment"><span class="hljs-doctag">///</span> <span class="hljs-doctag">&lt;summary&gt;</span></span><br><span class="hljs-comment"><span class="hljs-doctag">///</span> 打开串口 ，这里看下都是传下什么值</span><br><span class="hljs-comment"><span class="hljs-doctag">///</span> <span class="hljs-doctag">&lt;/summary&gt;</span></span><br><span class="hljs-comment"><span class="hljs-doctag">///</span> <span class="hljs-doctag">&lt;returns&gt;</span><span class="hljs-doctag">&lt;/returns&gt;</span></span><br><span class="hljs-function"><span class="hljs-keyword">public</span> OperateResult <span class="hljs-title">Open</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> portName , <span class="hljs-built_in">int</span> baudRete = <span class="hljs-number">9600</span> , Parity parity = Parity.None , <span class="hljs-built_in">int</span> dataBits = <span class="hljs-number">8</span> , StopBits stopBits = StopBits.None</span>)</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (serialPort != <span class="hljs-literal">null</span> &amp;&amp; serialPort.IsOpen)<br>    &#123;<br>        <span class="hljs-keyword">this</span>.serialPort.Close();<br>    &#125;<br><br>    <span class="hljs-comment">// 实例化串口对象</span><br>    serialPort = <span class="hljs-keyword">new</span> SerialPort();<br>    <span class="hljs-keyword">this</span>.serialPort.PortName = portName;<br>    <span class="hljs-keyword">this</span>.serialPort.BaudRate = baudRete;<br>    <span class="hljs-keyword">this</span>.serialPort.Parity = parity;<br>    <span class="hljs-keyword">this</span>.serialPort.DataBits = dataBits;<br>    <span class="hljs-keyword">this</span>.serialPort.StopBits = stopBits;<br><br>    <span class="hljs-comment">// 设置串口属性 ：读取时间 | 写入时间</span><br>    <span class="hljs-keyword">this</span>.serialPort.ReadTimeout = ReadTimeout;<br>    <span class="hljs-keyword">this</span>.serialPort.WriteTimeout = WirteTimeout;<br><br>    <span class="hljs-comment">// 打开串口 | 可能会有报错 ，需要抛出异常</span><br>    <span class="hljs-keyword">try</span><br>    &#123;<br>        <span class="hljs-keyword">this</span>.serialPort.Open();<br>        <span class="hljs-keyword">return</span> OperateResult.CreateSuccessResult();<br>    &#125;<br>    <span class="hljs-keyword">catch</span> (Exception ex)<br>    &#123;<br>        <span class="hljs-keyword">return</span> OperateResult.CreateFailResult(ex.Message);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-
-
-
-<h3 id="3-关闭串口"><a href="#3-关闭串口" class="headerlink" title="3. 关闭串口"></a>3. 关闭串口</h3><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-comment">// 关闭串口</span><br><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Close</span>()</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (serialPort != <span class="hljs-literal">null</span> &amp;&amp; serialPort.IsOpen)<br>    &#123;<br>        <span class="hljs-keyword">this</span>.serialPort.Close();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-]]></content>
-      <categories>
-        <category>通讯协议</category>
-      </categories>
-      <tags>
-        <tag>通讯</tag>
       </tags>
   </entry>
   <entry>
@@ -7397,6 +7388,24 @@
       </categories>
       <tags>
         <tag>通信组件</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>串口通讯常用记录</title>
+    <url>/posts/838e.html</url>
+    <content><![CDATA[<h3 id="1-创建字段属性"><a href="#1-创建字段属性" class="headerlink" title="1. 创建字段属性"></a>1. 创建字段属性</h3><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-keyword">private</span> SerialPort serialPort = <span class="hljs-literal">null</span>; <span class="hljs-comment">// 创建串口字段</span><br><br><span class="hljs-keyword">private</span> <span class="hljs-built_in">int</span> ReadTimeout &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; &#125; = <span class="hljs-number">500</span>;<br><span class="hljs-keyword">private</span> <span class="hljs-built_in">int</span> WirteTimeout &#123; <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; &#125; = <span class="hljs-number">500</span>;<br></code></pre></td></tr></table></figure>
+
+<h3 id="2-打开串口"><a href="#2-打开串口" class="headerlink" title="2. 打开串口"></a>2. 打开串口</h3><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-comment"><span class="hljs-doctag">///</span> <span class="hljs-doctag">&lt;summary&gt;</span></span><br><span class="hljs-comment"><span class="hljs-doctag">///</span> 打开串口 ，这里看下都是传下什么值</span><br><span class="hljs-comment"><span class="hljs-doctag">///</span> <span class="hljs-doctag">&lt;/summary&gt;</span></span><br><span class="hljs-comment"><span class="hljs-doctag">///</span> <span class="hljs-doctag">&lt;returns&gt;</span><span class="hljs-doctag">&lt;/returns&gt;</span></span><br><span class="hljs-function"><span class="hljs-keyword">public</span> OperateResult <span class="hljs-title">Open</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> portName , <span class="hljs-built_in">int</span> baudRete = <span class="hljs-number">9600</span> , Parity parity = Parity.None , <span class="hljs-built_in">int</span> dataBits = <span class="hljs-number">8</span> , StopBits stopBits = StopBits.None</span>)</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (serialPort != <span class="hljs-literal">null</span> &amp;&amp; serialPort.IsOpen)<br>    &#123;<br>        <span class="hljs-keyword">this</span>.serialPort.Close();<br>    &#125;<br><br>    <span class="hljs-comment">// 实例化串口对象</span><br>    serialPort = <span class="hljs-keyword">new</span> SerialPort();<br>    <span class="hljs-keyword">this</span>.serialPort.PortName = portName;<br>    <span class="hljs-keyword">this</span>.serialPort.BaudRate = baudRete;<br>    <span class="hljs-keyword">this</span>.serialPort.Parity = parity;<br>    <span class="hljs-keyword">this</span>.serialPort.DataBits = dataBits;<br>    <span class="hljs-keyword">this</span>.serialPort.StopBits = stopBits;<br><br>    <span class="hljs-comment">// 设置串口属性 ：读取时间 | 写入时间</span><br>    <span class="hljs-keyword">this</span>.serialPort.ReadTimeout = ReadTimeout;<br>    <span class="hljs-keyword">this</span>.serialPort.WriteTimeout = WirteTimeout;<br><br>    <span class="hljs-comment">// 打开串口 | 可能会有报错 ，需要抛出异常</span><br>    <span class="hljs-keyword">try</span><br>    &#123;<br>        <span class="hljs-keyword">this</span>.serialPort.Open();<br>        <span class="hljs-keyword">return</span> OperateResult.CreateSuccessResult();<br>    &#125;<br>    <span class="hljs-keyword">catch</span> (Exception ex)<br>    &#123;<br>        <span class="hljs-keyword">return</span> OperateResult.CreateFailResult(ex.Message);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+
+
+<h3 id="3-关闭串口"><a href="#3-关闭串口" class="headerlink" title="3. 关闭串口"></a>3. 关闭串口</h3><figure class="highlight c#"><table><tr><td class="code"><pre><code class="hljs c#"><span class="hljs-comment">// 关闭串口</span><br><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">Close</span>()</span><br>&#123;<br>    <span class="hljs-keyword">if</span> (serialPort != <span class="hljs-literal">null</span> &amp;&amp; serialPort.IsOpen)<br>    &#123;<br>        <span class="hljs-keyword">this</span>.serialPort.Close();<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+]]></content>
+      <categories>
+        <category>通讯协议</category>
+      </categories>
+      <tags>
+        <tag>通讯</tag>
       </tags>
   </entry>
   <entry>
@@ -7715,6 +7724,41 @@
       </categories>
       <tags>
         <tag>通信组件</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>送给自己的礼物</title>
+    <url>/posts/3bdf.html</url>
+    <content><![CDATA[<div class="hbe hbe-container" id="hexo-blog-encrypt"
+     data-hbe-format="4"
+     data-wpm="抱歉, 这个密码看着不太对, 请再试试."
+     data-whm="抱歉, 这个密码看着不太对, 请再试试."
+     data-salt="1ac27de5131f8565aab0138464ec4263b7715bf3046315de0f2767b2f3c2359c"
+     data-nonce="fdf978c72a4f9655e1faf5af"
+     data-kdf-iterations="600000"
+     data-auto-save="true">
+  <script id="hbeData" type="hbeData">
+    1793616cb8ead13f1f23ac647515e360a81c4a389a8a2ddb84f43ed2b8380750272d06426ee15a46d26d485052c20d12b8631122ccbe1d5744f9f5d49d6c608718f38a1050cd5767bf8725bfc77b709c9d43813774827eb6a5093e19206c1ddcf71acceec2a455096bf4bf113b20d01225c1ea138b29685e21cf953c4c55a900c977b32e9555c45f6b2ea592e7757c3b399e908227dee3e1347d735aad0249010242ca9d4cfb46980ee2d6e8447aac1e2ca93e2626dd6980e850fdd43a7836ca14cfa966ec9c6f024e6e54aac4e92b24272aecb9f3aefe5ad6ad7cbbf7249eb265e4a1ce396ae6bc60940242c97994c9de4f897cb268a8a78ad6ce2a6eb1accdca89a6f48b97bcf0a5bd596f4237cb49fbdf8faee776e65d37f777f4be45291b2a49d6a943944770e7f32ba58a14461d09d60d652de36e64613951aeb66d613cc343cdee602b13870135b0fb1846309f81813416de80ea2cad3b6068f3c3ae4cebeab7677b3cefa8d73d6a2436789f821b8693bf4e777cc5d409ef9ec8142da53840c07d10a90bac326ba8fb61380fbed2524f0a880eb8a59beedc9e153097aaa88d0d6e8a9293370ae2331f2fd4baec135a8d27ccc6c5cb776f17860b141b313b09bc99b33154355288ede2a4fa10213e2b8d9a52b2704c0fd53184946e6bb7acf98cc8f3075b70532d08af6f95b7b70fd0d3d1374fcb2225dec254b285e5cadacb235ed588ddeff7ef00a94cb78a43a5c0f8f6dabb94fbffc2b7f4c0bf2aa036f87f8205a7bfc82155b041ee78343c17682d3c0a5987cae5eb1a68a6f14e2a3fd662b3a8e25df678f81f19af5f11de326111d24d1a186d264dd7fe85964d8bb0fa0f9157a488103b2ffe31667f050b48017ac55747307f338561e968a5ed82c24d9cd5e888cd1128e1589d43a3f321a8a439677dc9b147ae88ef42b073acadab6ab0aa8990ba2dd016d64c8aaeb7abfb6e0ae171a300058ce97f6dcf7bb31ce83a06e7768ef73aec5dfef21e40a97ffb45ce69b87ab21482a5f0a13acef8ecbd55b0128f3d2e7c7c21146630418e2544521979bae8b95a901a3eae23f19465432d52cd71cd7ce89b94f63095fc44ac71013b402a14ce4dc763e0cb8b617d67adb4552f2aad952c75e276184ea3dcfdf5bb653cfc45f139b6ab7a14a8428f3516221cba52e985a9c66d40d20b1756c5955347f3f2559a0c3ed31f03777beb18665bbc7276dbb8fa759f420962329edc351f24b9ec13ef6cfa8c0dae41f0f5b9c0b89c335a669e711eb2b1a1b0f888cf7d9cc774d8e2c698fb2c79ef8c0ef2bc8ddc4f49c9cd48066f4ef16fcc6a08cd24381ea3578db949787912af1a7ce62009e44673b0075dbf97d6378f5205487b3096f9d921af8329e46ae323f561783690bbcf38b621ada3f36d2e6be5216dbe3d7cdb738cc44421fb626f211e405c97d44338bdbe652d00e893226cb7dff25a94aa697e286ca58fb1143a4cc2e4dad5140330d744a03b49dd3ee3582523e822ec4518e9344db10996b0b5a8cbb5d442ab2f8d2e12a5c082a05e0e3d944081b326073996cdbd0c9877f8211471de71491f2e22168a0c70d230a196239a7db20eb2e0af199582e772f09fb269b53dae6d16ba81df30435442b034c2ac8c506cd811315aca26aad96d69f926c46e198287ec54d911692370038ddccbbbb5201e803b705d23492f2cd245a298d8badd472d09ce26d8b6be7a1a3c5d33db54e7ab8b80c3a14d146dbc0fa8686ac0e8e423d13bd93d2e1c319a6389b0566900eac2809d8a7101d834cf5aa7a25d8487c608568fec159485a76b854032a388b4dc013cd6f9f68aef4f2142fdb54b9954c5e1121e57bf9ce225fd1846c88d42618de9523aeae8da96e8b45b67af7ba45917ea7ec23556ea57643a05b60ec43f99370b6a86a91d44b610bf26e28646f4ce11bbf1875673935836719312de2e22172795e3848ed2da10ee42d685fed380340f1eab93855ca1e311eb700088c00946006fcd156c35f361afb36815c834e512cf767e38620a183598a9f14fab4b8c2d5c24a84187a307b7f218113ab45a499d5d1e0defd59fd68b94e2339a433e4276cfce68f9b457ffe69607676764cbf80d0dc13796c086eda5643b9797970fbd1da4c2b2fd1c5bfc1edd99a0db63990cea5e4129fde72fe3aed11de77d81a0ae36503ea91df816930cf2e8eb4018e9d50bcfba31886674aaa6ee0a1ebc35e76da2738d016a8e076b8acaed9a7a6c5623406a47aac717e3909cee32352e51376657b0f67abec7308ac3d8d007a64ed8994a04fd7bb4fb707838708edd8fe8a36380eb4200940a55bda5ac9d303ffb68eac66c3e5a1c35f2cf6f9461de486afee4c24a54c9d384
+  </script>
+  <div class="hbe hbe-content">
+    <form id="hbeForm" class="hbe hbe-form">
+      <div class="hbe hbe-input hbe-input-default">
+      <input class="hbe hbe-input-field hbe-input-field-default" type="password" id="hbePass">
+      <label class="hbe hbe-input-label hbe-input-label-default" for="hbePass">
+        <span class="hbe hbe-input-label-content hbe-input-label-content-default">请输入密码</span>
+      </label>
+    </div>
+      <button class="hbe hbe-button" type="submit">解密</button>
+      <div class="hbe hbe-error" role="alert" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script data-pjax src="/lib/hbe.a3b9f59caa.js"></script><link href="/css/hbe.style.css" rel="stylesheet" type="text/css">]]></content>
+      <categories>
+        <category>闲聊杂谈</category>
+      </categories>
+      <tags>
+        <tag>轻语</tag>
       </tags>
   </entry>
 </search>
